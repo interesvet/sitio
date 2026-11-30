@@ -483,14 +483,14 @@
           <div class="campo"><label for="cNegocio">Negocio o rancho</label><input id="cNegocio" autocomplete="organization"></div>
           <div class="campo"><label for="cTipo">Soy…</label><select id="cTipo"><option>Farmacia</option><option>Rancho / productor</option><option>MVZ</option><option>Clínica veterinaria</option><option>Distribuidor</option><option>Persona</option></select></div>
           <div class="campo"><label for="cTel">WhatsApp (10 dígitos) *</label><input id="cTel" inputmode="tel" autocomplete="tel" required></div>
-          <div class="campo"><label for="cCorreo">Correo *</label><input id="cCorreo" type="email" autocomplete="email" required placeholder="Te mandaremos un código para confirmarlo"></div>
+          <div class="campo"><label for="cCorreo">Correo <small style="font-weight:400">(opcional)</small></label><input id="cCorreo" type="email" autocomplete="email" placeholder="Si no usas correo, déjalo vacío"></div>
           <div class="campo"><label for="cLoc">Localidad / municipio</label><input id="cLoc"></div>
           <div class="campo"><label for="cEdo">Estado</label><select id="cEdo"><option>Chiapas</option><option>Campeche</option><option>Tabasco</option><option>Yucatán</option><option>Quintana Roo</option><option>Veracruz</option><option>Oaxaca</option><option>Otro</option></select></div>
           <div class="campo"><label for="cSuc">Sucursal</label><select id="cSuc"></select></div>
           <div class="campo ancho"><label for="cMsg">¿Qué productos usas o qué necesitas?</label><textarea id="cMsg" rows="3"></textarea></div>
           <div class="trampa" aria-hidden="true"><label>Sitio web<input id="cWeb" tabindex="-1" autocomplete="off"></label></div>
           <label class="priv campo ancho"><input type="checkbox" id="cPriv"> <span>Acepto que Interés Veterinario use mis datos para contactarme, de acuerdo con el <a href="#" data-aviso>aviso de privacidad</a>.</span></label>
-          <div class="campo ancho"><button class="btn verde" id="bCliente" disabled>Enviar mis datos</button><small class="privAyuda">Para enviar, acepta el aviso de privacidad. Te llegará un código a tu correo para confirmar tu registro.</small></div>
+          <div class="campo ancho"><button class="btn verde" id="bCliente" disabled>Enviar mis datos</button><small class="privAyuda">Para enviar, acepta el aviso de privacidad. Con correo, te llega un código para confirmarlo; sin correo, te mandamos tu acceso por WhatsApp.</small></div>
         </div>
       </form>
     </div>
@@ -851,6 +851,14 @@
       llamar('perfil', { token: ses.token }).then(function (r) { if (!r || !r.sesion) return; S.perfil = r; S.destPref = r.destino || ''; if ($('#qSuc') && !S.destino && S.destPref) $('#qSuc').innerHTML = opcionesDestino(S.destPref); }).catch(function () {});
     }
     setTimeout(cargarPerfil, 0);
+    /* enlace de acceso enviado por WhatsApp: ?acceso=… (sirve una vez) */
+    (function () {
+      var inv = ''; try { inv = new URLSearchParams(location.search).get('acceso') || ''; } catch (e) {}
+      if (!inv) return;
+      try { history.replaceState(null, '', location.pathname + '#aula'); } catch (e) {}
+      llamar('canjear', { inv: inv }).then(function (r) { guardarSesion(r); toast('✔ ¡Bienvenido' + (r.nombre ? ', ' + String(r.nombre).split(' ')[0] : '') + '! Ya tienes acceso completo'); cargarAula(); cargarPerfil(); setTimeout(function () { if (!$('#aula').hidden) $('#aula').scrollIntoView(); }, 800); })
+        .catch(function (e) { toast(e.message, true); });
+    })();
     /** Paso del código: se usa en el alta y al entrar. reenviar() vuelve a pedir el código; alOk(r) al confirmar. */
     function pasoCodigo(el, correo, alta, reenviar, alOk) {
       el.innerHTML = '<h3>📧 Revisa tu correo</h3><p style="color:var(--gris)">Te mandamos un código de 6 dígitos a <b>' + esc(correo) + '</b>' + (alta ? ' para confirmar tu registro' : '') + '. Si no lo ves, revisa la carpeta de spam o promociones.</p>' +
@@ -873,9 +881,14 @@
       if (!d.acepto) return toast('Acepta el aviso de privacidad', true);
       if (d.nombre.length < 3) return toast('Escribe tu nombre', true);
       if (d.tel.replace(/\D/g, '').length < 10) return toast('Escribe tu WhatsApp a 10 dígitos', true);
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.correo)) return toast('Escribe un correo válido: te mandaremos un código para confirmarlo', true);
+      if (d.correo && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.correo)) return toast('Revisa tu correo (o déjalo vacío y te damos acceso por WhatsApp)', true);
       var b = $('#bCliente'); b.disabled = true; b.textContent = 'Enviando…';
-      llamar('cliente', d).then(function () {
+      llamar('cliente', d).then(function (r0) {
+        if (r0 && r0.telefono) {
+          $('#fCliente').innerHTML = r0.yaActivo ? '<h3>Ese celular ya está registrado</h3><p style="color:var(--gris)">Toca «Entrar» en Aula Ganadera y escribe tu celular: te mandamos tu acceso por WhatsApp.</p>'
+            : '<h3>✔ ¡Gracias, ' + esc(d.nombre.split(' ')[0]) + '!</h3><p style="color:var(--gris)">Recibimos tus datos. En breve te escribimos por WhatsApp al <b>' + esc(d.tel.replace(/\D/g, '').slice(-10)) + '</b> con tu enlace de acceso; con él ves completos los videos de <b>Aula Ganadera</b>.</p>';
+          return;
+        }
         pasoCodigo($('#fCliente'), d.correo, true, function () { return llamar('cliente', d); }, function (r) {
           $('#fCliente').innerHTML = '<h3>✔ ¡Bienvenido, ' + esc(d.nombre.split(' ')[0]) + '!</h3><p style="color:var(--gris)">Tu correo quedó confirmado. Un asesor' + (r.sucursal ? ' de la sucursal <b>' + esc(r.sucursal) + '</b>' : '') + ' te contactará por WhatsApp muy pronto.</p>' +
             '<p style="color:var(--gris)">Ya tienes acceso completo a los videos de <b>Aula Ganadera</b>.</p>' + (!$('#aula').hidden ? '<a class="btn verde" href="#aula">🎓 Ver los videos</a>' : '');
@@ -884,14 +897,21 @@
     };
     /** «Ya me registré»: entra con su correo y un código. */
     function modalEntrar() {
-      panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><div id="pEntrar"><h3>Entrar a Aula Ganadera</h3><p style="color:var(--gris)">Escribe el correo con el que te registraste (o el de tu cuenta de cliente). Te mandamos un código.</p>' +
-        '<div class="codigoF"><input id="eCorreo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" aria-label="Correo"><button type="button" class="btn verde" id="eOk">Enviar código</button></div></div>', true);
+      panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><div id="pEntrar"><h3>Entrar a Aula Ganadera</h3><p style="color:var(--gris)">Escribe tu correo o tu celular (el que registraste o el de tu cuenta de cliente).</p>' +
+        '<div class="codigoF"><input id="eCorreo" type="text" autocomplete="email" placeholder="Correo o celular a 10 dígitos" aria-label="Correo o celular"><button type="button" class="btn verde" id="eOk">Continuar</button></div></div>', true);
       var inp = $('#eCorreo'), b = $('#eOk'); setTimeout(function () { inp.focus(); }, 60);
       var pedir = function (correo) { return llamar('entrar', { correo: correo }); };
       var ir = function () {
-        var c = inp.value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(c)) return toast('Escribe un correo válido', true);
+        var c = inp.value.trim().toLowerCase(), esTel = c.indexOf('@') < 0 && c.replace(/\D/g, '').length >= 10;
+        if (!esTel && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(c)) return toast('Escribe tu correo o tu celular a 10 dígitos', true);
         b.disabled = true; b.textContent = 'Enviando…';
         pedir(c).then(function (r) {
+          if (r.telefono) {
+            $('#pEntrar').innerHTML = r.pendiente ? '<h3>Tu registro está en revisión</h3><p style="color:var(--gris)">En breve te escribimos por WhatsApp con tu enlace de acceso.</p>'
+              : r.registrado ? '<h3>📲 Listo</h3><p style="color:var(--gris)">Te mandaremos tu enlace de acceso por WhatsApp en breve. Ábrelo en este celular y quedas dentro.</p>'
+              : '<h3>Ese celular no está registrado</h3><p style="color:var(--gris)">Regístrate gratis con tus datos: te toma un minuto.</p><a class="btn verde" href="#cliente" data-cerrar>Registrarme</a>';
+            return;
+          }
           if (!r.registrado) { $('#pEntrar').innerHTML = '<h3>Ese correo no está registrado</h3><p style="color:var(--gris)">Regístrate gratis con tus datos: te toma un minuto y tienes acceso a todos los videos.</p><a class="btn verde" href="#cliente" data-cerrar>Registrarme</a>'; return; }
           pasoCodigo($('#pEntrar'), c, false, function () { return pedir(c); }, function (x) { cerrar(); toast('✔ ¡Hola, ' + String(x.nombre || '').split(' ')[0] + '! Ya puedes ver los videos completos'); });
         }).catch(function (er) { toast(er.message, true); b.disabled = false; b.textContent = 'Enviar código'; });
