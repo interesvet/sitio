@@ -261,6 +261,21 @@
     .toast { background: var(--azul); }
     .velo { background: rgba(0,0,0,.65); }
     .priv input { width: auto !important; flex: none; accent-color: var(--verde); }
+
+    /* ===== Nuestra identidad ===== */
+    .identidad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 980px; margin: 0 auto; }
+    .identidad figure { margin: 0; }
+    .identidad .idImg { display: block; width: 100%; padding: 0; border: 1px solid var(--linea, #24365e); border-radius: 16px; overflow: hidden; background: none; cursor: zoom-in; box-shadow: 0 12px 34px rgba(0,0,0,.45); transition: transform .2s, box-shadow .2s; }
+    .identidad .idImg:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(0,0,0,.6); }
+    .identidad img { display: block; width: 100%; height: auto; }
+    .identidad figcaption { text-align: center; margin-top: 10px; font-weight: 700; color: var(--claro, #dfe7f5); letter-spacing: .3px; }
+    @media (max-width: 700px) { .identidad { grid-template-columns: 1fr; gap: 22px; } }
+    .lbx { position: fixed; inset: 0; z-index: 1000; background: rgba(3,8,18,.94); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .lbx[hidden] { display: none; }
+    .lbx img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; }
+    .lbx button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 46px; height: 46px; font-size: 26px; line-height: 46px; cursor: pointer; padding: 0; }
+    .lbx button:hover { background: rgba(255,255,255,.25); }
+    .lbxX { top: 14px; right: 14px; } .lbxP { left: 12px; top: 50%; transform: translateY(-50%); } .lbxN { right: 12px; top: 50%; transform: translateY(-50%); }
   </style>
 </head>
 <body>
@@ -270,6 +285,7 @@
       <button class="menuBtn" id="menuBtn" aria-label="Menú">☰</button>
       <nav id="menu">
         <a href="#nosotros">Quiénes somos</a>
+        <a href="#identidad">Misión y valores</a>
         <a href="#catalogo">Catálogo</a>
         <a href="#sucursales">Sucursales</a>
         <a href="#cliente">Quiero ser cliente</a>
@@ -303,6 +319,15 @@
       </div>
     </div>
   </section>
+
+
+  <section class="bloque" id="identidad" style="padding-top:0">
+    <div class="cont">
+      <div class="tit"><small>Nuestra identidad</small><h2>Quiénes somos, misión, visión y valores</h2><p>Toca cualquiera para verla en grande.</p></div>
+      <div class="identidad"><figure><button type="button" class="idImg" data-src="img/identidad/quienes-somos.webp" aria-label="Ver ¿Quiénes somos? en grande"><img src="img/identidad/quienes-somos.webp" alt="¿Quiénes somos? En Interés Veterinario somos un equipo comprometido con la salud, el bienestar y la atención integral de grandes y pequeñas especies. Atención integral, profesionalismo y cercanía, asesoría técnica y bienestar animal." width="1122" height="1402" loading="lazy" decoding="async"></button><figcaption>¿Quiénes somos?</figcaption></figure><figure><button type="button" class="idImg" data-src="img/identidad/mision.webp" aria-label="Ver Misión en grande"><img src="img/identidad/mision.webp" alt="Misión: cuidar la salud y el bienestar de cada especie con profesionalismo, cercanía y compromiso, acompañando a productores, familias y cuidadores con soluciones veterinarias confiables, atención preventiva y asesoría especializada." width="1122" height="1402" loading="lazy" decoding="async"></button><figcaption>Misión</figcaption></figure><figure><button type="button" class="idImg" data-src="img/identidad/vision.webp" aria-label="Ver Visión en grande"><img src="img/identidad/vision.webp" alt="Visión: ser un referente en atención veterinaria integral, destacándonos por la excelencia en el servicio, la prevención, la innovación y el acompañamiento técnico a productores y familias." width="1122" height="1402" loading="lazy" decoding="async"></button><figcaption>Visión</figcaption></figure><figure><button type="button" class="idImg" data-src="img/identidad/valores.webp" aria-label="Ver Valores en grande"><img src="img/identidad/valores.webp" alt="Valores: profesionalismo, bienestar animal, prevención, cercanía, confianza, ética y compromiso con el campo." width="1122" height="1402" loading="lazy" decoding="async"></button><figcaption>Valores</figcaption></figure></div>
+    </div>
+  </section>
+  <div class="lbx" id="lbx" hidden><button type="button" class="lbxX" aria-label="Cerrar">✕</button><button type="button" class="lbxP" aria-label="Anterior">‹</button><img alt=""><button type="button" class="lbxN" aria-label="Siguiente">›</button></div>
 
   <section class="bloque gris">
     <div class="cont">
@@ -378,6 +403,22 @@
   <button class="flot oculto" id="flot">🧾 Mi cotización <span class="n" id="flotN">0</span></button>
 
   <script>
+    // ===== Nuestra identidad: ver en grande =====
+    (function () {
+      var bs = [].slice.call(document.querySelectorAll('.idImg')), lb = document.getElementById('lbx'), im = lb.querySelector('img'), i = 0, x0 = null;
+      function ver(k) { i = (k + bs.length) % bs.length; im.src = bs[i].dataset.src; im.alt = bs[i].querySelector('img').alt; }
+      function abrir(k) { ver(k); lb.hidden = false; document.body.style.overflow = 'hidden'; }
+      function cerrar() { lb.hidden = true; document.body.style.overflow = ''; }
+      bs.forEach(function (b, k) { b.addEventListener('click', function () { abrir(k); }); });
+      lb.querySelector('.lbxX').onclick = cerrar;
+      lb.querySelector('.lbxP').onclick = function (e) { e.stopPropagation(); ver(i - 1); };
+      lb.querySelector('.lbxN').onclick = function (e) { e.stopPropagation(); ver(i + 1); };
+      lb.addEventListener('click', function (e) { if (e.target === lb) cerrar(); });
+      document.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowLeft') ver(i - 1); if (e.key === 'ArrowRight') ver(i + 1); });
+      lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) ver(i + (d < 0 ? 1 : -1)); x0 = null; });
+    })();
+
   (function () {
     'use strict';
     var API = window.IV_API || 'https://script.google.com/macros/s/AKfycby_COWhQc48JTGNUSBqSmzM3ODoPCGvRlAx-7bwYuTpMnBU9SNllmDLjNTOfud3ndsR/exec';
