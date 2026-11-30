@@ -597,11 +597,11 @@
             var vis = new Uint8Array(n), cola = [], lum = function (z) { var k = z * 4; return Math.min(p[k], p[k + 1], p[k + 2]); };
             for (var z0 = 0; z0 < n; z0++) {
               if (!fuera[z0] || vis[z0] || hd[z0 * 4 + 3] <= 128) continue;
-              var comp = [], claro = 0, tot = 0, abierto = 0; cola.push(z0); vis[z0] = 1;
+              var comp = [], claro = 0, tot = 0, toca = false; cola.push(z0); vis[z0] = 1;
               while (cola.length) { var c0 = cola.pop(); comp.push(c0); var cx0 = c0 % w;
                 [cx0 > 0 ? c0 - 1 : -1, cx0 < w - 1 ? c0 + 1 : -1, c0 >= w ? c0 - w : -1, c0 < n - w ? c0 + w : -1].forEach(function (v) {
-                  if (v < 0) return; if (fuera[v]) { if (hd[v * 4 + 3] <= 128) abierto++; else if (!vis[v]) { vis[v] = 1; cola.push(v); } } else { tot++; if (lum(v) > 185) claro++; } }); }
-              if (tot && claro / tot > 0.8 && abierto / tot < 0.6 && comp.length < area * 0.12) comp.forEach(function (v) { fuera[v] = 0; });
+                  if (v < 0) return; if (fuera[v]) { if (hd[v * 4 + 3] <= 128) toca = true; else if (!vis[v]) { vis[v] = 1; cola.push(v); } } else { tot++; if (lum(v) > 185) claro++; } }); }
+              if (tot && claro / tot > 0.8 && comp.length < area * 0.12) comp.forEach(function (v) { fuera[v] = 0; });
             }
           }
           for (var j = 0; j < n; j++) {
