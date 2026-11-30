@@ -5,7 +5,7 @@
   <title>Interés Veterinario® | Productos veterinarios de calidad para impulsar la rentabilidad de tu empresa pecuaria</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Distribuidora de productos veterinarios: antibióticos, desparasitantes, vitaminas, sales minerales y más para bovinos, ovinos, porcinos, equinos, perros y gatos. Atendemos farmacias veterinarias, ranchos y técnicos en el sureste mexicano. Arma tu cotización y envíala por WhatsApp.">
-  <meta name="theme-color" content="#0b1f44">
+  <meta name="theme-color" content="#070f1f">
   <link rel="canonical" href="https://interesveterinario.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Interés Veterinario® · Productos veterinarios con asesoría">
@@ -206,6 +206,61 @@
     .ficha .sec div { white-space: pre-line; font-size: 15px; color: #333; }
     .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 70; background: var(--navy); color: #fff; padding: 11px 18px; border-radius: 12px; box-shadow: var(--sombra); font-weight: 600; max-width: 92vw; }
     .toast.mal { background: #b3261e; }
+
+    /* ================= TEMA OSCURO (siempre) ================= */
+    :root { --bg: #070f1f; --sup: #0d1830; --sup2: #13213f; --linea: rgba(255,255,255,.09); --claro: #e7edf8; --tenue: #9eabc2; --azulC: #6ea2ff; --verde: #4fbf3f; --verde2: #3fa531; --verdef: rgba(79,191,63,.12); --sombra: 0 14px 40px rgba(0,0,0,.35); }
+    html { background: var(--bg); color-scheme: dark; }
+    body { background: var(--bg); color: var(--claro); }
+    h1, h2, h3 { color: #fff; }
+    a { color: var(--azulC); }
+    header.top { background: rgba(7,15,31,.82); border-bottom-color: var(--linea); }
+    header.top .marca img, footer img { background: #fff; border-radius: 12px; padding: 3px 8px; height: 44px; }
+    header.top nav a { color: var(--claro); } header.top nav a:hover { background: var(--sup2); }
+    .menuBtn { background: var(--sup2); color: #fff; }
+    @media (max-width: 900px) { header.top nav { background: var(--sup); border-bottom-color: var(--linea); } }
+    .btn.navy { background: var(--azul); } .btn.navy:hover { background: #2b6fe6; }
+    .btn.borde { border-color: rgba(255,255,255,.55); color: #fff; background: transparent; } .btn.borde:hover { background: #fff; color: var(--navy); border-color: #fff; }
+    .hero { background: radial-gradient(700px 420px at 78% 42%, rgba(80,130,255,.28) 0%, rgba(80,130,255,0) 70%), radial-gradient(900px 500px at 10% 0%, rgba(79,191,63,.10) 0%, rgba(79,191,63,0) 60%), linear-gradient(180deg, #081429 0%, var(--bg) 100%); }
+    .hero::after { background: linear-gradient(90deg, rgba(110,162,255,.25), rgba(110,162,255,0)); }
+    .hero h1 span { color: var(--azulC); }
+    .hero p.lead { color: var(--tenue); }
+    .hero .logoG { filter: drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 20px 46px rgba(80,130,255,.40)); }
+    .hero .sello { background: rgba(79,191,63,.14); color: #8be07c; border: 1px solid rgba(79,191,63,.3); }
+    .cifras div b { color: #fff; } .cifras div small { color: var(--tenue); }
+    section.gris { background: var(--sup); }
+    .tit small { color: #7fd36f; } .tit p { color: var(--tenue); }
+    .tarjeta { background: var(--sup); border-color: var(--linea); }
+    section.gris .tarjeta, section.gris .paso { background: var(--sup2); }
+    .tarjeta .ico { background: var(--sup2); }
+    .tarjeta p, .tarjeta ul { color: var(--tenue); }
+    .paso { background: var(--sup); border-color: var(--linea); } .paso::before { background: var(--azul); } .paso b { color: #fff; } .paso span { color: var(--tenue); }
+    .valores div { background: rgba(79,191,63,.10); border: 1px solid rgba(79,191,63,.22); } .valores b { color: #8be07c; } .valores span { color: var(--claro); }
+    .filtros input, .filtros select, .campo input, .campo select, .campo textarea { background: var(--sup2); border-color: var(--linea); color: var(--claro); }
+    .filtros input::placeholder, .campo input::placeholder, .campo textarea::placeholder { color: #7b88a0; }
+    .campo label, .priv { color: var(--tenue); }
+    .chip { background: var(--sup2); border-color: var(--linea); color: var(--claro); } .chip.on { background: var(--verde); border-color: var(--verde); color: #fff; }
+    .lab { background: var(--sup); border-color: var(--linea); } .lab:hover { border-color: rgba(110,162,255,.45); } .lab.on { border-color: var(--verde); box-shadow: 0 0 0 4px rgba(79,191,63,.18); }
+    .lab .logo { background: #fff; border-radius: 12px; padding: 8px; height: 112px; }
+    .lab .logo b { color: var(--navy); } .lab small { color: var(--tenue); }
+    .labCab { background: var(--sup2); } .labCab p { color: var(--tenue); }
+    .prod { background: var(--sup); border-color: var(--linea); } .prod:hover { border-color: rgba(110,162,255,.4); }
+    .prod .foto { border-bottom: 0; margin: 10px 10px 0; border-radius: 12px; }
+    .prod .info b { color: #fff; } .prod .info small { color: var(--tenue); }
+    .cant { border-color: var(--verde); } .cant button { background: rgba(79,191,63,.18); color: #9be88d; } .cant input { background: var(--sup2); color: #fff; }
+    .esq { background: linear-gradient(90deg, #0f1c36 25%, #172747 50%, #0f1c36 75%); background-size: 200% 100%; }
+    .vacio { color: var(--tenue); }
+    .suc p { color: var(--tenue); } .suc .etq { background: rgba(79,191,63,.15); color: #8be07c; }
+    .horario { background: var(--sup2); border-color: var(--linea); color: var(--claro); } .horario span { color: #ff8a80; }
+    .alta .lado p { color: var(--tenue); } .nota { background: rgba(79,191,63,.12); color: #a8eb9b; }
+    .portalB { background: linear-gradient(135deg, #13306b 0%, #1d4fb0 100%); border: 1px solid rgba(110,162,255,.3); }
+    footer { background: #040a16; border-top: 1px solid var(--linea); }
+    .panel { background: var(--sup); color: var(--claro); } .panel p { color: var(--tenue); }
+    .cerrar { background: var(--sup2); color: #fff; }
+    .linea { border-bottom-color: var(--linea); } .linea .nom { color: #fff; } .linea .quitar { color: #ff8a80; }
+    .ficha .fotoG { background: #fff; } .ficha .sec b { color: var(--azulC); } .ficha .sec div { color: var(--claro); }
+    .toast { background: var(--azul); }
+    .velo { background: rgba(0,0,0,.65); }
+    .priv input { width: auto !important; flex: none; accent-color: var(--verde); }
   </style>
 </head>
 <body>
