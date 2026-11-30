@@ -127,7 +127,9 @@
     .esq { aspect-ratio: 3 / 4; border-radius: var(--r); background: linear-gradient(90deg, #eef1f6 25%, #f7f8fb 50%, #eef1f6 75%); background-size: 200% 100%; animation: brillo 1.2s infinite; }
     @keyframes brillo { to { background-position: -200% 0; } }
     .buscador { max-width: 640px; margin: 0 auto 22px; } .buscador input { flex: 1 1 100%; }
-    .labsG { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .labsG { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1000px; margin: 0 auto; }
+    .labsG > * { flex: 0 1 220px; }
+    @media (max-width: 520px) { .labsG > * { flex-basis: calc(50% - 8px); } }
     .lab { background: #fff; border: 2px solid var(--borde); border-radius: var(--r); padding: 18px 16px 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform .15s, box-shadow .15s, border-color .15s; text-align: center; }
     .lab:hover { transform: translateY(-3px); box-shadow: var(--sombra); border-color: #c9d6ee; }
     .lab.on { border-color: var(--verde); box-shadow: 0 0 0 4px rgba(76,175,58,.15); }
@@ -349,7 +351,7 @@
     S.lab = null; S.labsInfo = {};
     try { var lc = JSON.parse(localStorage.getItem('ivw_labs') || 'null'); if (lc && Date.now() - lc.t < 86400000) lc.l.forEach(function (x) { S.labsInfo[x.lab] = x; }); } catch (e) {}
     function cargarLabs() {
-      llamar('labs').then(function (l) { l.forEach(function (x) { S.labsInfo[x.lab] = x; }); try { localStorage.setItem('ivw_labs', JSON.stringify({ t: Date.now(), l: l })); } catch (e) {} if (S.cat.length) { pintarLabs(); if (S.lab) pintarCab(); } }).catch(function () {});
+      llamar('labs').then(function (l) { l.forEach(function (x) { S.labsInfo[x.lab] = x; }); try { localStorage.setItem('ivw_labs', JSON.stringify({ t: Date.now(), l: l })); } catch (e) {} if (S.cat.length) { pintarLabs(); cifras(); if (S.lab) pintarCab(); } }).catch(function () {});
     }
     if (!Object.keys(S.labsInfo).length) cargarLabs();
     llamar('datos').then(function (d) {
@@ -359,6 +361,7 @@
       $('#nProd').textContent = S.cat.length; $('#nLab').textContent = labsOrd.length; $('#nSuc').textContent = S.sucs.length;
       Object.keys(cats).sort().forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = cap(c); $('#fCat').appendChild(o); });
       S.labsOrd = labsOrd; S.labsN = labs;
+      cifras();
       pintarLabs(); pintarSucs(); pintarCat(); pintarFlot();
       $('#cSuc').innerHTML = S.sucs.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.nombre) + '</option>'; }).join('');
     }).catch(function (e) { $('#labsG').innerHTML = '<div class="vacio">No pudimos cargar el catálogo (' + esc(e.message) + '). <button class="btn borde chico" onclick="location.reload()">Reintentar</button></div>'; });
@@ -368,12 +371,18 @@
     $('#q').oninput = function () { S.f.q = this.value; S.ver = 24; if (S.f.q.trim() && S.lab) { S.lab = null; pintarLabs(); } pintarCat(); };
     $('#fCat').onchange = function () { S.f.cat = this.value; S.ver = 24; pintarCat(); };
     var OTROS = '__otros';
-    function labDe(p) { return S.labsOrd && S.labsOrd.indexOf(p.lab) >= 0 ? p.lab : OTROS; }
+    /** Laboratorios que se muestran: los que tienen logotipo (en Proveedores de la app) y más de 2 productos activos, en orden alfabético. */
+    function labsVisibles() {
+      if (!Object.keys(S.labsInfo).length) return [];
+      return (S.labsOrd || []).filter(function (l) { return S.labsInfo[l] && S.labsInfo[l].logo; }).sort(function (a, b) { return a.localeCompare(b, 'es', { sensitivity: 'base' }); });
+    }
+    function cifras() { var v = labsVisibles(); if (!v.length) return; $('#nLab').textContent = v.length; $('#nProd').textContent = S.cat.filter(function (p) { return v.indexOf(p.lab) >= 0; }).length; }
+    function labDe(p) { return labsVisibles().indexOf(p.lab) >= 0 ? p.lab : OTROS; }
     function pintarLabs() {
-      var lista = (S.labsOrd || []).slice(), otros = S.cat.filter(function (p) { return labDe(p) === OTROS; }).length;
-      if (otros) lista.push(OTROS);
+      var lista = labsVisibles();
+      if (!lista.length) { $('#labsG').innerHTML = '<div class="esq lab-esq"></div><div class="esq lab-esq"></div><div class="esq lab-esq"></div><div class="esq lab-esq"></div>'; return; }
       $('#labsG').innerHTML = lista.map(function (l) {
-        var info = S.labsInfo[l] || {}, n = l === OTROS ? otros : S.labsN[l];
+        var info = S.labsInfo[l] || {}, n = S.labsN[l];
         return '<div class="lab' + (S.lab === l ? ' on' : '') + '" data-lab="' + esc(l) + '" role="button" tabindex="0"><div class="logo">' + (info.logo ? '<img src="' + esc(info.logo) + '" alt="' + esc(l) + '" loading="lazy">' : '<b>' + esc(l === OTROS ? 'Otras marcas' : l) + '</b>') + '</div><small>' + n + ' producto' + (n === 1 ? '' : 's') + '</small></div>';
       }).join('');
     }
@@ -396,7 +405,7 @@
     function filtrados() {
       var q = norm(S.f.q).split(/\s+/).filter(Boolean), re = S.f.esp ? new RegExp(S.f.esp) : null;
       return S.cat.filter(function (p) {
-        if (S.f.cat && p.cat !== S.f.cat) return false; if (S.lab && labDe(p) !== S.lab) return false;
+        if (S.f.cat && p.cat !== S.f.cat) return false; var lb = labDe(p); if (lb === OTROS) return false; if (S.lab && lb !== S.lab) return false;
         if (re && !re.test(norm(p.esp + ' ' + p.nombre))) return false;
         var t = norm(p.nombre + ' ' + p.lab + ' ' + p.cat + ' ' + p.esp); return q.every(function (w) { return t.indexOf(w) >= 0; });
       });
