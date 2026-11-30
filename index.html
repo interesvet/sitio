@@ -126,6 +126,23 @@
     .vacio { text-align: center; color: var(--gris); padding: 30px; grid-column: 1 / -1; }
     .esq { aspect-ratio: 3 / 4; border-radius: var(--r); background: linear-gradient(90deg, #eef1f6 25%, #f7f8fb 50%, #eef1f6 75%); background-size: 200% 100%; animation: brillo 1.2s infinite; }
     @keyframes brillo { to { background-position: -200% 0; } }
+    .buscador { max-width: 640px; margin: 0 auto 22px; } .buscador input { flex: 1 1 100%; }
+    .labsG { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .lab { background: #fff; border: 2px solid var(--borde); border-radius: var(--r); padding: 18px 16px 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform .15s, box-shadow .15s, border-color .15s; text-align: center; }
+    .lab:hover { transform: translateY(-3px); box-shadow: var(--sombra); border-color: #c9d6ee; }
+    .lab.on { border-color: var(--verde); box-shadow: 0 0 0 4px rgba(76,175,58,.15); }
+    .lab .logo { height: 96px; width: 100%; display: flex; align-items: center; justify-content: center; }
+    .lab .logo img { max-height: 96px; max-width: 100%; object-fit: contain; }
+    .lab .logo b { font: 800 22px/1.15 Montserrat, sans-serif; color: var(--navy); }
+    .lab small { color: var(--gris); font-size: 13px; font-weight: 600; }
+    .lab-esq { aspect-ratio: auto; height: 150px; }
+    #prodZona { margin-top: 30px; scroll-margin-top: 80px; }
+    .labCab { display: flex; gap: 18px; align-items: center; background: var(--fondo); border-radius: var(--r); padding: 16px 18px; margin-bottom: 16px; flex-wrap: wrap; }
+    .labCab img { max-height: 64px; max-width: 160px; object-fit: contain; background: #fff; border-radius: 10px; padding: 6px; }
+    .labCab .txt { flex: 1 1 300px; min-width: 0; }
+    .labCab h3 { font-size: 22px; } .labCab p { margin: 4px 0 0; color: var(--gris); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .labCab p.todo { -webkit-line-clamp: unset; display: block; }
+    #prodZona .filtros { align-items: center; } #prodZona .chips { margin: 0; flex: 1 1 auto; }
     .labs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 30px; }
     .labs span { background: #fff; border: 1px solid var(--borde); border-radius: 12px; padding: 10px 16px; font-weight: 700; color: var(--navy); }
 
@@ -244,16 +261,15 @@
 
   <section class="bloque" id="catalogo">
     <div class="cont">
-      <div class="tit"><small>Catálogo</small><h2>Encuentra lo que necesitas</h2><p>Tu asesor se pondrá en contacto a la brevedad: tan sólo agrega productos a tu cotización y te respondemos por WhatsApp.</p></div>
-      <div class="filtros">
-        <input id="q" type="search" placeholder="Buscar por nombre, laboratorio o padecimiento…" aria-label="Buscar producto">
-        <select id="fCat" aria-label="Línea"><option value="">Todas las líneas</option></select>
-        <select id="fLab" aria-label="Laboratorio"><option value="">Todos los laboratorios</option></select>
+      <div class="tit"><small>Catálogo</small><h2>Laboratorios que manejamos</h2><p>Toca un laboratorio para ver sus productos. Tu asesor se pondrá en contacto a la brevedad: tan sólo agrega productos a tu cotización y te respondemos por WhatsApp.</p></div>
+      <div class="filtros buscador"><input id="q" type="search" placeholder="¿Buscas un producto en particular? Escribe su nombre…" aria-label="Buscar producto"></div>
+      <div class="labsG" id="labsG"><div class="esq lab-esq"></div><div class="esq lab-esq"></div><div class="esq lab-esq"></div><div class="esq lab-esq"></div></div>
+      <div id="prodZona" class="oculto">
+        <div class="labCab" id="labCab"></div>
+        <div class="filtros"><div class="chips" id="chips"></div><select id="fCat" aria-label="Línea"><option value="">Todas las líneas</option></select></div>
+        <div class="rejilla" id="rejilla"></div>
+        <div class="mas oculto" id="mas"><button class="btn borde" id="bMas">Ver más productos</button></div>
       </div>
-      <div class="chips" id="chips"></div>
-      <div class="rejilla" id="rejilla"></div>
-      <div class="mas oculto" id="mas"><button class="btn borde" id="bMas">Ver más productos</button></div>
-      <div class="labs" id="labs"></div>
     </div>
   </section>
 
@@ -330,30 +346,57 @@
     $('#menu').onclick = function (e) { if (e.target.closest('a')) $('#menu').classList.remove('abierto'); };
 
     /* ---------- datos ---------- */
-    $('#rejilla').innerHTML = new Array(8).join('<div class="esq"></div>');
+    S.lab = null; S.labsInfo = {};
+    try { var lc = JSON.parse(localStorage.getItem('ivw_labs') || 'null'); if (lc && Date.now() - lc.t < 86400000) lc.l.forEach(function (x) { S.labsInfo[x.lab] = x; }); } catch (e) {}
+    function cargarLabs() {
+      llamar('labs').then(function (l) { l.forEach(function (x) { S.labsInfo[x.lab] = x; }); try { localStorage.setItem('ivw_labs', JSON.stringify({ t: Date.now(), l: l })); } catch (e) {} if (S.cat.length) { pintarLabs(); if (S.lab) pintarCab(); } }).catch(function () {});
+    }
+    if (!Object.keys(S.labsInfo).length) cargarLabs();
     llamar('datos').then(function (d) {
       S.cat = d.catalogo.filter(function (p) { return p.cat !== 'SERVICIOS'; }); S.sucs = d.sucursales;
       var labs = {}, cats = {}; S.cat.forEach(function (p) { if (p.lab) labs[p.lab] = (labs[p.lab] || 0) + 1; if (p.cat) cats[p.cat] = 1; });
       var labsOrd = Object.keys(labs).filter(function (l) { return labs[l] > 2; }).sort(function (a, b) { return labs[b] - labs[a]; });
       $('#nProd').textContent = S.cat.length; $('#nLab').textContent = labsOrd.length; $('#nSuc').textContent = S.sucs.length;
       Object.keys(cats).sort().forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = cap(c); $('#fCat').appendChild(o); });
-      Object.keys(labs).sort().forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = l; $('#fLab').appendChild(o); });
-      $('#labs').innerHTML = labsOrd.map(function (l) { return '<span>' + esc(l) + '</span>'; }).join('');
-      pintarSucs(); pintarCat(); pintarFlot();
+      S.labsOrd = labsOrd; S.labsN = labs;
+      pintarLabs(); pintarSucs(); pintarCat(); pintarFlot();
       $('#cSuc').innerHTML = S.sucs.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.nombre) + '</option>'; }).join('');
-    }).catch(function (e) { $('#rejilla').innerHTML = '<div class="vacio">No pudimos cargar el catálogo (' + esc(e.message) + '). <button class="btn borde chico" onclick="location.reload()">Reintentar</button></div>'; });
+    }).catch(function (e) { $('#labsG').innerHTML = '<div class="vacio">No pudimos cargar el catálogo (' + esc(e.message) + '). <button class="btn borde chico" onclick="location.reload()">Reintentar</button></div>'; });
 
     $('#chips').innerHTML = ESPECIES.map(function (x, i) { return '<button class="chip' + (i === 0 ? ' on' : '') + '" data-e="' + esc(x[0]) + '">' + esc(x[1]) + '</button>'; }).join('');
     $('#chips').onclick = function (e) { var b = e.target.closest('.chip'); if (!b) return; document.querySelectorAll('#chips .chip').forEach(function (c) { c.classList.toggle('on', c === b); }); S.f.esp = b.dataset.e; S.ver = 24; pintarCat(); };
-    $('#q').oninput = function () { S.f.q = this.value; S.ver = 24; pintarCat(); };
+    $('#q').oninput = function () { S.f.q = this.value; S.ver = 24; if (S.f.q.trim() && S.lab) { S.lab = null; pintarLabs(); } pintarCat(); };
     $('#fCat').onchange = function () { S.f.cat = this.value; S.ver = 24; pintarCat(); };
-    $('#fLab').onchange = function () { S.f.lab = this.value; S.ver = 24; pintarCat(); };
+    var OTROS = '__otros';
+    function labDe(p) { return S.labsOrd && S.labsOrd.indexOf(p.lab) >= 0 ? p.lab : OTROS; }
+    function pintarLabs() {
+      var lista = (S.labsOrd || []).slice(), otros = S.cat.filter(function (p) { return labDe(p) === OTROS; }).length;
+      if (otros) lista.push(OTROS);
+      $('#labsG').innerHTML = lista.map(function (l) {
+        var info = S.labsInfo[l] || {}, n = l === OTROS ? otros : S.labsN[l];
+        return '<div class="lab' + (S.lab === l ? ' on' : '') + '" data-lab="' + esc(l) + '" role="button" tabindex="0"><div class="logo">' + (info.logo ? '<img src="' + esc(info.logo) + '" alt="' + esc(l) + '" loading="lazy">' : '<b>' + esc(l === OTROS ? 'Otras marcas' : l) + '</b>') + '</div><small>' + n + ' producto' + (n === 1 ? '' : 's') + '</small></div>';
+      }).join('');
+    }
+    function pintarCab() {
+      var l = S.lab, info = S.labsInfo[l] || {}, n = l === OTROS ? 'Otras marcas' : l;
+      $('#labCab').innerHTML = (info.logo ? '<img src="' + esc(info.logo) + '" alt="">' : '') + '<div class="txt"><h3>' + esc(n) + '</h3>' + (info.acerca ? '<p id="labTxt">' + esc(info.acerca) + '</p><a href="#" id="labMas" style="font-size:13px">Leer más</a>' : '') +
+        (info.web ? ' <a href="' + esc(/^http/.test(info.web) ? info.web : 'https://' + info.web) + '" target="_blank" rel="noopener" style="font-size:13px;margin-left:8px">Sitio del laboratorio ↗</a>' : '') + '</div><button class="btn borde chico" id="labCerrar">← Todos los laboratorios</button>';
+      var m = $('#labMas'); if (m) m.onclick = function (e) { e.preventDefault(); $('#labTxt').classList.toggle('todo'); m.textContent = $('#labTxt').classList.contains('todo') ? 'Leer menos' : 'Leer más'; };
+      $('#labCerrar').onclick = function () { S.lab = null; pintarLabs(); pintarCat(); document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }); };
+    }
+    $('#labsG').onclick = function (e) {
+      var b = e.target.closest('[data-lab]'); if (!b) return; var l = b.dataset.lab;
+      S.lab = S.lab === l ? null : l; S.ver = 24; S.f.esp = ''; S.f.cat = ''; $('#fCat').value = '';
+      document.querySelectorAll('#chips .chip').forEach(function (c, i) { c.classList.toggle('on', i === 0); });
+      pintarLabs(); pintarCat(); if (S.lab) setTimeout(function () { $('#prodZona').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    };
+    $('#labsG').onkeydown = function (e) { if (e.key === 'Enter' && e.target.dataset.lab) e.target.click(); };
     $('#bMas').onclick = function () { S.ver += 36; pintarCat(); };
 
     function filtrados() {
       var q = norm(S.f.q).split(/\s+/).filter(Boolean), re = S.f.esp ? new RegExp(S.f.esp) : null;
       return S.cat.filter(function (p) {
-        if (S.f.cat && p.cat !== S.f.cat) return false; if (S.f.lab && p.lab !== S.f.lab) return false;
+        if (S.f.cat && p.cat !== S.f.cat) return false; if (S.lab && labDe(p) !== S.lab) return false;
         if (re && !re.test(norm(p.esp + ' ' + p.nombre))) return false;
         var t = norm(p.nombre + ' ' + p.lab + ' ' + p.cat + ' ' + p.esp); return q.every(function (w) { return t.indexOf(w) >= 0; });
       });
@@ -364,6 +407,11 @@
         '<div class="acc">' + (q ? '<div class="cant"><button data-d="-1" aria-label="Menos">−</button><input value="' + nf(q) + '" inputmode="decimal" data-q="1" aria-label="Cantidad"><button data-d="1" aria-label="Más">+</button></div>' : '<button class="btn verde chico" data-d="1">+ Cotizar</button>') + '</div></div></div>';
     }
     function pintarCat() {
+      var buscando = !!String(S.f.q || '').trim(), ver = !!S.lab || buscando;
+      $('#prodZona').classList.toggle('oculto', !ver);
+      if (!ver) return;
+      if (S.lab && !buscando) pintarCab(); else $('#labCab').innerHTML = '<div class="txt"><h3>Resultados de «' + esc(S.f.q) + '»' + (S.lab ? ' en ' + esc(S.lab === OTROS ? 'Otras marcas' : S.lab) : '') + '</h3></div>' + (S.lab ? '<button class="btn borde chico" id="labCerrar">← Todos los laboratorios</button>' : '');
+      if (S.lab && buscando) $('#labCerrar').onclick = function () { S.lab = null; pintarLabs(); pintarCat(); };
       var l = filtrados(), el = $('#rejilla');
       el.innerHTML = l.length ? l.slice(0, S.ver).map(tarjeta).join('') : '<div class="vacio">Si no encuentras el producto que deseas, escríbenos el nombre en el comentario de tu cotización y permítenos ofrecerte una opción que esté a la altura de tus necesidades o, de lo contrario, te lo conseguimos.</div>';
       $('#mas').classList.toggle('oculto', l.length <= S.ver);
