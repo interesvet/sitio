@@ -329,6 +329,9 @@
     .tabsAli[hidden], #panAli[hidden], #panSuc[hidden] { display: none; }
     .tabsAli button { border: 1px solid var(--linea, #24365e); background: transparent; color: var(--claro, #dfe7f5); border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 15px; cursor: pointer; }
     .tabsAli button.on { background: var(--verde, #3aa845); border-color: var(--verde, #3aa845); color: #fff; }
+    .tabsAli button[data-tab="ali"] { background: rgba(242,182,50,.14); border-color: #f2b632; color: #f6cf63; }
+    .tabsAli button[data-tab="ali"]:hover { background: rgba(242,182,50,.24); }
+    .tabsAli button[data-tab="ali"].on { background: linear-gradient(135deg, #f6c445, #e0a21b); border-color: #f2b632; color: #0f1f3d; box-shadow: 0 6px 18px rgba(242,182,50,.28); }
     .aliIntro { text-align: center; color: var(--gris, #9fb0cc); margin: -6px auto 16px; }
     .filtrosAli { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 18px; }
     .filtrosAli select { border: 1px solid var(--linea, #24365e); background: var(--sup2, #13213f); color: #fff; border-radius: 12px; padding: 10px 12px; min-width: 190px; }
