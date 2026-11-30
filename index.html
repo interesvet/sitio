@@ -276,6 +276,9 @@
     .lbx button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 46px; height: 46px; font-size: 26px; line-height: 46px; cursor: pointer; padding: 0; }
     .lbx button:hover { background: rgba(255,255,255,.25); }
     .lbxX { top: 14px; right: 14px; } .lbxP { left: 12px; top: 50%; transform: translateY(-50%); } .lbxN { right: 12px; top: 50%; transform: translateY(-50%); }
+    /* fotos de producto sobre negro */
+    .prod .foto { background-color: #000 !important; }
+    .ficha .fotoG { background: #000 !important; }
   </style>
 </head>
 <body>
@@ -560,7 +563,39 @@
       }
     }
     function selId(id) { return '[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'; }
-    function pintarFoto(id) { var u = S.webF[id] ? LH3 + S.webF[id] + '=w500' : S.fotos[id]; if (!u) return; document.querySelectorAll(selId(id) + ' .foto').forEach(function (f) { f.style.backgroundImage = 'url("' + u.replace(/"/g, '%22') + '")'; f.textContent = ''; }); }
+    /* fondo negro: quita el blanco que rodea al producto (solo el conectado al borde, así no toca etiquetas blancas) */
+    var negroCache = {}, negroEsp = {};
+    function aNegro(u, cb) {
+      if (negroCache[u]) return cb(negroCache[u]);
+      if (negroEsp[u]) return negroEsp[u].push(cb);
+      negroEsp[u] = [cb];
+      var fin = function (r) { negroCache[u] = r; negroEsp[u].forEach(function (f) { f(r); }); delete negroEsp[u]; };
+      var im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = function () {
+        try {
+          var w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
+          var x = c.getContext('2d'); x.drawImage(im, 0, 0);
+          var d = x.getImageData(0, 0, w, h), p = d.data, n = w * h, fuera = new Uint8Array(n), pila = [];
+          var blanco = function (i) { var k = i * 4; return p[k] > 244 && p[k + 1] > 244 && p[k + 2] > 244; };
+          for (var xx = 0; xx < w; xx++) { pila.push(xx, (h - 1) * w + xx); }
+          for (var yy = 0; yy < h; yy++) { pila.push(yy * w, yy * w + w - 1); }
+          while (pila.length) { var i = pila.pop(); if (fuera[i] || !blanco(i)) continue; fuera[i] = 1; var cx = i % w;
+            if (cx > 0) pila.push(i - 1); if (cx < w - 1) pila.push(i + 1); if (i >= w) pila.push(i - w); if (i < n - w) pila.push(i + w); }
+          for (var j = 0; j < n; j++) {
+            var k = j * 4;
+            if (fuera[j]) { p[k + 3] = 0; continue; }
+            var cj = j % w, borde = (cj > 0 && fuera[j - 1]) || (cj < w - 1 && fuera[j + 1]) || (j >= w && fuera[j - w]) || (j < n - w && fuera[j + w]);
+            if (borde) { var m = Math.min(p[k], p[k + 1], p[k + 2]); if (m > 170) p[k + 3] = Math.round(255 * Math.max(0, (255 - m) / 85)); }
+          }
+          x.putImageData(d, 0, 0); fin(c.toDataURL('image/png'));
+        } catch (e) { fin(u); }
+      };
+      im.onerror = function () { fin(u); };
+      im.src = u;
+    }
+    function pintarFoto(id) { var u = S.webF[id] ? LH3 + S.webF[id] + '=w500' : S.fotos[id]; if (!u) return;
+      var poner = function (v) { document.querySelectorAll(selId(id) + ' .foto').forEach(function (f) { f.style.backgroundImage = 'url("' + v.replace(/"/g, '%22') + '")'; f.textContent = ''; }); };
+      if (S.webF[id]) aNegro(u, poner); else poner(u); }
 
     /* ---------- cotización ---------- */
     document.addEventListener('click', function (e) {
@@ -631,9 +666,10 @@
       panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><div class="ficha" data-id="' + esc(id) + '"><h3>' + esc(p.nombre) + '</h3><div id="fCuerpo" style="color:var(--gris);padding:20px 0">Cargando ficha…</div></div>', true);
       llamar('ficha', { id: id }).then(function (f) {
         var sec = function (t, v) { return v ? '<div class="sec"><b>' + t + '</b><div>' + esc(v) + '</div></div>' : ''; }, q = S.cot[id] ? S.cot[id].cant : 0;
-        $('#fCuerpo').outerHTML = '<div style="color:var(--gris);font-size:14px">' + esc([f.lab, cap(f.cat), f.registro ? 'Reg. SADER ' + f.registro : ''].filter(Boolean).join(' · ')) + '</div>' + (S.webF[id] || f.foto ? '<img class="fotoG" src="' + esc(S.webF[id] ? LH3 + S.webF[id] + '=w900' : f.foto) + '" alt="' + esc(f.nombre) + '">' : '') +
+        $('#fCuerpo').outerHTML = '<div style="color:var(--gris);font-size:14px">' + esc([f.lab, cap(f.cat), f.registro ? 'Reg. SADER ' + f.registro : ''].filter(Boolean).join(' · ')) + '</div>' + (S.webF[id] || f.foto ? '<img class="fotoG"' + (S.webF[id] ? ' data-negro="' + esc(LH3 + S.webF[id] + '=w900') + '" style="visibility:hidden"' : ' src="' + esc(f.foto) + '"') + ' alt="' + esc(f.nombre) + '">' : '') +
           sec('Especies', f.especies) + sec('Indicaciones', f.indicaciones) + sec('Dosis', f.dosis) + sec('Tiempo de retiro', f.retiro) + sec('Descripción', f.descripcion) + sec('Advertencias', f.advertencias) +
           '<div style="margin-top:16px"><button class="btn verde" data-d="1">' + (q ? '+1 (llevas ' + nf(q) + ')' : '+ Agregar a mi cotización') + '</button></div>';
+        var gN = document.querySelector('.ficha .fotoG[data-negro]'); if (gN) aNegro(gN.dataset.negro, function (v) { gN.src = v; gN.style.visibility = ''; });
       }).catch(function (e) { $('#fCuerpo').textContent = e.message; });
     }
 
