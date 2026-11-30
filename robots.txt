@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://interesveterinario.com/sitemap.xml
