@@ -276,6 +276,22 @@
     .lbx button { position: absolute; background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 50%; width: 46px; height: 46px; font-size: 26px; line-height: 46px; cursor: pointer; padding: 0; }
     .lbx button:hover { background: rgba(255,255,255,.25); }
     .lbxX { top: 14px; right: 14px; } .lbxP { left: 12px; top: 50%; transform: translateY(-50%); } .lbxN { right: 12px; top: 50%; transform: translateY(-50%); }
+    /* ===== Aula Ganadera ===== */
+    #navAula[hidden] { display: none !important; }
+    .aulaPrev { background: #3a2a05; border: 1px solid #b58a1b; color: #ffd774; border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; font-weight: 600; text-align: center; }
+    .aulaVids { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+    .aulaV { background: var(--sup, #0d1830); border: 1px solid var(--linea, #24365e); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .aulaV .mini { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; cursor: pointer; background: #000 center/cover no-repeat; }
+    .aulaV .mini::after { content: '▶'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(46,170,70,.92); color: #fff; font-size: 26px; line-height: 64px; text-align: center; padding-left: 4px; box-sizing: border-box; box-shadow: 0 6px 20px rgba(0,0,0,.5); transition: transform .2s; }
+    .aulaV .mini:hover::after { transform: translate(-50%, -50%) scale(1.08); }
+    .aulaV .txt { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .aulaV .tema { font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #7fd36b; }
+    .aulaV h3 { margin: 0; font-size: 18px; line-height: 1.3; color: var(--claro, #dfe7f5); }
+    .aulaV p { margin: 0; font-size: 14px; color: var(--gris, #9fb0cc); }
+    .aulaV .prods { font-size: 13px; color: var(--gris, #9fb0cc); }
+    .aulaV .btn { margin-top: auto; align-self: flex-start; }
+    .aulaMarco { width: min(1000px, 100%); aspect-ratio: 16 / 9; }
+    .aulaMarco iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; background: #000; }
   </style>
 </head>
 <body>
@@ -287,6 +303,7 @@
         <a href="#nosotros">Quiénes somos</a>
         <a href="#identidad">Misión y valores</a>
         <a href="#catalogo">Catálogo</a>
+        <a href="#aula" id="navAula" hidden>Aula Ganadera</a>
         <a href="#sucursales">Sucursales</a>
         <a href="#cliente">Quiero ser cliente</a>
         <a href="https://app.interesveterinario.com/portal/">Portal de clientes</a>
@@ -354,6 +371,16 @@
       </div>
     </div>
   </section>
+
+  <section class="bloque" id="aula" hidden>
+    <div class="cont">
+      <div class="aulaPrev" id="aulaPrev" hidden>👁️ Vista previa: esta sección todavía está oculta; solo la ves tú.</div>
+      <div class="tit"><small>Aula Ganadera</small><h2>Videos técnicos para tu ganado</h2><p>Consejos prácticos de sanidad, nutrición y manejo. Si te interesa lo que usamos en el video, cotízalo con un solo botón.</p></div>
+      <div class="chips" id="aulaTemas"></div>
+      <div class="aulaVids" id="aulaVids"></div>
+    </div>
+  </section>
+  <div class="lbx" id="aulaLbx" hidden><button type="button" class="lbxX" aria-label="Cerrar">✕</button><div class="aulaMarco"><iframe title="Video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
 
   <section class="bloque gris" id="sucursales">
     <div class="cont">
@@ -668,7 +695,45 @@
         '<p><b>Tus derechos (ARCO):</b> puedes pedir acceder, rectificar, cancelar u oponerte al uso de tus datos, o revocar tu consentimiento, escribiendo a <a href="mailto:interesveterinariomx@gmail.com">interesveterinariomx@gmail.com</a> o por WhatsApp al 967 125 9693.</p>' +
         '<p>Cualquier cambio a este aviso se publicará en esta página.</p></div>', true);
     }
+    /* ---------- 🎓 Aula Ganadera (oculta hasta que se publique; vista previa con ?aula=CLAVE) ---------- */
+    (function () {
+      var K = 'ivw_aula', clave = '';
+      try { var q = new URLSearchParams(location.search).get('aula'); if (q) { localStorage.setItem(K, q); history.replaceState(null, '', location.pathname + location.hash); } clave = localStorage.getItem(K) || ''; } catch (e) {}
+      var vids = [], tema = '';
+      function pintar() {
+        var l = vids.filter(function (v) { return !tema || v.tema === tema; });
+        $('#aulaVids').innerHTML = l.length ? l.map(function (v) {
+          return '<div class="aulaV"><button type="button" class="mini" data-yt="' + esc(v.yt) + '" aria-label="Ver video: ' + esc(v.titulo) + '" style="background-image:url(&quot;https://i.ytimg.com/vi/' + esc(v.yt) + '/hqdefault.jpg&quot;)"></button>' +
+            '<div class="txt"><span class="tema">' + esc(v.tema || '') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') +
+            (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-aulacot="' + esc(v.id) + '">🛒 Cotizar productos del video</button>' : '') + '</div></div>';
+        }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, nuevos videos.</p>';
+      }
+      llamar('aula', { clave: clave }).then(function (r) {
+        if (!r || !r.visible) { if (clave) try { localStorage.removeItem(K); } catch (e) {} return; }
+        vids = r.videos || [];
+        $('#aula').hidden = false; $('#navAula').hidden = false; $('#aulaPrev').hidden = r.vista !== 'previa';
+        var temas = []; vids.forEach(function (v) { if (v.tema && temas.indexOf(v.tema) < 0) temas.push(v.tema); });
+        $('#aulaTemas').innerHTML = temas.length > 1 ? ['<button type="button" class="chip on" data-tema="">Todos</button>'].concat(temas.map(function (t) { return '<button type="button" class="chip" data-tema="' + esc(t) + '">' + esc(t) + '</button>'; })).join('') : '';
+        pintar();
+        if (location.hash === '#aula') setTimeout(function () { $('#aula').scrollIntoView(); }, 300);
+      }).catch(function () {});
+      $('#aulaTemas').addEventListener('click', function (e) { var b = e.target.closest('[data-tema]'); if (!b) return; tema = b.dataset.tema; document.querySelectorAll('#aulaTemas .chip').forEach(function (c) { c.classList.toggle('on', c === b); }); pintar(); });
+      var lb = $('#aulaLbx'), ifr = lb.querySelector('iframe');
+      function cerrarV() { lb.hidden = true; ifr.src = 'about:blank'; document.body.style.overflow = ''; }
+      $('#aulaVids').addEventListener('click', function (e) {
+        var m = e.target.closest('[data-yt]');
+        if (m) { ifr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(m.dataset.yt) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1'; lb.hidden = false; document.body.style.overflow = 'hidden'; return; }
+        var c = e.target.closest('[data-aulacot]');
+        if (c) { var v = vids.find(function (x) { return x.id === c.dataset.aulacot; }); if (!v) return;
+          v.prods.forEach(function (p) { if (!S.cot[p.id]) S.cot[p.id] = { cant: 1, nombre: p.nombre }; });
+          guardar(); pintarFlot(); toast('Agregados a tu cotización'); abrirCot(); }
+      });
+      lb.querySelector('.lbxX').onclick = cerrarV;
+      lb.addEventListener('click', function (e) { if (e.target === lb) cerrarV(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) cerrarV(); });
+    })();
   })();
+
   </script>
 </body>
 </html>
