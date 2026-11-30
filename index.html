@@ -581,6 +581,20 @@
           for (var yy = 0; yy < h; yy++) { pila.push(yy * w, yy * w + w - 1); }
           while (pila.length) { var i = pila.pop(); if (fuera[i] || !blanco(i)) continue; fuera[i] = 1; var cx = i % w;
             if (cx > 0) pila.push(i - 1); if (cx < w - 1) pila.push(i + 1); if (i >= w) pila.push(i - w); if (i < n - w) pila.push(i + w); }
+          /* envases blancos: lo quitado que queda dentro del contorno del producto se devuelve */
+          var pts = [];
+          for (var ry = 0; ry < h; ry++) { var l = -1, rr = -1, cnt = 0; for (var rx = 0; rx < w; rx++) if (!fuera[ry * w + rx]) { cnt++; if (l < 0) l = rx; rr = rx; } if (cnt > 3) pts.push([l, ry], [rr + 1, ry]); }
+          if (pts.length > 4) {
+            pts.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+            var cr = function (o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }, lo = [], up = [];
+            pts.forEach(function (q) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); });
+            for (var t = pts.length - 1; t >= 0; t--) { var q = pts[t]; while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+            var hull = lo.slice(0, -1).concat(up.slice(0, -1)), hc = document.createElement('canvas'); hc.width = w; hc.height = h;
+            var hx = hc.getContext('2d'); hx.beginPath(); hull.forEach(function (q, z) { z ? hx.lineTo(q[0], q[1]) : hx.moveTo(q[0], q[1]); }); hx.closePath(); hx.fill();
+            var hd = hx.getImageData(0, 0, w, h).data, area = 0, dentro = 0;
+            for (var z = 0; z < n; z++) if (hd[z * 4 + 3] > 128) { area++; if (fuera[z]) dentro++; }
+            if (area && dentro / area < 0.15) for (var z2 = 0; z2 < n; z2++) if (fuera[z2] && hd[z2 * 4 + 3] > 128) fuera[z2] = 0;
+          }
           for (var j = 0; j < n; j++) {
             var k = j * 4;
             if (fuera[j]) { p[k + 3] = 0; continue; }
