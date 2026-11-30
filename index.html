@@ -358,6 +358,8 @@
     .aliLabs button { background: #fff; border: 2px solid transparent; border-radius: 12px; height: 64px; padding: 6px 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .15s, transform .15s; }
     .aliLabs button:hover { border-color: #3aa845; transform: translateY(-2px); }
     .aliLabs img { max-width: 100%; max-height: 100%; object-fit: contain; } .aliLabs b { color: #0f1f3d; font-size: 12px; }
+    .aliDe { font-size: 12.5px; color: var(--gris, #9fb0cc); margin-top: 4px; }
+    .aliChips button[data-aliver] { cursor: pointer; } .aliChips button[data-aliver]:hover { border-color: #3aa845; }
     .aliAcc { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
   </style>
 </head>
@@ -773,7 +775,7 @@
       var e = $('#aliEdo').value, m = $('#aliMun').value;
       var l = alisOrden().filter(function (a) { return (!e || a.estado === e) && (!m || a.municipio === m); });
       $('#alis').innerHTML = l.length ? l.map(function (a) {
-        return '<div class="tarjeta ali niv' + esc(a.nivel) + '"><div class="aliCab">' + logoAli(a, 'aliLogo') + '<div><h3>' + esc(a.nombre) + '</h3><span class="nivel">' + (NIV[a.nivel] || NIV.Aliado) + '</span></div></div>' +
+        return '<div class="tarjeta ali niv' + esc(a.nivel) + '"><div class="aliCab">' + logoAli(a, 'aliLogo') + '<div><h3>' + esc(a.nombre) + '</h3><span class="nivel">' + (NIV[a.nivel] || NIV.Aliado) + '</span>' + (a.de ? '<div class="aliDe">Punto de venta de ' + esc(a.de) + '</div>' : '') + '</div></div>' +
           '<p class="aliLug">📍 ' + esc([a.municipio, a.estado].filter(Boolean).join(', ') || a.direccion) + (a.km !== undefined ? ' · <b>' + km(a.km) + '</b>' : '') + '</p>' +
           (a.servicios && a.servicios.length ? '<div class="aliChips">' + a.servicios.slice(0, 3).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + (a.servicios.length > 3 ? '<span>+' + (a.servicios.length - 3) + '</span>' : '') + '</div>' : '') +
           '<div class="acc"><button type="button" class="btn verde chico" data-aliver="' + esc(a.id) + '">Ver perfil</button>' + (a.tel ? '<a class="btn borde chico" href="' + waAli(a) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '</div></div>';
@@ -792,7 +794,7 @@
       var chips = function (l) { return '<div class="aliChips">' + l.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>'; };
       var vis = labsVisibles(), labs = []; (a.prods || []).forEach(function (p) { if (p.lab && vis.indexOf(p.lab) >= 0 && labs.indexOf(p.lab) < 0) labs.push(p.lab); }); labs.sort(function (x, y) { return x.localeCompare(y, 'es'); });
       panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><div class="aliPerfil niv' + esc(a.nivel) + '">' +
-        '<div class="aliCab grande">' + logoAli(a, 'aliLogo') + '<div><h3>' + esc(a.nombre) + '</h3><span class="nivel">' + (NIV[a.nivel] || NIV.Aliado) + '</span><div class="autorizado">✔ Aliado autorizado Interés Veterinario' + (a.desde ? ' · desde ' + esc(a.desde) : '') + '</div></div></div>' +
+        '<div class="aliCab grande">' + logoAli(a, 'aliLogo') + '<div><h3>' + esc(a.nombre) + '</h3><span class="nivel">' + (NIV[a.nivel] || NIV.Aliado) + '</span><div class="autorizado">✔ Aliado autorizado Interés Veterinario' + (a.desde ? ' · desde ' + esc(a.desde) : '') + '</div>' + (a.de ? '<div class="aliDe">📍 Punto de venta de ' + esc(a.de) + '</div>' : '') + '</div></div>' +
         (a.desc ? '<p class="aliDesc">' + esc(a.desc) + '</p>' : '') +
         '<div class="aliDatos">' + dato('🩺', 'Responsable', a.responsable ? esc(a.responsable) + (a.cedula ? ' · Céd. prof. ' + esc(a.cedula) : '') : '') +
           dato('📍', 'Dirección', esc([a.direccion, a.municipio, a.estado].filter(Boolean).join(', ')) + (a.km !== undefined ? ' · <b>' + km(a.km) + '</b>' : '') + ' · <a href="' + esc(mapa) + '" target="_blank" rel="noopener">Cómo llegar</a>') +
@@ -800,6 +802,8 @@
         (a.servicios && a.servicios.length ? '<h4>Servicios</h4>' + chips(a.servicios) : '') +
         (a.especies && a.especies.length ? '<h4>Especies que atiende</h4>' + chips(a.especies) : '') +
         (labs.length ? '<h4>Laboratorios que maneja</h4><p class="aliNota">Toca un laboratorio para ver sus productos.</p><div class="aliLabs">' + labs.map(function (l) { var info = S.labsInfo[l] || {}; return '<button type="button" data-alilab="' + esc(l) + '" title="' + esc(l) + '">' + (info.logo ? '<img src="' + esc(logoDe(l)) + '" alt="' + esc(l) + '" loading="lazy">' : '<b>' + esc(l) + '</b>') + '</button>'; }).join('') + '</div>' : '') +
+        (function () { var base = a.deId || a.id, otros = S.alis.filter(function (x) { return x.id !== a.id && (x.id === base || x.deId === base); });
+          return otros.length ? '<h4>' + (a.de ? 'También lo encuentras en' : 'Otros puntos de venta') + '</h4><div class="aliChips">' + otros.map(function (x) { return '<button type="button" data-aliver="' + esc(x.id) + '">📍 ' + esc(x.nombre) + (x.municipio ? ' · ' + esc(x.municipio) : '') + '</button>'; }).join('') + '</div>' : ''; })() +
         '<div class="acc aliAcc"><button type="button" class="btn verde" data-alicot="' + esc(a.id) + '">🛒 Cotizar con este aliado</button>' + (a.tel ? '<a class="btn borde" href="' + waAli(a) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn borde" href="tel:+52' + esc(String(a.tel).slice(-10)) + '">📞 Llamar</a>' : '') + '</div></div>', true);
     }
     document.addEventListener('click', function (e) {
