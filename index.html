@@ -696,11 +696,11 @@
       var g = function (k, d) { try { return localStorage.getItem('ivw_' + k) || d; } catch (e) { return d; } };
       panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><h3>Mi cotización</h3><p style="color:var(--gris);margin:0">Tu asesor te responde por WhatsApp para darte la información necesaria.</p><div id="lCot"></div>' +
         '<form id="fCot" class="campos" style="margin-top:14px" novalidate>' +
-        '<div class="campo"><label for="qNombre">Tu nombre *</label><input id="qNombre" autocomplete="name" value="' + esc(g('nombre', '')) + '"></div>' +
-        '<div class="campo"><label for="qTel">WhatsApp *</label><input id="qTel" inputmode="tel" autocomplete="tel" value="' + esc(g('tel', '')) + '"></div>' +
+        '<div class="campo"><label for="qNombre">Tu nombre *</label><input id="qNombre" autocomplete="name" value="' + esc(g('nombre', '') || (S.perfil && S.perfil.nombre) || '') + '"></div>' +
+        '<div class="campo"><label for="qTel">WhatsApp *</label><input id="qTel" inputmode="tel" autocomplete="tel" value="' + esc(g('tel', '') || (S.perfil && S.perfil.tel) || '') + '"></div>' +
         '<div class="campo"><label for="qTipo">Soy…</label><select id="qTipo">' + ['Farmacia', 'Rancho / productor', 'MVZ', 'Clínica veterinaria', 'Distribuidor', 'Persona'].map(function (x) { return '<option' + (g('tipo', '') === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></div>' +
         '<div class="campo"><label for="qLoc">Localidad</label><input id="qLoc" value="' + esc(g('loc', '')) + '"></div>' +
-        '<div class="campo ancho"><label for="qSuc">Enviar a</label><select id="qSuc">' + opcionesDestino(S.destino || g('suc', '')) + '</select></div>' +
+        '<div class="campo ancho"><label for="qSuc">Enviar a</label><select id="qSuc">' + opcionesDestino(S.destino || S.destPref || g('suc', '')) + '</select></div>' +
         '<div class="campo ancho"><label for="qNota">Comentario (opcional)</label><textarea id="qNota" rows="2" placeholder="Ej. lo necesito el viernes; también busco…"></textarea></div>' +
         '<div class="trampa" aria-hidden="true"><input id="qWeb" tabindex="-1" autocomplete="off"></div>' +
         '<label class="priv campo ancho"><input type="checkbox" id="qPriv"> <span>Acepto el <a href="#" data-aviso>aviso de privacidad</a>.</span></label>' +
@@ -844,7 +844,13 @@
     var SK = 'ivw_ses';
     function sesion() { try { return JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) { return null; } }
     function guardarSesion(r) { try { localStorage.setItem(SK, JSON.stringify({ token: r.token, nombre: r.nombre, correo: r.correo })); } catch (e) {} }
-    function salirSesion() { try { localStorage.removeItem(SK); } catch (e) {} }
+    function salirSesion() { try { localStorage.removeItem(SK); } catch (e) {} S.perfil = null; S.destPref = ''; }
+    /** Cliente con sesión: su punto de venta preferido (primera opción al cotizar) y sus datos para llenar la cotización. */
+    function cargarPerfil() {
+      var ses = sesion(); if (!ses) return;
+      llamar('perfil', { token: ses.token }).then(function (r) { if (!r || !r.sesion) return; S.perfil = r; S.destPref = r.destino || ''; if ($('#qSuc') && !S.destino && S.destPref) $('#qSuc').innerHTML = opcionesDestino(S.destPref); }).catch(function () {});
+    }
+    setTimeout(cargarPerfil, 0);
     /** Paso del código: se usa en el alta y al entrar. reenviar() vuelve a pedir el código; alOk(r) al confirmar. */
     function pasoCodigo(el, correo, alta, reenviar, alOk) {
       el.innerHTML = '<h3>📧 Revisa tu correo</h3><p style="color:var(--gris)">Te mandamos un código de 6 dígitos a <b>' + esc(correo) + '</b>' + (alta ? ' para confirmar tu registro' : '') + '. Si no lo ves, revisa la carpeta de spam o promociones.</p>' +
@@ -854,7 +860,7 @@
       var ir = function () {
         var c = inp.value.replace(/\D/g, ''); if (c.length !== 6) return toast('Escribe los 6 dígitos', true);
         b.disabled = true; b.textContent = 'Revisando…';
-        llamar('confirmar', { correo: correo, codigo: c }).then(function (r) { guardarSesion(r); alOk(r); cargarAula(); })
+        llamar('confirmar', { correo: correo, codigo: c }).then(function (r) { guardarSesion(r); alOk(r); cargarAula(); cargarPerfil(); })
           .catch(function (er) { toast(er.message, true); b.disabled = false; b.textContent = 'Confirmar'; });
       };
       b.onclick = ir; inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); ir(); } };
