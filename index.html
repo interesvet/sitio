@@ -113,7 +113,7 @@
     .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
     .prod { background: #fff; border: 1px solid var(--borde); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .15s, transform .15s; }
     .prod:hover { box-shadow: var(--sombra); transform: translateY(-2px); }
-    .prod .foto { aspect-ratio: 1 / 1; background: #f3f5f9 center/contain no-repeat; display: flex; align-items: center; justify-content: center; font-size: 42px; cursor: pointer; border-bottom: 1px solid var(--borde); }
+    .prod .foto { aspect-ratio: 1 / 1; background: #fff center/contain no-repeat; background-origin: content-box; padding: 10px; display: flex; align-items: center; justify-content: center; font-size: 42px; cursor: pointer; border-bottom: 1px solid var(--borde); }
     .prod .info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .prod .info b { font-size: 15px; line-height: 1.3; cursor: pointer; color: var(--navy); }
     .prod .info small { color: var(--gris); font-size: 13px; }
@@ -348,7 +348,10 @@
     $('#menu').onclick = function (e) { if (e.target.closest('a')) $('#menu').classList.remove('abierto'); };
 
     /* ---------- datos ---------- */
-    S.lab = null; S.labsInfo = {};
+    S.lab = null; S.labsInfo = {}; S.webF = {};
+    var LH3 = 'https://lh3.googleusercontent.com/d/';
+    try { var wf = JSON.parse(localStorage.getItem('ivw_fotos') || 'null'); if (wf && Date.now() - wf.t < 3600000) S.webF = wf.m; } catch (e) {}
+    llamar('fotosWeb').then(function (m) { S.webF = m || {}; try { localStorage.setItem('ivw_fotos', JSON.stringify({ t: Date.now(), m: S.webF })); } catch (e) {} document.querySelectorAll('.prod[data-id]').forEach(function (r) { pintarFoto(r.dataset.id); }); }).catch(function () {});
     try { var lc = JSON.parse(localStorage.getItem('ivw_labs') || 'null'); if (lc && Date.now() - lc.t < 86400000) lc.l.forEach(function (x) { S.labsInfo[x.lab] = x; }); } catch (e) {}
     function cargarLabs() {
       llamar('labs').then(function (l) { l.forEach(function (x) { S.labsInfo[x.lab] = x; }); try { localStorage.setItem('ivw_labs', JSON.stringify({ t: Date.now(), l: l })); } catch (e) {} if (S.cat.length) { pintarLabs(); cifras(); if (S.lab) pintarCab(); } }).catch(function () {});
@@ -378,17 +381,36 @@
     }
     function cifras() { var v = labsVisibles(); if (!v.length) return; $('#nLab').textContent = v.length; $('#nProd').textContent = S.cat.filter(function (p) { return v.indexOf(p.lab) >= 0; }).length; }
     function labDe(p) { return labsVisibles().indexOf(p.lab) >= 0 ? p.lab : OTROS; }
+    /** Logotipos con fondo liso oscuro (VyQ, Riverfarma): el color de las esquinas se vuelve transparente. */
+    var SIN_FONDO = ['vyq', 'riverfarma'], logoProc = {};
+    function logoDe(l) {
+      var info = S.labsInfo[l] || {}; if (!info.logo) return '';
+      if (SIN_FONDO.indexOf(norm(l).replace(/[^a-z0-9]/g, '')) < 0) return info.logo;
+      if (logoProc[l]) return logoProc[l];
+      logoProc[l] = info.logo;
+      var im = new Image(); im.onload = function () {
+        try {
+          var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; var x = c.getContext('2d'); x.drawImage(im, 0, 0);
+          var d = x.getImageData(0, 0, c.width, c.height), p = d.data, w = c.width, h = c.height, q = [0, w - 1, (h - 1) * w, h * w - 1], r = 0, g = 0, b = 0;
+          q.forEach(function (i) { r += p[i * 4]; g += p[i * 4 + 1]; b += p[i * 4 + 2]; }); r /= 4; g /= 4; b /= 4;
+          for (var i = 0; i < p.length; i += 4) { var dd = Math.hypot(p[i] - r, p[i + 1] - g, p[i + 2] - b); if (dd < 60) p[i + 3] = 0; else if (dd < 110) p[i + 3] = Math.round(255 * (dd - 60) / 50); }
+          x.putImageData(d, 0, 0); logoProc[l] = c.toDataURL('image/png');
+          document.querySelectorAll('[data-lab="' + l + '"] img, .labCab img[data-l="' + l + '"]').forEach(function (e) { e.src = logoProc[l]; });
+        } catch (e) {}
+      }; im.src = info.logo;
+      return info.logo;
+    }
     function pintarLabs() {
       var lista = labsVisibles();
       if (!lista.length) { $('#labsG').innerHTML = '<div class="esq lab-esq"></div><div class="esq lab-esq"></div><div class="esq lab-esq"></div><div class="esq lab-esq"></div>'; return; }
       $('#labsG').innerHTML = lista.map(function (l) {
         var info = S.labsInfo[l] || {}, n = S.labsN[l];
-        return '<div class="lab' + (S.lab === l ? ' on' : '') + '" data-lab="' + esc(l) + '" role="button" tabindex="0"><div class="logo">' + (info.logo ? '<img src="' + esc(info.logo) + '" alt="' + esc(l) + '" loading="lazy">' : '<b>' + esc(l === OTROS ? 'Otras marcas' : l) + '</b>') + '</div><small>' + n + ' producto' + (n === 1 ? '' : 's') + '</small></div>';
+        return '<div class="lab' + (S.lab === l ? ' on' : '') + '" data-lab="' + esc(l) + '" role="button" tabindex="0"><div class="logo">' + (info.logo ? '<img src="' + esc(logoDe(l)) + '" alt="' + esc(l) + '" loading="lazy">' : '<b>' + esc(l === OTROS ? 'Otras marcas' : l) + '</b>') + '</div><small>' + n + ' producto' + (n === 1 ? '' : 's') + '</small></div>';
       }).join('');
     }
     function pintarCab() {
       var l = S.lab, info = S.labsInfo[l] || {}, n = l === OTROS ? 'Otras marcas' : l;
-      $('#labCab').innerHTML = (info.logo ? '<img src="' + esc(info.logo) + '" alt="">' : '') + '<div class="txt"><h3>' + esc(n) + '</h3>' + (info.acerca ? '<p id="labTxt">' + esc(info.acerca) + '</p><a href="#" id="labMas" style="font-size:13px">Leer más</a>' : '') +
+      $('#labCab').innerHTML = (info.logo ? '<img src="' + esc(logoDe(l)) + '" alt="" data-l="' + esc(l) + '">' : '') + '<div class="txt"><h3>' + esc(n) + '</h3>' + (info.acerca ? '<p id="labTxt">' + esc(info.acerca) + '</p><a href="#" id="labMas" style="font-size:13px">Leer más</a>' : '') +
         (info.web ? ' <a href="' + esc(/^http/.test(info.web) ? info.web : 'https://' + info.web) + '" target="_blank" rel="noopener" style="font-size:13px;margin-left:8px">Sitio del laboratorio ↗</a>' : '') + '</div><button class="btn borde chico" id="labCerrar">← Todos los laboratorios</button>';
       var m = $('#labMas'); if (m) m.onclick = function (e) { e.preventDefault(); $('#labTxt').classList.toggle('todo'); m.textContent = $('#labTxt').classList.contains('todo') ? 'Leer menos' : 'Leer más'; };
       $('#labCerrar').onclick = function () { S.lab = null; pintarLabs(); pintarCat(); document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' }); };
@@ -412,7 +434,7 @@
     }
     function tarjeta(p) {
       var q = S.cot[p.id] ? S.cot[p.id].cant : 0;
-      return '<div class="prod" data-id="' + esc(p.id) + '"><div class="foto" data-ficha="1">' + (S.fotos[p.id] ? '' : '💊') + '</div><div class="info"><b data-ficha="1">' + esc(p.nombre) + '</b><small>' + esc([p.lab, cap(p.cat)].filter(Boolean).join(' · ')) + '</small>' +
+      return '<div class="prod" data-id="' + esc(p.id) + '"><div class="foto" data-ficha="1">' + (S.fotos[p.id] || S.webF[p.id] ? '' : '💊') + '</div><div class="info"><b data-ficha="1">' + esc(p.nombre) + '</b><small>' + esc([p.lab, cap(p.cat)].filter(Boolean).join(' · ')) + '</small>' +
         '<div class="acc">' + (q ? '<div class="cant"><button data-d="-1" aria-label="Menos">−</button><input value="' + nf(q) + '" inputmode="decimal" data-q="1" aria-label="Cantidad"><button data-d="1" aria-label="Más">+</button></div>' : '<button class="btn verde chico" data-d="1">+ Cotizar</button>') + '</div></div></div>';
     }
     function pintarCat() {
@@ -430,7 +452,7 @@
     var pendFotos = [], tFotos = null;
     var obs = 'IntersectionObserver' in window ? new IntersectionObserver(function (ents) {
       ents.forEach(function (e) { if (!e.isIntersecting) return; obs.unobserve(e.target); var id = e.target.dataset.id, p = S.cat.find(function (x) { return x.id === id; });
-        if (p && p.foto && S.fotos[id] === undefined && pendFotos.indexOf(id) < 0) pendFotos.push(id); });
+        if (p && p.foto && !S.webF[id] && S.fotos[id] === undefined && pendFotos.indexOf(id) < 0) pendFotos.push(id); });
       clearTimeout(tFotos); tFotos = setTimeout(pedirFotos, 120);
     }, { rootMargin: '300px' }) : { observe: function () {}, unobserve: function () {} };
     function pedirFotos() {
@@ -442,7 +464,7 @@
       }
     }
     function selId(id) { return '[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'; }
-    function pintarFoto(id) { var u = S.fotos[id]; if (!u) return; document.querySelectorAll(selId(id) + ' .foto').forEach(function (f) { f.style.backgroundImage = 'url("' + u.replace(/"/g, '%22') + '")'; f.textContent = ''; }); }
+    function pintarFoto(id) { var u = S.webF[id] ? LH3 + S.webF[id] + '=w500' : S.fotos[id]; if (!u) return; document.querySelectorAll(selId(id) + ' .foto').forEach(function (f) { f.style.backgroundImage = 'url("' + u.replace(/"/g, '%22') + '")'; f.textContent = ''; }); }
 
     /* ---------- cotización ---------- */
     document.addEventListener('click', function (e) {
@@ -513,7 +535,7 @@
       panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><div class="ficha" data-id="' + esc(id) + '"><h3>' + esc(p.nombre) + '</h3><div id="fCuerpo" style="color:var(--gris);padding:20px 0">Cargando ficha…</div></div>', true);
       llamar('ficha', { id: id }).then(function (f) {
         var sec = function (t, v) { return v ? '<div class="sec"><b>' + t + '</b><div>' + esc(v) + '</div></div>' : ''; }, q = S.cot[id] ? S.cot[id].cant : 0;
-        $('#fCuerpo').outerHTML = '<div style="color:var(--gris);font-size:14px">' + esc([f.lab, cap(f.cat), f.registro ? 'Reg. SADER ' + f.registro : ''].filter(Boolean).join(' · ')) + '</div>' + (f.foto ? '<img class="fotoG" src="' + esc(f.foto) + '" alt="' + esc(f.nombre) + '">' : '') +
+        $('#fCuerpo').outerHTML = '<div style="color:var(--gris);font-size:14px">' + esc([f.lab, cap(f.cat), f.registro ? 'Reg. SADER ' + f.registro : ''].filter(Boolean).join(' · ')) + '</div>' + (S.webF[id] || f.foto ? '<img class="fotoG" src="' + esc(S.webF[id] ? LH3 + S.webF[id] + '=w900' : f.foto) + '" alt="' + esc(f.nombre) + '">' : '') +
           sec('Especies', f.especies) + sec('Indicaciones', f.indicaciones) + sec('Dosis', f.dosis) + sec('Tiempo de retiro', f.retiro) + sec('Descripción', f.descripcion) + sec('Advertencias', f.advertencias) +
           '<div style="margin-top:16px"><button class="btn verde" data-d="1">' + (q ? '+1 (llevas ' + nf(q) + ')' : '+ Agregar a mi cotización') + '</button></div>';
       }).catch(function (e) { $('#fCuerpo').textContent = e.message; });
