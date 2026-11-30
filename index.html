@@ -291,7 +291,7 @@
     .aulaV .prods { font-size: 13px; color: var(--gris, #9fb0cc); }
     .aulaV .btn { margin-top: auto; align-self: flex-start; }
     .aulaVids > p { grid-column: 1 / -1; }
-    .aulaMarco { width: min(1000px, 100%); aspect-ratio: 16 / 9; }
+    .aulaMarco { width: 100%; aspect-ratio: 16 / 9; }
     .aulaMarco iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; background: #000; }
     /* ===== menú superior: mejor distribuido ===== */
     header.top .cont { max-width: 1320px; gap: 14px; }
@@ -309,6 +309,21 @@
       header.top .portal { margin-left: 8px; }
     }
     @media (max-width: 520px) { header.top .portal { display: none; } }
+    .aulaSes { text-align: center; color: var(--gris, #9fb0cc); font-size: 14.5px; margin: -6px auto 18px; max-width: 760px; }
+    .aulaSes a { color: #8fe07c; font-weight: 600; }
+    .aulaV .mini .muestra { position: absolute; left: 10px; top: 10px; background: rgba(0,0,0,.72); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .aulaCaja { position: relative; width: min(1000px, 100%); }
+    .aulaMarco iframe, .aulaMarco > div { width: 100%; height: 100%; border: 0; border-radius: 10px; background: #000; }
+    .aulaCta { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; background: rgba(5,12,26,.93); border-radius: 10px; }
+    .aulaCta[hidden] { display: none; }
+    .aulaCta h3 { margin: 0 0 8px; color: #fff; font-size: 22px; } .aulaCta p { color: var(--gris, #9fb0cc); margin: 0 0 16px; max-width: 480px; }
+    .aulaCta .acc { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .aulaCta .btn.borde { background: transparent; color: #fff; border-color: #fff; }
+    .codigoF { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .codigoF input { flex: 1 1 180px; font-size: 18px; letter-spacing: 2px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linea, #24365e); background: var(--sup2, #13213f); color: #fff; }
+    #kCod { letter-spacing: 8px; text-align: center; font-weight: 700; }
+    .privAyuda { display: block; margin-top: 8px; font-size: 12.5px; color: var(--gris, #9fb0cc); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.4); }
   </style>
 </head>
 <body>
@@ -393,11 +408,14 @@
     <div class="cont">
       <div class="aulaPrev" id="aulaPrev" hidden>👁️ Vista previa: esta sección todavía está oculta; solo la ves tú.</div>
       <div class="tit"><small>Aula Ganadera</small><h2>Videos técnicos para tu ganado</h2><p>Consejos prácticos de sanidad, nutrición y manejo. Si te interesa lo que usamos en el video, cotízalo con un solo botón.</p></div>
+      <div class="aulaSes" id="aulaSes"></div>
       <div class="chips" id="aulaTemas"></div>
       <div class="aulaVids" id="aulaVids"></div>
     </div>
   </section>
-  <div class="lbx" id="aulaLbx" hidden><button type="button" class="lbxX" aria-label="Cerrar">✕</button><div class="aulaMarco"><iframe title="Video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>
+  <div class="lbx" id="aulaLbx" hidden><button type="button" class="lbxX" aria-label="Cerrar">✕</button><div class="aulaCaja"><div class="aulaMarco" id="aulaMarco"></div>
+    <div class="aulaCta" id="aulaCta" hidden><div><h3>🔒 El video completo es para clientes</h3><p>Regístrate gratis con tu correo y ve completos todos los videos de Aula Ganadera. Te toma un minuto.</p>
+      <div class="acc"><a href="#cliente" class="btn verde" data-ctaalta>Registrarme gratis</a><a href="#" class="btn borde" data-ctaentrar>Ya me registré · Entrar</a></div></div></div></div></div>
 
   <section class="bloque gris" id="sucursales">
     <div class="cont">
@@ -420,14 +438,14 @@
           <div class="campo"><label for="cNegocio">Negocio o rancho</label><input id="cNegocio" autocomplete="organization"></div>
           <div class="campo"><label for="cTipo">Soy…</label><select id="cTipo"><option>Farmacia</option><option>Rancho / productor</option><option>MVZ</option><option>Clínica veterinaria</option><option>Distribuidor</option><option>Persona</option></select></div>
           <div class="campo"><label for="cTel">WhatsApp (10 dígitos) *</label><input id="cTel" inputmode="tel" autocomplete="tel" required></div>
-          <div class="campo"><label for="cCorreo">Correo</label><input id="cCorreo" type="email" autocomplete="email"></div>
+          <div class="campo"><label for="cCorreo">Correo *</label><input id="cCorreo" type="email" autocomplete="email" required placeholder="Te mandaremos un código para confirmarlo"></div>
           <div class="campo"><label for="cLoc">Localidad / municipio</label><input id="cLoc"></div>
           <div class="campo"><label for="cEdo">Estado</label><select id="cEdo"><option>Chiapas</option><option>Campeche</option><option>Tabasco</option><option>Yucatán</option><option>Quintana Roo</option><option>Veracruz</option><option>Oaxaca</option><option>Otro</option></select></div>
           <div class="campo"><label for="cSuc">Sucursal</label><select id="cSuc"></select></div>
           <div class="campo ancho"><label for="cMsg">¿Qué productos usas o qué necesitas?</label><textarea id="cMsg" rows="3"></textarea></div>
           <div class="trampa" aria-hidden="true"><label>Sitio web<input id="cWeb" tabindex="-1" autocomplete="off"></label></div>
           <label class="priv campo ancho"><input type="checkbox" id="cPriv"> <span>Acepto que Interés Veterinario use mis datos para contactarme, de acuerdo con el <a href="#" data-aviso>aviso de privacidad</a>.</span></label>
-          <div class="campo ancho"><button class="btn verde" id="bCliente">Enviar mis datos</button></div>
+          <div class="campo ancho"><button class="btn verde" id="bCliente" disabled>Enviar mis datos</button><small class="privAyuda">Para enviar, acepta el aviso de privacidad. Te llegará un código a tu correo para confirmar tu registro.</small></div>
         </div>
       </form>
     </div>
@@ -640,10 +658,11 @@
         '<div class="campo ancho"><label for="qSuc">Enviar a la sucursal</label><select id="qSuc">' + S.sucs.map(function (s) { return '<option value="' + esc(s.id) + '"' + (g('suc', '') === s.id ? ' selected' : '') + '>' + esc(s.nombre) + (s.direccion ? ' · ' + esc(s.direccion.split(',').slice(-2).join(',').trim()) : '') + '</option>'; }).join('') + '</select></div>' +
         '<div class="campo ancho"><label for="qNota">Comentario (opcional)</label><textarea id="qNota" rows="2" placeholder="Ej. lo necesito el viernes; también busco…"></textarea></div>' +
         '<div class="trampa" aria-hidden="true"><input id="qWeb" tabindex="-1" autocomplete="off"></div>' +
-        '<label class="priv campo ancho"><input type="checkbox" id="qPriv" checked> <span>Acepto el <a href="#" data-aviso>aviso de privacidad</a>.</span></label>' +
-        '<div class="campo ancho"><button class="btn verde" id="bCot">📲 Enviar por WhatsApp</button></div></form>');
+        '<label class="priv campo ancho"><input type="checkbox" id="qPriv"> <span>Acepto el <a href="#" data-aviso>aviso de privacidad</a>.</span></label>' +
+        '<div class="campo ancho"><button class="btn verde" id="bCot" disabled>📲 Enviar por WhatsApp</button><small class="privAyuda">Para enviar, acepta el aviso de privacidad.</small></div></form>');
       pintarCot();
       $('#fCot').onsubmit = enviarCot;
+      $('#qPriv').onchange = function () { $('#bCot').disabled = !this.checked; };
     }
     function pintarCot() {
       var ids = Object.keys(S.cot), el = $('#lCot'); if (!el) return;
@@ -668,7 +687,7 @@
         panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><h3>✔ ¡Listo!</h3><p>Tu cotización quedó registrada en la sucursal <b>' + esc(suc.nombre || '') + '</b>. Toca el botón para mandarla por WhatsApp; tu asesor te responde con tu precio.</p>' +
           '<a class="btn verde" style="width:100%;margin-top:6px" href="' + esc(wa) + '" target="_blank" rel="noopener">📲 Abrir WhatsApp y enviar</a>', true);
         try { window.open(wa, '_blank', 'noopener'); } catch (x) {}
-      }).catch(function (er) { toast(er.message, true); b.disabled = false; b.textContent = '📲 Enviar por WhatsApp'; });
+      }).catch(function (er) { toast(er.message, true); b.disabled = !$('#qPriv').checked; b.textContent = '📲 Enviar por WhatsApp'; });
     }
     function ficha(id) {
       var p = prodDe(id);
@@ -691,18 +710,58 @@
       }).join('');
     }
 
-    /* ---------- quiero ser cliente ---------- */
+    /* ---------- quiero ser cliente (con correo confirmado por código) ---------- */
+    var SK = 'ivw_ses';
+    function sesion() { try { return JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) { return null; } }
+    function guardarSesion(r) { try { localStorage.setItem(SK, JSON.stringify({ token: r.token, nombre: r.nombre, correo: r.correo })); } catch (e) {} }
+    function salirSesion() { try { localStorage.removeItem(SK); } catch (e) {} }
+    /** Paso del código: se usa en el alta y al entrar. reenviar() vuelve a pedir el código; alOk(r) al confirmar. */
+    function pasoCodigo(el, correo, alta, reenviar, alOk) {
+      el.innerHTML = '<h3>📧 Revisa tu correo</h3><p style="color:var(--gris)">Te mandamos un código de 6 dígitos a <b>' + esc(correo) + '</b>' + (alta ? ' para confirmar tu registro' : '') + '. Si no lo ves, revisa la carpeta de spam o promociones.</p>' +
+        '<div class="codigoF"><input id="kCod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="Código"><button type="button" class="btn verde" id="kOk">Confirmar</button></div>' +
+        '<p style="font-size:13px;margin-top:12px"><a href="#" id="kOtra">Reenviar código</a></p>';
+      var inp = el.querySelector('#kCod'), b = el.querySelector('#kOk'); setTimeout(function () { inp.focus(); }, 60);
+      var ir = function () {
+        var c = inp.value.replace(/\D/g, ''); if (c.length !== 6) return toast('Escribe los 6 dígitos', true);
+        b.disabled = true; b.textContent = 'Revisando…';
+        llamar('confirmar', { correo: correo, codigo: c }).then(function (r) { guardarSesion(r); alOk(r); cargarAula(); })
+          .catch(function (er) { toast(er.message, true); b.disabled = false; b.textContent = 'Confirmar'; });
+      };
+      b.onclick = ir; inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); ir(); } };
+      el.querySelector('#kOtra').onclick = function (e) { e.preventDefault(); reenviar().then(function () { toast('Te mandamos un código nuevo'); }).catch(function (er) { toast(er.message, true); }); };
+    }
+    $('#cPriv').onchange = function () { $('#bCliente').disabled = !this.checked; };
     $('#fCliente').onsubmit = function (e) {
       e.preventDefault();
-      var v = function (id) { return ($(id) || {}).value || ''; }, d = { nombre: v('#cNombre').trim(), negocio: v('#cNegocio').trim(), tipo: v('#cTipo'), tel: v('#cTel'), correo: v('#cCorreo').trim(), localidad: v('#cLoc').trim(), estado: v('#cEdo'), sucursal: v('#cSuc'), mensaje: v('#cMsg').trim(), web: v('#cWeb') };
+      var v = function (id) { return ($(id) || {}).value || ''; }, d = { nombre: v('#cNombre').trim(), negocio: v('#cNegocio').trim(), tipo: v('#cTipo'), tel: v('#cTel'), correo: v('#cCorreo').trim().toLowerCase(), localidad: v('#cLoc').trim(), estado: v('#cEdo'), sucursal: v('#cSuc'), mensaje: v('#cMsg').trim(), web: v('#cWeb'), acepto: $('#cPriv').checked };
+      if (!d.acepto) return toast('Acepta el aviso de privacidad', true);
       if (d.nombre.length < 3) return toast('Escribe tu nombre', true);
       if (d.tel.replace(/\D/g, '').length < 10) return toast('Escribe tu WhatsApp a 10 dígitos', true);
-      if (!$('#cPriv').checked) return toast('Acepta el aviso de privacidad', true);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(d.correo)) return toast('Escribe un correo válido: te mandaremos un código para confirmarlo', true);
       var b = $('#bCliente'); b.disabled = true; b.textContent = 'Enviando…';
-      llamar('cliente', d).then(function (r) {
-        $('#fCliente').innerHTML = '<h3>✔ ¡Gracias, ' + esc(d.nombre.split(' ')[0]) + '!</h3><p style="color:var(--gris)">Recibimos tus datos. Un asesor de la sucursal <b>' + esc(r.sucursal || '') + '</b> te contactará por WhatsApp muy pronto.</p>';
-      }).catch(function (er) { toast(er.message, true); b.disabled = false; b.textContent = 'Enviar mis datos'; });
+      llamar('cliente', d).then(function () {
+        pasoCodigo($('#fCliente'), d.correo, true, function () { return llamar('cliente', d); }, function (r) {
+          $('#fCliente').innerHTML = '<h3>✔ ¡Bienvenido, ' + esc(d.nombre.split(' ')[0]) + '!</h3><p style="color:var(--gris)">Tu correo quedó confirmado. Un asesor' + (r.sucursal ? ' de la sucursal <b>' + esc(r.sucursal) + '</b>' : '') + ' te contactará por WhatsApp muy pronto.</p>' +
+            '<p style="color:var(--gris)">Ya tienes acceso completo a los videos de <b>Aula Ganadera</b>.</p>' + (!$('#aula').hidden ? '<a class="btn verde" href="#aula">🎓 Ver los videos</a>' : '');
+        });
+      }).catch(function (er) { toast(er.message, true); b.disabled = !$('#cPriv').checked; b.textContent = 'Enviar mis datos'; });
     };
+    /** «Ya me registré»: entra con su correo y un código. */
+    function modalEntrar() {
+      panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><div id="pEntrar"><h3>Entrar a Aula Ganadera</h3><p style="color:var(--gris)">Escribe el correo con el que te registraste (o el de tu cuenta de cliente). Te mandamos un código.</p>' +
+        '<div class="codigoF"><input id="eCorreo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" aria-label="Correo"><button type="button" class="btn verde" id="eOk">Enviar código</button></div></div>', true);
+      var inp = $('#eCorreo'), b = $('#eOk'); setTimeout(function () { inp.focus(); }, 60);
+      var pedir = function (correo) { return llamar('entrar', { correo: correo }); };
+      var ir = function () {
+        var c = inp.value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(c)) return toast('Escribe un correo válido', true);
+        b.disabled = true; b.textContent = 'Enviando…';
+        pedir(c).then(function (r) {
+          if (!r.registrado) { $('#pEntrar').innerHTML = '<h3>Ese correo no está registrado</h3><p style="color:var(--gris)">Regístrate gratis con tus datos: te toma un minuto y tienes acceso a todos los videos.</p><a class="btn verde" href="#cliente" data-cerrar>Registrarme</a>'; return; }
+          pasoCodigo($('#pEntrar'), c, false, function () { return pedir(c); }, function (x) { cerrar(); toast('✔ ¡Hola, ' + String(x.nombre || '').split(' ')[0] + '! Ya puedes ver los videos completos'); });
+        }).catch(function (er) { toast(er.message, true); b.disabled = false; b.textContent = 'Enviar código'; });
+      };
+      b.onclick = ir; inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); ir(); } };
+    }
 
     function aviso() {
       panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><h3>Aviso de privacidad</h3><div style="font-size:14px;color:#333">' +
@@ -712,42 +771,72 @@
         '<p><b>Tus derechos (ARCO):</b> puedes pedir acceder, rectificar, cancelar u oponerte al uso de tus datos, o revocar tu consentimiento, escribiendo a <a href="mailto:interesveterinariomx@gmail.com">interesveterinariomx@gmail.com</a> o por WhatsApp al 967 125 9693.</p>' +
         '<p>Cualquier cambio a este aviso se publicará en esta página.</p></div>', true);
     }
-    /* ---------- 🎓 Aula Ganadera (oculta hasta que se publique; vista previa con ?aula=CLAVE) ---------- */
-    (function () {
-      var K = 'ivw_aula', clave = '';
+    /* ---------- 🎓 Aula Ganadera (oculta hasta que se publique; vista previa con ?aula=CLAVE) ----------
+     *  Clientes registrados (correo confirmado) o con portal: video completo. Los demás: 15 s y la invitación a registrarse. */
+    var cargarAula = (function () {
+      var K = 'ivw_aula', clave = '', vids = [], tema = '', acceso = false, LIM = 15, player = null, tm = null, ytP = null;
       try { var q = new URLSearchParams(location.search).get('aula'); if (q) { localStorage.setItem(K, q); history.replaceState(null, '', location.pathname + location.hash); } clave = localStorage.getItem(K) || ''; } catch (e) {}
-      var vids = [], tema = '';
       function pintar() {
+        var ses = sesion();
+        $('#aulaSes').innerHTML = acceso ? '✔ Hola, <b>' + esc(String((ses && ses.nombre) || '').split(' ')[0]) + '</b>: tienes acceso completo a los videos. <a href="#" data-aulasalir>Salir</a>'
+          : '🔒 Sin registrarte ves <b>' + LIM + ' segundos</b> de cada video. Los videos completos son para clientes: <a href="#cliente">regístrate gratis</a> o <a href="#" data-aulaentrar>entra con tu correo</a>.';
         var l = vids.filter(function (v) { return !tema || v.tema === tema; });
         $('#aulaVids').innerHTML = l.length ? l.map(function (v) {
-          return '<div class="aulaV"><button type="button" class="mini" data-yt="' + esc(v.yt) + '" aria-label="Ver video: ' + esc(v.titulo) + '" style="background-image:url(&quot;https://i.ytimg.com/vi/' + esc(v.yt) + '/hqdefault.jpg&quot;)"></button>' +
+          return '<div class="aulaV"><button type="button" class="mini" data-yt="' + esc(v.yt) + '" aria-label="Ver video: ' + esc(v.titulo) + '" style="background-image:url(&quot;https://i.ytimg.com/vi/' + esc(v.yt) + '/hqdefault.jpg&quot;)">' + (acceso ? '' : '<span class="muestra">🔒 Muestra de ' + LIM + ' s</span>') + '</button>' +
             '<div class="txt"><span class="tema">' + esc(v.tema || '') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') +
             (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-aulacot="' + esc(v.id) + '">🛒 Cotizar productos del video</button>' : '') + '</div></div>';
         }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, nuevos videos.</p>';
       }
-      llamar('aula', { clave: clave }).then(function (r) {
-        if (!r || !r.visible) { if (clave) try { localStorage.removeItem(K); } catch (e) {} return; }
-        vids = r.videos || [];
-        $('#aula').hidden = false; $('#navAula').hidden = false; $('#aulaPrev').hidden = r.vista !== 'previa';
-        var temas = []; vids.forEach(function (v) { if (v.tema && temas.indexOf(v.tema) < 0) temas.push(v.tema); });
-        $('#aulaTemas').innerHTML = temas.length > 1 ? ['<button type="button" class="chip on" data-tema="">Todos</button>'].concat(temas.map(function (t) { return '<button type="button" class="chip" data-tema="' + esc(t) + '">' + esc(t) + '</button>'; })).join('') : '';
-        pintar();
-        if (location.hash === '#aula') setTimeout(function () { $('#aula').scrollIntoView(); }, 300);
-      }).catch(function () {});
+      function cargar() {
+        var ses = sesion();
+        return llamar('aula', { clave: clave, token: ses ? ses.token : '' }).then(function (r) {
+          if (!r || !r.visible) { if (clave) try { localStorage.removeItem(K); } catch (e) {} return; }
+          if (ses && !r.acceso) salirSesion();
+          vids = r.videos || []; acceso = !!r.acceso; LIM = r.segundos || 15;
+          $('#aula').hidden = false; $('#navAula').hidden = false; $('#aulaPrev').hidden = r.vista !== 'previa';
+          var temas = []; vids.forEach(function (v) { if (v.tema && temas.indexOf(v.tema) < 0) temas.push(v.tema); });
+          if (temas.indexOf(tema) < 0) tema = '';
+          $('#aulaTemas').innerHTML = temas.length > 1 ? ['<button type="button" class="chip' + (tema ? '' : ' on') + '" data-tema="">Todos</button>'].concat(temas.map(function (t) { return '<button type="button" class="chip' + (t === tema ? ' on' : '') + '" data-tema="' + esc(t) + '">' + esc(t) + '</button>'; })).join('') : '';
+          pintar();
+        }).catch(function () {});
+      }
+      cargar().then(function () { if (location.hash === '#aula' && !$('#aula').hidden) setTimeout(function () { $('#aula').scrollIntoView(); }, 300); });
       $('#aulaTemas').addEventListener('click', function (e) { var b = e.target.closest('[data-tema]'); if (!b) return; tema = b.dataset.tema; document.querySelectorAll('#aulaTemas .chip').forEach(function (c) { c.classList.toggle('on', c === b); }); pintar(); });
-      var lb = $('#aulaLbx'), ifr = lb.querySelector('iframe');
-      function cerrarV() { lb.hidden = true; ifr.src = 'about:blank'; document.body.style.overflow = ''; }
+      $('#aulaSes').addEventListener('click', function (e) {
+        if (e.target.closest('[data-aulaentrar]')) { e.preventDefault(); modalEntrar(); }
+        if (e.target.closest('[data-aulasalir]')) { e.preventDefault(); salirSesion(); acceso = false; cargar(); toast('Saliste de tu cuenta'); }
+      });
+      var lb = $('#aulaLbx');
+      function yt() { if (ytP) return ytP; ytP = new Promise(function (ok) { if (window.YT && YT.Player) return ok(); var prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = function () { if (prev) prev(); ok(); }; var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(sc); }); return ytP; }
+      function invitar() { clearInterval(tm); try { player.pauseVideo(); } catch (e) {} $('#aulaCta').hidden = false; }
+      function ver(id) {
+        lb.hidden = false; document.body.style.overflow = 'hidden'; $('#aulaCta').hidden = true;
+        $('#aulaMarco').innerHTML = '<div id="aulaPlayer"></div>';
+        yt().then(function () {
+          if (lb.hidden) return;
+          var pv = { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 }; if (!acceso) { pv.end = LIM; pv.start = 0; }
+          player = new YT.Player('aulaPlayer', { host: 'https://www.youtube-nocookie.com', videoId: id, playerVars: pv,
+            events: { onStateChange: function (e) { if (!acceso && e.data === 0) invitar(); } } });
+          clearInterval(tm);
+          if (!acceso) tm = setInterval(function () { try { if (player && player.getCurrentTime && player.getCurrentTime() >= LIM) invitar(); } catch (e) {} }, 400);
+        });
+      }
+      function cerrarV() { clearInterval(tm); try { if (player) player.destroy(); } catch (e) {} player = null; $('#aulaMarco').innerHTML = ''; lb.hidden = true; document.body.style.overflow = ''; }
       $('#aulaVids').addEventListener('click', function (e) {
-        var m = e.target.closest('[data-yt]');
-        if (m) { ifr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(m.dataset.yt) + '?autoplay=1&rel=0&modestbranding=1&playsinline=1'; lb.hidden = false; document.body.style.overflow = 'hidden'; return; }
+        var m = e.target.closest('[data-yt]'); if (m) { ver(m.dataset.yt); return; }
         var c = e.target.closest('[data-aulacot]');
         if (c) { var v = vids.find(function (x) { return x.id === c.dataset.aulacot; }); if (!v) return;
           v.prods.forEach(function (p) { if (!S.cot[p.id]) S.cot[p.id] = { cant: 1, nombre: p.nombre }; });
           guardar(); pintarFlot(); toast('Agregados a tu cotización'); abrirCot(); }
       });
       lb.querySelector('.lbxX').onclick = cerrarV;
-      lb.addEventListener('click', function (e) { if (e.target === lb) cerrarV(); });
+      lb.addEventListener('click', function (e) {
+        if (e.target === lb) cerrarV();
+        if (e.target.closest('[data-ctaalta]')) { e.preventDefault(); cerrarV(); $('#cliente').scrollIntoView(); setTimeout(function () { try { $('#cNombre').focus({ preventScroll: true }); } catch (x) {} }, 400); }
+        if (e.target.closest('[data-ctaentrar]')) { e.preventDefault(); cerrarV(); modalEntrar(); }
+      });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) cerrarV(); });
+      return cargar;
     })();
   })();
 
