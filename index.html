@@ -2,9 +2,9 @@
 <html lang="es-MX">
 <head>
   <meta charset="utf-8">
-  <title>Interés Veterinario® | Productos veterinarios para ganadería y mascotas en Chiapas y Campeche</title>
+  <title>Interés Veterinario® | Productos veterinarios de calidad para impulsar la rentabilidad de tu empresa pecuaria</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Distribuidora de productos veterinarios: antibióticos, desparasitantes, vitaminas, sales minerales y más para bovinos, ovinos, porcinos, equinos, perros y gatos. Atendemos farmacias veterinarias, ranchos y técnicos en Chiapas y Campeche. Arma tu cotización y envíala por WhatsApp.">
+  <meta name="description" content="Distribuidora de productos veterinarios: antibióticos, desparasitantes, vitaminas, sales minerales y más para bovinos, ovinos, porcinos, equinos, perros y gatos. Atendemos farmacias veterinarias, ranchos y técnicos en el sureste mexicano. Arma tu cotización y envíala por WhatsApp.">
   <meta name="theme-color" content="#0b1f44">
   <link rel="canonical" href="https://interesveterinario.com/">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Store","name":"Interés Veterinario","url":"https://interesveterinario.com","image":"https://interesveterinario.com/og.jpg","telephone":"+52 967 125 9693",
    "address":{"@type":"PostalAddress","streetAddress":"Av. Palmeras 7206, Fracc. Jardines del Grijalva","postalCode":"29165","addressLocality":"Chiapa de Corzo","addressRegion":"Chiapas","addressCountry":"MX"},
-   "areaServed":["Chiapas","Campeche"],"description":"Distribuidora de productos veterinarios para ganadería y mascotas."}
+   "areaServed":["Chiapas","Campeche","Sureste de México"],"openingHours":["Mo-Fr 08:00-18:00","Sa 08:00-14:00"],"description":"Distribuidora de productos veterinarios para ganadería y mascotas."}
   </script>
   <style>
     :root { --navy: #0b1f44; --navy2: #14336e; --azul: #1d5fd1; --verde: #4caf3a; --verde2: #3c9a2c; --verdef: #eaf6e6; --fondo: #f5f7fb; --txt: #17213a; --gris: #5d6779; --borde: #e2e7f0; --r: 16px; --sombra: 0 10px 30px rgba(11,31,68,.08); }
@@ -69,7 +69,7 @@
     .hero h1 span { color: var(--azul); }
     .hero p.lead { font-size: 18px; color: var(--gris); margin: 16px 0 26px; max-width: 560px; }
     .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-    .hero .logoG { width: 100%; max-width: 520px; margin: 0 auto; filter: drop-shadow(0 20px 40px rgba(11,31,68,.18)); }
+    .hero .logoG { width: 100%; height: auto; max-width: 520px; margin: 0 auto; filter: drop-shadow(0 20px 40px rgba(11,31,68,.18)); }
     .cifras { display: flex; gap: 26px; margin-top: 30px; flex-wrap: wrap; }
     .cifras div b { display: block; font: 800 28px/1 Montserrat, sans-serif; color: var(--navy); }
     .cifras div small { color: var(--gris); font-size: 13px; }
@@ -151,6 +151,14 @@
     @media (max-width: 860px) { .alta { grid-template-columns: 1fr; } }
     @media (max-width: 520px) { .campos { grid-template-columns: 1fr; } }
 
+    .valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: -8px 0 30px; }
+    .valores div { background: var(--verdef); border-radius: var(--r); padding: 18px 20px; }
+    .valores b { display: block; font: 800 22px/1.2 Montserrat, sans-serif; color: var(--verde2); margin-bottom: 4px; }
+    .valores span { color: #2f4a28; font-size: 15px; }
+    @media (max-width: 860px) { .valores { grid-template-columns: 1fr; } }
+    .horario { text-align: center; background: #fff; border: 1px solid var(--borde); border-radius: 999px; padding: 12px 20px; max-width: 820px; margin: -14px auto 26px; color: var(--navy); font-size: 15px; }
+    .horario span { display: inline-block; margin-left: 10px; color: #b3261e; }
+    @media (max-width: 600px) { .horario { border-radius: 16px; } .horario span { display: block; margin: 6px 0 0; } }
     .portalB { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); color: #fff; border-radius: 22px; padding: 34px; display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
     .portalB h3 { color: #fff; font-size: 24px; margin-bottom: 6px; }
     .portalB p { margin: 0; opacity: .85; }
@@ -187,7 +195,7 @@
       <a class="marca" href="#inicio" aria-label="Interés Veterinario, inicio"><img src="logo.png" alt="Interés Veterinario" width="62" height="44"></a>
       <button class="menuBtn" id="menuBtn" aria-label="Menú">☰</button>
       <nav id="menu">
-        <a href="#nosotros">Para quién</a>
+        <a href="#nosotros">Quiénes somos</a>
         <a href="#catalogo">Catálogo</a>
         <a href="#sucursales">Sucursales</a>
         <a href="#cliente">Quiero ser cliente</a>
@@ -200,11 +208,11 @@
   <section class="hero" id="inicio">
     <div class="cont">
       <div>
-        <span class="sello">🐄 Ganadería · 🐶 Mascotas · 💊 Farmacias</span>
-        <h1>Productos veterinarios con <span>asesoría de verdad</span></h1>
-        <p class="lead">Surtimos a farmacias veterinarias, ranchos y técnicos con los laboratorios que conoces. Arma tu lista, mándala por WhatsApp a tu sucursal y recibe tu cotización con el precio que te corresponde.</p>
+        <span class="sello">🐄 🐶 Grandes y pequeñas especies</span>
+        <h1>¡Cuidamos lo que <span>te importa</span>!</h1>
+        <p class="lead">En Interés Veterinario somos un equipo comprometido con la salud, el bienestar y la atención integral de grandes y pequeñas especies.</p>
         <div class="ctas"><a class="btn verde" href="#catalogo">Ver catálogo y cotizar</a><a class="btn borde" href="#cliente">Quiero ser cliente</a></div>
-        <div class="cifras"><div><b id="nProd">400+</b><small>productos</small></div><div><b id="nLab">8</b><small>laboratorios</small></div><div><b id="nSuc">3</b><small>sucursales</small></div></div>
+        <div class="cifras"><div><b>30</b><small>años de experiencia</small></div><div><b id="nProd">400+</b><small>productos</small></div><div><b id="nLab">8</b><small>laboratorios</small></div><div><b id="nSuc">3</b><small>sucursales</small></div></div>
       </div>
       <img class="logoG" src="logo.webp" alt="Interés Veterinario: caballo, vaca, borrego, chivo, cerdo, perro, gato y gallina" width="800" height="530">
     </div>
@@ -212,11 +220,12 @@
 
   <section class="bloque" id="nosotros">
     <div class="cont">
-      <div class="tit"><small>Para quién trabajamos</small><h2>Un proveedor que entiende tu negocio</h2><p>Cada cliente tiene su lista de precios según su perfil y su volumen. Tu asesor te acompaña desde la cotización hasta la entrega.</p></div>
+      <div class="tit"><small>¿Quiénes somos?</small><h2>Un equipo comprometido con la salud y el bienestar animal</h2><p>En Interés Veterinario nuestro trabajo se enfoca en ofrecer soluciones confiables, asesoría técnica especializada y atención oportuna para ganado bovino, porcino, equino, caprino, animales de compañía y demás especies, contribuyendo al bienestar animal y al fortalecimiento del campo.</p></div>
+      <div class="valores"><div><b>30 años</b><span>de experiencia en campo</span></div><div><b>Vocación</b><span>Trabajamos con responsabilidad para cuidar cada especie y acompañar a quienes dependen de nuestros servicios</span></div><div><b>24/7</b><span>Emergencias los 365 días del año</span></div></div>
       <div class="tres">
         <div class="tarjeta"><div class="ico">💊</div><h3>Farmacias veterinarias</h3><p>Surte tu mostrador con un solo proveedor.</p><ul><li>Precio de distribuidor según tu volumen</li><li>Crédito para clientes recurrentes</li><li>Facturación y estado de cuenta en línea</li></ul></div>
-        <div class="tarjeta"><div class="ico">🐄</div><h3>Ganaderos y ranchos</h3><p>Sanidad, nutrición y reproducción para tu hato.</p><ul><li>Desparasitantes, vitaminas y sales minerales</li><li>Asesoría en calendarios de vacunación</li><li>Entrega en tu zona</li></ul></div>
-        <div class="tarjeta"><div class="ico">🩺</div><h3>Técnicos y MVZ</h3><p>Lo que necesitas para tus servicios en campo y clínica.</p><ul><li>Fichas técnicas, dosis y tiempos de retiro</li><li>Productos para grandes especies y mascotas</li><li>Atención directa por WhatsApp</li></ul></div>
+        <div class="tarjeta"><div class="ico">🐄</div><h3>Empresas pecuarias</h3><p>Sanidad, nutrición y reproducción para tu hato.</p><ul><li>Desparasitantes, vitaminas y sales minerales</li><li>Asesoría y capacitación en medicina preventiva</li><li>Entrega en tu zona</li></ul></div>
+        <div class="tarjeta"><div class="ico">🩺</div><h3>Técnicos y MVZ</h3><p>Lo que necesitas para tus servicios en campo y clínica.</p><ul><li>Fichas técnicas, dosis y tiempos de retiro</li><li>Productos para grandes y pequeñas especies</li><li>Atención directa por WhatsApp</li></ul></div>
       </div>
     </div>
   </section>
@@ -235,7 +244,7 @@
 
   <section class="bloque" id="catalogo">
     <div class="cont">
-      <div class="tit"><small>Catálogo</small><h2>Encuentra lo que necesitas</h2><p>Los precios dependen de tu perfil de cliente: agrega productos a tu cotización y te respondemos por WhatsApp.</p></div>
+      <div class="tit"><small>Catálogo</small><h2>Encuentra lo que necesitas</h2><p>Tu asesor se pondrá en contacto a la brevedad: tan sólo agrega productos a tu cotización y te respondemos por WhatsApp.</p></div>
       <div class="filtros">
         <input id="q" type="search" placeholder="Buscar por nombre, laboratorio o padecimiento…" aria-label="Buscar producto">
         <select id="fCat" aria-label="Línea"><option value="">Todas las líneas</option></select>
@@ -251,6 +260,7 @@
   <section class="bloque gris" id="sucursales">
     <div class="cont">
       <div class="tit"><small>Sucursales</small><h2>Estamos cerca de ti</h2><p>Escríbenos o visítanos; tu cotización le llega a la sucursal que elijas.</p></div>
+      <div class="horario">🕗 <b>Lunes a viernes</b> 8:00 a 18:00 hrs · <b>Sábado</b> 8:00 a 14:00 hrs <span>🚨 <b>Emergencias 24/7</b>, los 365 días del año</span></div>
       <div class="sucs" id="sucs"><div class="esq" style="aspect-ratio:auto;height:180px"></div><div class="esq" style="aspect-ratio:auto;height:180px"></div><div class="esq" style="aspect-ratio:auto;height:180px"></div></div>
     </div>
   </section>
@@ -259,7 +269,7 @@
     <div class="cont alta">
       <div class="lado">
         <h2>¿Quieres ser cliente?</h2>
-        <p>Déjanos tus datos y un asesor de tu sucursal te contacta para darte de alta con la lista de precios que te corresponde según tu perfil: farmacia, rancho, técnico o distribuidor.</p>
+        <p>Déjanos tus datos y un asesor de tu sucursal te contacta para darte de alta y conocer más sobre tu perfil y necesidades.</p>
         <div class="nota">✔ Sin costo · ✔ Te contactamos por WhatsApp · ✔ Crédito para clientes recurrentes</div>
       </div>
       <form class="tarjeta" id="fCliente" novalidate>
@@ -287,7 +297,7 @@
 
   <footer>
     <div class="cont">
-      <div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="Interés Veterinario"><div><b style="color:#fff">Interés Veterinario®</b><br>Av. Palmeras 7206, Jardines del Grijalva, Chiapa de Corzo, Chis.</div></div>
+      <div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="Interés Veterinario"><div><b style="color:#fff">Interés Veterinario®</b><br>Av. Palmeras 7206, Jardines del Grijalva, Chiapa de Corzo, Chis.<br>Lun–Vie 8:00–18:00 · Sáb 8:00–14:00 · Emergencias 24/7</div></div>
       <div><a href="#" data-aviso>Aviso de privacidad</a> · <a href="https://app.interesveterinario.com/portal/">Portal de clientes</a><br>© <span id="anio">2026</span> Interés Veterinario. Todos los derechos reservados.</div>
     </div>
   </footer>
@@ -355,7 +365,7 @@
     }
     function pintarCat() {
       var l = filtrados(), el = $('#rejilla');
-      el.innerHTML = l.length ? l.slice(0, S.ver).map(tarjeta).join('') : '<div class="vacio">No encontramos ese producto. Escríbelo en el comentario de tu cotización y te lo conseguimos.</div>';
+      el.innerHTML = l.length ? l.slice(0, S.ver).map(tarjeta).join('') : '<div class="vacio">Si no encuentras el producto que deseas, escríbenos el nombre en el comentario de tu cotización y permítenos ofrecerte una opción que esté a la altura de tus necesidades o, de lo contrario, te lo conseguimos.</div>';
       $('#mas').classList.toggle('oculto', l.length <= S.ver);
       el.querySelectorAll('.prod').forEach(function (r) { pintarFoto(r.dataset.id); obs.observe(r); });
     }
@@ -402,7 +412,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
     function abrirCot() {
       var g = function (k, d) { try { return localStorage.getItem('ivw_' + k) || d; } catch (e) { return d; } };
-      panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><h3>Mi cotización</h3><p style="color:var(--gris);margin:0">Tu asesor te responde por WhatsApp con el precio que te corresponde.</p><div id="lCot"></div>' +
+      panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><h3>Mi cotización</h3><p style="color:var(--gris);margin:0">Tu asesor te responde por WhatsApp para darte la información necesaria.</p><div id="lCot"></div>' +
         '<form id="fCot" class="campos" style="margin-top:14px" novalidate>' +
         '<div class="campo"><label for="qNombre">Tu nombre *</label><input id="qNombre" autocomplete="name" value="' + esc(g('nombre', '')) + '"></div>' +
         '<div class="campo"><label for="qTel">WhatsApp *</label><input id="qTel" inputmode="tel" autocomplete="tel" value="' + esc(g('tel', '')) + '"></div>' +
