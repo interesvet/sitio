@@ -293,6 +293,22 @@
     .aulaVids > p { grid-column: 1 / -1; }
     .aulaMarco { width: min(1000px, 100%); aspect-ratio: 16 / 9; }
     .aulaMarco iframe { width: 100%; height: 100%; border: 0; border-radius: 10px; background: #000; }
+    /* ===== menú superior: mejor distribuido ===== */
+    header.top .cont { max-width: 1320px; gap: 14px; }
+    header.top nav { gap: 2px; flex: 1; justify-content: flex-end; align-items: center; }
+    header.top nav a { white-space: nowrap; font-size: 14.5px; padding: 8px 11px; }
+    header.top nav a.navAula { display: inline-flex; align-items: center; gap: 7px; margin-left: 6px; border: 1px solid #3f9b4f; color: #8fe07c; background: rgba(63,155,79,.12); }
+    header.top nav a.navAula:hover { background: rgba(63,155,79,.25); }
+    header.top nav a.navAula .pizarron { flex: none; }
+    @media (max-width: 1180px) {
+      header.top nav { position: fixed; top: 64px; left: 0; right: 0; background: var(--sup, #0d1830); flex-direction: column; align-items: stretch; padding: 10px 16px 18px; border-bottom: 1px solid var(--linea, #24365e); box-shadow: var(--sombra); display: none; }
+      header.top nav.abierto { display: flex; }
+      header.top nav a { padding: 12px; font-size: 15px; }
+      header.top nav a.navAula { margin: 6px 0 0; justify-content: flex-start; }
+      .menuBtn { display: block; }
+      header.top .portal { margin-left: 8px; }
+    }
+    @media (max-width: 520px) { header.top .portal { display: none; } }
   </style>
 </head>
 <body>
@@ -304,10 +320,10 @@
         <a href="#nosotros">Quiénes somos</a>
         <a href="#identidad">Misión y valores</a>
         <a href="#catalogo">Catálogo</a>
-        <a href="#aula" id="navAula" hidden>Aula Ganadera</a>
         <a href="#sucursales">Sucursales</a>
         <a href="#cliente">Quiero ser cliente</a>
         <a href="https://app.interesveterinario.com/portal/">Portal de clientes</a>
+        <a href="#aula" id="navAula" class="navAula" hidden><svg class="pizarron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 8.5h6M6 11.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 16l-2.5 4.5M16 16l2.5 4.5M12 16v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Aula Ganadera</a>
       </nav>
       <a class="btn navy chico portal" href="#catalogo">🛒 Cotizar</a>
     </div>
