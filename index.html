@@ -307,8 +307,10 @@
     .gramP .hex { position: relative; width: 96px; height: 108px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #fff; display: grid; place-items: center; transition: transform .2s; }
     .gramP .hex i { position: absolute; inset: 4px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: grid; place-items: center; }
     .gramP.azul .hex i { background: linear-gradient(160deg, #15336e, #0b1f4a); } .gramP.verde .hex i { background: linear-gradient(160deg, #3fae4f, #23803a); }
+    .gramP .hex em { position: absolute; inset: 7px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #fff; display: grid; place-items: center; }
+    .gramP .hex em img { width: 70%; height: auto; display: block; }
     .gramP .hex svg { width: 46px; height: 46px; color: #fff; }
-    .gramP .letra { position: absolute; top: 6px; right: 10px; font-weight: 900; font-size: 13px; color: #fff; opacity: .85; }
+    .gramP .letra { display: none; position: absolute; top: 6px; right: 10px; font-weight: 900; font-size: 13px; color: #fff; opacity: .85; }
     .gramP b { font-size: 14.5px; } .gramP b u { text-decoration: none; color: #7fd36b; font-size: 17px; }
     .gramP small { font-size: 11.5px; color: var(--gris, #9fb0cc); margin-top: -4px; }
     .gramP:hover .hex { transform: translateY(-3px) scale(1.04); }
@@ -318,7 +320,7 @@
     .gramCab h3 { margin: 0; font-size: 22px; } .gramCab p { margin: 2px 0 0; color: var(--gris, #9fb0cc); font-size: 14px; }
     @media (max-width: 640px) {
       .gramPil { gap: 10px 4px; }
-      .gramP { width: 78px; gap: 4px; } .gramP .hex { width: 64px; height: 72px; } .gramP .hex i { inset: 3px; } .gramP .hex svg { width: 32px; height: 32px; }
+      .gramP { width: 78px; gap: 4px; } .gramP .hex { width: 64px; height: 72px; } .gramP .hex i { inset: 3px; } .gramP .hex em { inset: 5px; } .gramP .hex svg { width: 32px; height: 32px; }
       .gramP .letra { display: none; } .gramP b { font-size: 11.5px; } .gramP b u { font-size: 13px; } .gramP small { font-size: 10px; }
     }
     .aulaV .esp { font-size: 12px; color: var(--gris, #9fb0cc); }
@@ -977,14 +979,15 @@
     var cargarAula = (function () {
       var K = 'ivw_aula', clave = '', vids = [], infos = [], tab = 'v', tema = '', pilar = '', acceso = false, LIM = 15, player = null, tm = null, ytP = null;
       var SV = function (d) { return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+      var IC = function (f) { return '<em><img src="img/pilares/' + f + '.webp" alt="" width="200" height="200" loading="lazy"></em>'; };
       var PIL = [
-        { n: 'Genética', c: 'azul', d: 'Selección y mejoramiento: el potencial que heredan tus animales.', i: SV('<path d="M16 6c0 12 16 12 16 24s-16 12-16 12M32 6c0 12-16 12-16 24s16 12 16 12M19 14h10M18 22h12M18 30h12M19 38h10"/>') },
-        { n: 'Reproducción', c: 'verde', d: 'Fertilidad, celo, inseminación, gestación y partos.', i: SV('<circle cx="18" cy="20" r="9"/><path d="M18 29v12M13 36h10"/><circle cx="30" cy="22" r="9"/><path d="M36.5 15.5L43 9M36 9h7v7"/>') },
-        { n: 'Alimentación', c: 'verde', d: 'Nutrición, forrajes, minerales y suplementación.', i: SV('<path d="M10 42c2-10 1-18-4-26M18 42c0-12 2-22 8-32M28 42c0-9-1-16-6-22M36 42c1-10 4-18 9-24M8 42h34"/>') },
-        { n: 'Manejo', c: 'azul', d: 'Instalaciones, bienestar, registros y buenas prácticas.', i: SV('<circle cx="24" cy="24" r="6.5"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/><circle cx="24" cy="24" r="13"/>') },
-        { n: 'Sanidad', c: 'azul', d: 'Prevención, vacunación, desparasitación y tratamientos.', i: SV('<path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M24 16v14M17 23h14"/>') },
-        { n: 'Economía', c: 'verde', d: 'Costos, rentabilidad y la empresa pecuaria familiar.', i: SV('<ellipse cx="17" cy="14" rx="10" ry="4"/><path d="M7 14v6c0 2.2 4.5 4 10 4s10-1.8 10-4v-6M7 20v6c0 2.2 4.5 4 10 4M7 26v6c0 2.2 4.5 4 10 4"/><ellipse cx="31" cy="26" rx="10" ry="4"/><path d="M21 26v6c0 2.2 4.5 4 10 4s10-1.8 10-4v-6M21 32v6c0 2.2 4.5 4 10 4s10-1.8 10-4v-6"/>') },
-        { n: 'Ecología', c: 'azul', d: 'Producción sustentable: suelo, agua y medio ambiente.', i: SV('<path d="M24 43V24M24 26c-9 0-15-6-15-16 9 0 15 5 15 16zM24 30c8 0 14-5 14-14-8 0-14 5-14 14z"/>') }
+        { n: 'Genética', c: 'verde', d: 'Selección y mejoramiento: el potencial que heredan tus animales.', i: IC('genetica') },
+        { n: 'Reproducción', c: 'azul', d: 'Fertilidad, celo, inseminación, gestación y partos.', i: IC('reproduccion') },
+        { n: 'Alimentación', c: 'verde', d: 'Nutrición, forrajes, minerales y suplementación.', i: IC('alimentacion') },
+        { n: 'Manejo', c: 'azul', d: 'Instalaciones, bienestar, registros y buenas prácticas.', i: IC('manejo') },
+        { n: 'Sanidad', c: 'verde', d: 'Prevención, vacunación, desparasitación y tratamientos.', i: IC('sanidad') },
+        { n: 'Economía', c: 'azul', d: 'Costos, rentabilidad y la empresa pecuaria familiar.', i: IC('economia') },
+        { n: 'Ecología', c: 'verde', d: 'Producción sustentable: suelo, agua y medio ambiente.', i: IC('ecologia') }
       ];
       var pilInfo = function (n) { return PIL.find(function (x) { return x.n === n; }); };
       var deEsp = function (v) { return !tema || !(v.especies || []).length || v.especies.indexOf(tema) >= 0; };
