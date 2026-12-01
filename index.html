@@ -295,6 +295,33 @@
     .aulaMarco.img { aspect-ratio: auto; max-height: 82vh; overflow: auto; text-align: center; }
     .aulaMarco.img img { max-width: 100%; height: auto; border-radius: 10px; display: block; margin: 0 auto; }
     .aulaMarco.img.bloq img { filter: blur(14px) brightness(.7); max-height: 70vh; }
+    .gramHero { text-align: center; margin-bottom: 8px; }
+    .gramHero picture { display: block; }
+    .gramHero img { display: block; margin: 0 auto; width: min(520px, 92%); height: auto; filter: drop-shadow(0 10px 30px rgba(0,0,0,.45)); }
+    .gramCab { scroll-margin-top: 90px; }
+    .gramHero small { display: block; letter-spacing: 2px; text-transform: uppercase; font-weight: 800; color: #7fd36b; margin-top: 6px; }
+    .gramHero h2 { margin: 6px 0 6px; }
+    .gramHero p { max-width: 720px; margin: 0 auto; color: var(--gris, #9fb0cc); }
+    .gramPil { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; margin: 26px auto 10px; max-width: 1100px; }
+    .gramP { background: none; border: 0; padding: 0; cursor: pointer; width: 118px; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--claro, #dfe7f5); font: inherit; }
+    .gramP .hex { position: relative; width: 96px; height: 108px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: #fff; display: grid; place-items: center; transition: transform .2s; }
+    .gramP .hex i { position: absolute; inset: 4px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display: grid; place-items: center; }
+    .gramP.azul .hex i { background: linear-gradient(160deg, #15336e, #0b1f4a); } .gramP.verde .hex i { background: linear-gradient(160deg, #3fae4f, #23803a); }
+    .gramP .hex svg { width: 46px; height: 46px; color: #fff; }
+    .gramP .letra { position: absolute; top: 6px; right: 10px; font-weight: 900; font-size: 13px; color: #fff; opacity: .85; }
+    .gramP b { font-size: 14.5px; } .gramP b u { text-decoration: none; color: #7fd36b; font-size: 17px; }
+    .gramP small { font-size: 11.5px; color: var(--gris, #9fb0cc); margin-top: -4px; }
+    .gramP:hover .hex { transform: translateY(-3px) scale(1.04); }
+    .gramP.on .hex { transform: scale(1.08); background: #ffd774; } .gramP.on b { color: #ffd774; }
+    .gramP.todos .hex i { background: linear-gradient(160deg, #24365e, #142446); }
+    .gramCab { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--sup, #0d1830); border: 1px solid var(--linea, #24365e); border-radius: 16px; padding: 14px 18px; margin: 14px 0 18px; }
+    .gramCab h3 { margin: 0; font-size: 22px; } .gramCab p { margin: 2px 0 0; color: var(--gris, #9fb0cc); font-size: 14px; }
+    @media (max-width: 640px) {
+      .gramPil { gap: 10px 4px; }
+      .gramP { width: 78px; gap: 4px; } .gramP .hex { width: 64px; height: 72px; } .gramP .hex i { inset: 3px; } .gramP .hex svg { width: 32px; height: 32px; }
+      .gramP .letra { display: none; } .gramP b { font-size: 11.5px; } .gramP b u { font-size: 13px; } .gramP small { font-size: 10px; }
+    }
+    .aulaV .esp { font-size: 12px; color: var(--gris, #9fb0cc); }
     .aulaTabs { display: flex; gap: 10px; justify-content: center; margin: 0 0 18px; flex-wrap: wrap; }
     .aulaTabs button { border: 1px solid var(--linea, #24365e); background: var(--sup, #0d1830); color: var(--claro, #dfe7f5); border-radius: 999px; padding: 10px 20px; font-size: 15.5px; font-weight: 700; cursor: pointer; }
     .aulaTabs button.on { background: linear-gradient(135deg, #2e8b36, #3fae4f); border-color: #3fae4f; color: #fff; }
@@ -457,7 +484,11 @@
   <section class="bloque" id="aula" hidden>
     <div class="cont">
       <div class="aulaPrev" id="aulaPrev" hidden>👁️ Vista previa: esta sección todavía está oculta; solo la ves tú.</div>
-      <div class="tit"><small>GRAMSEE</small><h2>Videos e infografías para tu ganado</h2><p>Consejos prácticos de sanidad, nutrición y manejo. Si te interesa lo que usamos en un video, cotízalo con un solo botón.</p></div>
+      <div class="gramHero"><picture><source srcset="img/gramsee.webp" type="image/webp"><img src="img/gramsee.png" alt="GRAMSEE · Interés Veterinario" width="1000" height="626" loading="lazy"></picture>
+        <small>El área técnica de Interés Veterinario</small><h2>Conocimiento para producir más y mejor</h2>
+        <p>Siete pilares para una producción pecuaria rentable: <b>G</b>enética, <b>R</b>eproducción, <b>A</b>limentación, <b>M</b>anejo, <b>S</b>anidad, <b>E</b>conomía y <b>E</b>cología. Elige un pilar y aprende con nuestros videos e infografías.</p></div>
+      <div class="gramPil" id="gramPil"></div>
+      <div class="gramCab" id="gramCab"></div>
       <div class="aulaTabs" id="aulaTabs"><button type="button" class="on" data-tab="v">🎬 Videos<small id="aulaNV"></small></button><button type="button" data-tab="i">🖼️ Infografías<small id="aulaNI"></small></button></div>
       <div class="aulaSes" id="aulaSes"></div>
       <div class="chips" id="aulaTemas"></div>
@@ -944,12 +975,32 @@
     /* ---------- 🎓 Aula Ganadera (oculta hasta que se publique; vista previa con ?aula=CLAVE) ----------
      *  Clientes registrados (correo confirmado) o con portal: video completo. Los demás: 15 s y la invitación a registrarse. */
     var cargarAula = (function () {
-      var K = 'ivw_aula', clave = '', vids = [], infos = [], tab = 'v', tema = '', acceso = false, LIM = 15, player = null, tm = null, ytP = null;
+      var K = 'ivw_aula', clave = '', vids = [], infos = [], tab = 'v', tema = '', pilar = '', acceso = false, LIM = 15, player = null, tm = null, ytP = null;
+      var SV = function (d) { return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+      var PIL = [
+        { n: 'Genética', c: 'azul', d: 'Selección y mejoramiento: el potencial que heredan tus animales.', i: SV('<path d="M16 6c0 12 16 12 16 24s-16 12-16 12M32 6c0 12-16 12-16 24s16 12 16 12M19 14h10M18 22h12M18 30h12M19 38h10"/>') },
+        { n: 'Reproducción', c: 'verde', d: 'Fertilidad, celo, inseminación, gestación y partos.', i: SV('<circle cx="18" cy="20" r="9"/><path d="M18 29v12M13 36h10"/><circle cx="30" cy="22" r="9"/><path d="M36.5 15.5L43 9M36 9h7v7"/>') },
+        { n: 'Alimentación', c: 'verde', d: 'Nutrición, forrajes, minerales y suplementación.', i: SV('<path d="M10 42c2-10 1-18-4-26M18 42c0-12 2-22 8-32M28 42c0-9-1-16-6-22M36 42c1-10 4-18 9-24M8 42h34"/>') },
+        { n: 'Manejo', c: 'azul', d: 'Instalaciones, bienestar, registros y buenas prácticas.', i: SV('<circle cx="24" cy="24" r="6.5"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/><circle cx="24" cy="24" r="13"/>') },
+        { n: 'Sanidad', c: 'azul', d: 'Prevención, vacunación, desparasitación y tratamientos.', i: SV('<path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M24 16v14M17 23h14"/>') },
+        { n: 'Economía', c: 'verde', d: 'Costos, rentabilidad y la empresa pecuaria familiar.', i: SV('<ellipse cx="17" cy="14" rx="10" ry="4"/><path d="M7 14v6c0 2.2 4.5 4 10 4s10-1.8 10-4v-6M7 20v6c0 2.2 4.5 4 10 4M7 26v6c0 2.2 4.5 4 10 4"/><ellipse cx="31" cy="26" rx="10" ry="4"/><path d="M21 26v6c0 2.2 4.5 4 10 4s10-1.8 10-4v-6M21 32v6c0 2.2 4.5 4 10 4s10-1.8 10-4v-6"/>') },
+        { n: 'Ecología', c: 'azul', d: 'Producción sustentable: suelo, agua y medio ambiente.', i: SV('<path d="M24 43V24M24 26c-9 0-15-6-15-16 9 0 15 5 15 16zM24 30c8 0 14-5 14-14-8 0-14 5-14 14z"/>') }
+      ];
+      var pilInfo = function (n) { return PIL.find(function (x) { return x.n === n; }); };
+      var deEsp = function (v) { return !tema || !(v.especies || []).length || v.especies.indexOf(tema) >= 0; };
+      var dePil = function (v) { return !pilar || v.tema === pilar; };
+      function pintarPil() {
+        var cuenta = function (n) { return vids.concat(infos).filter(function (v) { return !n || v.tema === n; }).length; };
+        $('#gramPil').innerHTML = '<button type="button" class="gramP todos' + (pilar ? '' : ' on') + '" data-pil=""><span class="hex"><i>' + SV('<path d="M8 12h32M8 24h32M8 36h32"/>') + '</i></span><b>Todo</b><small>' + cuenta('') + ' temas</small></button>' +
+          PIL.map(function (x) { var c = cuenta(x.n); return '<button type="button" class="gramP ' + x.c + (pilar === x.n ? ' on' : '') + '" data-pil="' + esc(x.n) + '" title="' + esc(x.d) + '"><span class="hex"><i>' + x.i + '</i><span class="letra">' + x.n.charAt(0) + '</span></span><b><u>' + x.n.charAt(0) + '</u>' + esc(x.n.slice(1)) + '</b><small>' + (c ? c + ' tema' + (c === 1 ? '' : 's') : 'Muy pronto') + '</small></button>'; }).join('');
+        var pi = pilInfo(pilar);
+        $('#gramCab').innerHTML = '<div><h3>' + (pi ? esc(pi.n) : 'Todos los pilares') + '</h3><p>' + (pi ? esc(pi.d) : 'Videos e infografías de las siete áreas técnicas de GRAMSEE.') + '</p></div><a class="btn verde chico" href="#" data-tecnico>💬 Pregúntale a un técnico</a>';
+      }
       var IMG = function (id, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w; };
-      function pintarTemas() {
-        var l = tab === 'i' ? infos : vids, temas = []; l.forEach(function (v) { if (v.tema && temas.indexOf(v.tema) < 0) temas.push(v.tema); });
-        if (temas.indexOf(tema) < 0) tema = '';
-        $('#aulaTemas').innerHTML = temas.length > 1 ? ['<button type="button" class="chip' + (tema ? '' : ' on') + '" data-tema="">Todos</button>'].concat(temas.map(function (t) { return '<button type="button" class="chip' + (t === tema ? ' on' : '') + '" data-tema="' + esc(t) + '">' + esc(t) + '</button>'; })).join('') : '';
+      function pintarTemas() {   // filtro por especie (los que no indican especie salen en todas)
+        var l = (tab === 'i' ? infos : vids).filter(dePil), esp = []; l.forEach(function (v) { (v.especies || []).forEach(function (e) { if (esp.indexOf(e) < 0) esp.push(e); }); });
+        if (esp.indexOf(tema) < 0) tema = '';
+        $('#aulaTemas').innerHTML = esp.length ? ['<button type="button" class="chip' + (tema ? '' : ' on') + '" data-tema="">Todas las especies</button>'].concat(esp.map(function (t) { return '<button type="button" class="chip' + (t === tema ? ' on' : '') + '" data-tema="' + esc(t) + '">' + esc(t) + '</button>'; })).join('') : '';
       }
       try { var q = new URLSearchParams(location.search).get('aula'); if (q) { localStorage.setItem(K, q); history.replaceState(null, '', location.pathname + location.hash); } clave = localStorage.getItem(K) || ''; } catch (e) {}
       function pintar() {
@@ -957,21 +1008,23 @@
         $('#aulaSes').innerHTML = acceso ? '✔ Hola, <b>' + esc(String((ses && ses.nombre) || '').split(' ')[0]) + '</b>: tienes acceso completo a los videos e infografías. <a href="#" data-aulasalir>Salir</a>'
           : '🔒 Sin registrarte ves <b>' + LIM + ' segundos</b> de cada video y las infografías en miniatura. Completos son para clientes: <a href="#cliente">regístrate gratis</a> o <a href="#" data-aulaentrar>entra con tu correo o celular</a>.';
         document.querySelectorAll('#aulaTabs [data-tab]').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === tab); });
-        $('#aulaNV').textContent = vids.length ? ' (' + vids.length + ')' : ''; $('#aulaNI').textContent = infos.length ? ' (' + infos.length + ')' : '';
+        var nV = vids.filter(dePil).length, nI = infos.filter(dePil).length;
+        $('#aulaNV').textContent = ' (' + nV + ')'; $('#aulaNI').textContent = ' (' + nI + ')';
+        var espTxt = function (v) { return (v.especies || []).length ? '<div class="esp">🐾 ' + esc(v.especies.join(' · ')) + '</div>' : ''; };
         if (tab === 'i') {
-          var li = infos.filter(function (v) { return !tema || v.tema === tema; });
+          var li = infos.filter(function (v) { return dePil(v) && deEsp(v); });
           $('#aulaVids').innerHTML = li.length ? li.map(function (v) {
             return '<div class="aulaV aulaInf"><button type="button" class="mini' + (acceso ? '' : ' bloq') + '" data-inf="' + esc(v.id) + '" aria-label="Ver infografía: ' + esc(v.titulo) + '" style="background-image:url(&quot;' + IMG(v.img, 600) + '&quot;)"></button>' +
-              '<div class="txt"><span class="tema">' + esc(v.tema || '') + (acceso ? '' : ' · 🔒 Solo clientes') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') + '</div></div>';
-          }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, nuevas infografías.</p>';
+              '<div class="txt"><span class="tema">' + esc(v.tema || '') + (acceso ? '' : ' · 🔒 Solo clientes') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') + espTxt(v) + '</div></div>';
+          }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, infografías' + (pilar ? ' de ' + esc(pilar) : '') + '.</p>';
           return;
         }
-        var l = vids.filter(function (v) { return !tema || v.tema === tema; });
+        var l = vids.filter(function (v) { return dePil(v) && deEsp(v); });
         $('#aulaVids').innerHTML = l.length ? l.map(function (v) {
           return '<div class="aulaV"><button type="button" class="mini" data-yt="' + esc(v.yt) + '" aria-label="Ver video: ' + esc(v.titulo) + '" style="background-image:url(&quot;https://i.ytimg.com/vi/' + esc(v.yt) + '/hqdefault.jpg&quot;)">' + (acceso ? '' : '<span class="muestra">🔒 Muestra de ' + LIM + ' s</span>') + '</button>' +
-            '<div class="txt"><span class="tema">' + esc(v.tema || '') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') +
+            '<div class="txt"><span class="tema">' + esc(v.tema || '') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') + espTxt(v) +
             (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-aulacot="' + esc(v.id) + '">🛒 Cotizar productos del video</button>' : '') + '</div></div>';
-        }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, nuevos videos.</p>';
+        }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, videos' + (pilar ? ' de ' + esc(pilar) : '') + '.</p>';
       }
       function cargar() {
         var ses = sesion();
@@ -981,10 +1034,17 @@
           vids = r.videos || []; infos = r.infografias || []; acceso = !!r.acceso; LIM = r.segundos || 15;
           if (!vids.length && infos.length && tab === 'v') tab = 'i';
           $('#aula').hidden = false; $('#navAula').hidden = false; $('#aulaPrev').hidden = r.vista !== 'previa';
-          pintarTemas(); pintar();
+          pintarPil(); pintarTemas(); pintar();
         }).catch(function () {});
       }
       cargar().then(function () { if (location.hash === '#aula' && !$('#aula').hidden) setTimeout(function () { $('#aula').scrollIntoView(); }, 300); });
+      $('#gramCab').addEventListener('click', function (e) { if (!e.target.closest('[data-tecnico]')) return; e.preventDefault();
+        var tel = ((S.sucs || []).find(function (x) { return x.matriz; }) || (S.sucs || [])[0] || {}).tel || '';
+        if (!tel) return toast('Escríbenos por WhatsApp a la sucursal más cercana (sección Sucursales).');
+        window.open('https://wa.me/52' + tel + '?text=' + encodeURIComponent('Hola, tengo una consulta técnica (GRAMSEE' + (pilar ? ' · ' + pilar : '') + '): '), '_blank', 'noopener'); });
+      $('#gramPil').addEventListener('click', function (e) { var b = e.target.closest('[data-pil]'); if (!b) return; pilar = b.dataset.pil; tema = '';
+        var t0 = tab; if (pilar) { var nv = vids.filter(dePil).length, ni = infos.filter(dePil).length; if (tab === 'v' && !nv && ni) tab = 'i'; else if (tab === 'i' && !ni && nv) tab = 'v'; }
+        pintarPil(); pintarTemas(); pintar(); $('#gramCab').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       $('#aulaTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (!b || b.dataset.tab === tab) return; tab = b.dataset.tab; tema = ''; pintarTemas(); pintar(); });
       $('#aulaTemas').addEventListener('click', function (e) { var b = e.target.closest('[data-tema]'); if (!b) return; tema = b.dataset.tema; document.querySelectorAll('#aulaTemas .chip').forEach(function (c) { c.classList.toggle('on', c === b); }); pintar(); });
       $('#aulaSes').addEventListener('click', function (e) {
