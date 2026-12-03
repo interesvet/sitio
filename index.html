@@ -978,6 +978,13 @@
     /* ---------- quiero ser cliente (con correo confirmado por código) ---------- */
     var SK = 'ivw_ses';
     function sesion() { try { return JSON.parse(localStorage.getItem(SK) || 'null'); } catch (e) { return null; } }
+    /** Último paso del alta con celular: el prospecto nos manda un WhatsApp (con el enlace para aprobarlo) y le contestamos con su acceso. */
+    function pasoWaAlta(w) {
+      if (!w || !w.tel) return '<p style="color:var(--gris)">Recibimos tus datos. En breve te escribimos por WhatsApp con tu enlace de acceso.</p>';
+      return '<p style="color:var(--gris)">Último paso: <b>mándanos este WhatsApp</b> para activar tu acceso. Te contestamos con tu enlace y ves completos los videos e infografías de <b>GRAMSEE</b>.</p>' +
+        '<a class="btn verde" style="font-size:17px;padding:14px 22px" href="https://wa.me/52' + esc(w.tel) + '?text=' + encodeURIComponent(w.texto) + '" target="_blank" rel="noopener">📲 Activar mi acceso por WhatsApp</a>' +
+        '<p style="color:var(--gris);font-size:13px;margin-top:10px">Se abre WhatsApp con el mensaje listo: solo toca enviar.</p>';
+    }
     function guardarSesion(r) { try { localStorage.setItem(SK, JSON.stringify({ token: r.token, nombre: r.nombre, correo: r.correo })); } catch (e) {} }
     function salirSesion() { try { localStorage.removeItem(SK); } catch (e) {} S.perfil = null; S.destPref = ''; }
     /** Cliente con sesión: su punto de venta preferido (primera opción al cotizar) y sus datos para llenar la cotización. */
@@ -1020,8 +1027,12 @@
       var b = $('#bCliente'); b.disabled = true; b.textContent = 'Enviando…';
       llamar('cliente', d).then(function (r0) {
         if (r0 && r0.telefono) {
-          $('#fCliente').innerHTML = r0.yaActivo ? '<h3>Ese celular ya está registrado</h3><p style="color:var(--gris)">Toca «Entrar» en GRAMSEE y escribe tu celular: te mandamos tu acceso por WhatsApp.</p>'
-            : '<h3>✔ ¡Gracias, ' + esc(d.nombre.split(' ')[0]) + '!</h3><p style="color:var(--gris)">Recibimos tus datos. En breve te escribimos por WhatsApp al <b>' + esc(d.tel.replace(/\D/g, '').slice(-10)) + '</b> con tu enlace de acceso; con él ves completos los videos e infografías de <b>GRAMSEE</b>.</p>';
+          if (r0.activo && r0.token) {   // ✔ cliente activo (o ya aprobado): adentro al instante
+            guardarSesion(r0); cargarAula(); cargarPerfil();
+            $('#fCliente').innerHTML = '<h3>✔ ¡Bienvenido, ' + esc(String(r0.nombre || d.nombre).split(' ')[0]) + '!</h3><p style="color:var(--gris)">Ya tienes acceso completo a los videos e infografías de <b>GRAMSEE</b>.</p>' + (!$('#aula').hidden ? '<a class="btn verde" href="#aula">🎓 Ir a GRAMSEE</a>' : '');
+            return;
+          }
+          $('#fCliente').innerHTML = '<h3>✔ ¡Gracias, ' + esc(d.nombre.split(' ')[0]) + '!</h3>' + pasoWaAlta(r0.wa);
           return;
         }
         pasoCodigo($('#fCliente'), d.correo, true, function () { return llamar('cliente', d); }, function (r) {
@@ -1041,8 +1052,9 @@
         if (!esTel && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(c)) return toast('Escribe tu correo o tu celular a 10 dígitos', true);
         b.disabled = true; b.textContent = 'Enviando…';
         pedir(c).then(function (r) {
+          if (r.telefono && r.activo && r.token) { guardarSesion(r); cerrar(); cargarAula(); cargarPerfil(); toast('✔ ¡Hola, ' + String(r.nombre || '').split(' ')[0] + '! Ya puedes ver los videos completos'); return; }
           if (r.telefono) {
-            $('#pEntrar').innerHTML = r.pendiente ? '<h3>Tu registro está en revisión</h3><p style="color:var(--gris)">En breve te escribimos por WhatsApp con tu enlace de acceso.</p>'
+            $('#pEntrar').innerHTML = r.pendiente ? '<h3>Tu registro está en revisión</h3>' + pasoWaAlta(r.wa)
               : r.registrado ? '<h3>📲 Listo</h3><p style="color:var(--gris)">Te mandaremos tu enlace de acceso por WhatsApp en breve. Ábrelo en este celular y quedas dentro.</p>'
               : '<h3>Ese celular no está registrado</h3><p style="color:var(--gris)">Regístrate gratis con tus datos: te toma un minuto.</p><a class="btn verde" href="#cliente" data-cerrar>Registrarme</a>';
             return;
