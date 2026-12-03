@@ -291,6 +291,11 @@
     .aulaV .prods { font-size: 13px; color: var(--gris, #9fb0cc); }
     .aulaInfP { display: flex; gap: 10px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font-size: 14px; }
     .aulaInfP b { color: #9be3a5; }
+    .ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
+    .ic .ac { stroke: #e0a283; }
+    .sello .ei { width: 1.25em; height: 1.25em; margin-right: 4px; color: currentColor; }
+    .aliDato > span .ic { width: 22px; height: 22px; color: #9be3a5; }
+    .horario .ic { color: #9be3a5; } .horario span .ic { color: #ff8a80; }
     .tarjeta .ico.aro { width: 78px; height: 78px; border-radius: 50%; padding: 3px; background: conic-gradient(from 200deg, #6bd35a, #3aa845 35%, #c89176 70%, #6bd35a); box-shadow: 0 0 22px rgba(107,211,90,.25); }
     .tarjeta .ico.aro > span { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 30% 20%, #1b3570, #0b1734); display: grid; place-items: center; }
     .tarjeta .ico.aro svg { width: 40px; height: 40px; }
@@ -449,14 +454,14 @@
         <a href="https://app.interesveterinario.com/portal/">Portal de clientes</a>
         <a href="#aula" id="navAula" class="navAula" hidden><svg class="pizarron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 8.5h6M6 11.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 16l-2.5 4.5M16 16l2.5 4.5M12 16v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>GRAMSEE</a>
       </nav>
-      <a class="btn navy chico portal" href="#catalogo">🛒 Cotizar</a>
+      <a class="btn navy chico portal" href="#catalogo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg> Cotizar</a>
     </div>
   </header>
 
   <section class="hero" id="inicio">
     <div class="cont">
       <div>
-        <span class="sello">🐄 🐶 Grandes y pequeñas especies</span>
+        <span class="sello"><i class="ei" style="-webkit-mask-image:url(img/especies/bovinos.webp);mask-image:url(img/especies/bovinos.webp)" aria-hidden="true"></i><i class="ei" style="-webkit-mask-image:url(img/especies/perros.webp);mask-image:url(img/especies/perros.webp)" aria-hidden="true"></i> Grandes y pequeñas especies</span>
         <h1>¡Cuidamos lo que <span>te importa</span>!</h1>
         <p class="lead">En Interés Veterinario somos un equipo comprometido con la salud, el bienestar y la atención integral de grandes y pequeñas especies.</p>
         <div class="ctas"><a class="btn verde" href="#catalogo">Ver catálogo y cotizar</a><a class="btn borde" href="#cliente">Quiero ser cliente</a></div>
@@ -542,14 +547,14 @@
   <section class="bloque gris" id="sucursales">
     <div class="cont">
       <div class="tit"><small>Sucursales y aliados</small><h2>Estamos cerca de ti</h2><p>Escríbenos o visítanos; tu cotización le llega a la sucursal o al aliado que elijas.</p></div>
-      <div class="tabsAli" id="tabsAli" hidden><button type="button" class="on" data-tab="suc">🏢 Nuestras sucursales</button><button type="button" data-tab="ali">🤝 Aliados estratégicos <span id="nAli"></span></button></div>
+      <div class="tabsAli" id="tabsAli" hidden><button type="button" class="on" data-tab="suc"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21V5l8-2v18M12 8h8v13"/><path class="ac" d="M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg> Nuestras sucursales</button><button type="button" data-tab="ali"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l4-4 3 1.5L13 6l3 1 5 4"/><path d="M6 12l4.5 4.5a1.5 1.5 0 0 0 2-.1l.5-.4 1 1a1.5 1.5 0 0 0 2-2l1.5 1a1.5 1.5 0 0 0 2-2.2L18 11"/><path class="ac" d="M10 9.5l3 3"/></svg> Aliados estratégicos <span id="nAli"></span></button></div>
       <div id="panSuc">
-      <div class="horario">🕗 <b>Lunes a viernes</b> 8:00 a 18:00 hrs · <b>Sábado</b> 8:00 a 14:00 hrs <span>🚨 <b>Emergencias 24/7</b>, los 365 días del año</span></div>
+      <div class="horario"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="ac" d="M12 7v5l3 2"/></svg> <b>Lunes a viernes</b> 8:00 a 18:00 hrs · <b>Sábado</b> 8:00 a 14:00 hrs <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18v-6a6 6 0 0 1 12 0v6"/><path d="M4 18h16v3H4z"/><path class="ac" d="M12 2v2M4 6l1.5 1.5M20 6l-1.5 1.5M10 12a2 2 0 0 1 2-2"/></svg> <b>Emergencias 24/7</b>, los 365 días del año</span></div>
       <div class="sucs" id="sucs"><div class="esq" style="aspect-ratio:auto;height:180px"></div><div class="esq" style="aspect-ratio:auto;height:180px"></div><div class="esq" style="aspect-ratio:auto;height:180px"></div></div>
       </div>
       <div id="panAli" hidden>
         <p class="aliIntro">Farmacias y distribuidores <b>autorizados</b> que manejan los laboratorios de nuestro catálogo. Pídeles tu cotización directo por WhatsApp.</p>
-        <div class="filtrosAli"><select id="aliEdo" aria-label="Estado"></select><select id="aliMun" aria-label="Municipio"></select><button type="button" class="btn borde chico" id="aliCerca">📍 El más cercano a mí</button></div>
+        <div class="filtrosAli"><select id="aliEdo" aria-label="Estado"></select><select id="aliMun" aria-label="Municipio"></select><button type="button" class="btn borde chico" id="aliCerca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle class="ac" cx="12" cy="9" r="2.6"/></svg> El más cercano a mí</button></div>
         <div class="alis" id="alis"></div>
       </div>
     </div>
@@ -594,6 +599,11 @@
 
   <button class="flot oculto" id="flot">🧾 Mi cotización <span class="n" id="flotN">0</span></button>
 
+<script>
+    /** Íconos de línea de la marca (blanco/actual + detalle cobre), en lugar de emojis. */
+    window.SVGI = (function () { var P = {"pin": "<path d=\"M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z\"/><circle class=\"ac\" cx=\"12\" cy=\"9\" r=\"2.6\"/>", "reloj": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path class=\"ac\" d=\"M12 7v5l3 2\"/>", "tel": "<path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z\"/>", "edif": "<path d=\"M2 21h20\"/><path d=\"M4 21V5l8-2v18M12 8h8v13\"/><path class=\"ac\" d=\"M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2\"/>", "mano": "<path d=\"M3 11l4-4 3 1.5L13 6l3 1 5 4\"/><path d=\"M6 12l4.5 4.5a1.5 1.5 0 0 0 2-.1l.5-.4 1 1a1.5 1.5 0 0 0 2-2l1.5 1a1.5 1.5 0 0 0 2-2.2L18 11\"/><path class=\"ac\" d=\"M10 9.5l3 3\"/>", "sirena": "<path d=\"M6 18v-6a6 6 0 0 1 12 0v6\"/><path d=\"M4 18h16v3H4z\"/><path class=\"ac\" d=\"M12 2v2M4 6l1.5 1.5M20 6l-1.5 1.5M10 12a2 2 0 0 1 2-2\"/>", "carrito": "<circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"18\" cy=\"20\" r=\"1.5\"/><path d=\"M2 3h3l2.5 12h11L21 7H6\"/>", "caja": "<path d=\"M3 7l9-4 9 4v10l-9 4-9-4z\"/><path class=\"ac\" d=\"M3 7l9 4 9-4M12 11v10\"/>", "chat": "<path d=\"M4 5h16v11H9l-5 4z\"/><path class=\"ac\" d=\"M8 10h8M8 13h5\"/>", "correo": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path class=\"ac\" d=\"M3 7l9 6 9-6\"/>", "esteto": "<path d=\"M6 3v6a4 4 0 0 0 8 0V3M4.5 3h3M12.5 3h3\"/><path d=\"M10 13v3a4.5 4.5 0 0 0 9 0v-2\"/><circle class=\"ac\" cx=\"19\" cy=\"12\" r=\"2\"/>"};
+      return function (n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || '') + '</svg>'; }; })();
+  </script>
   <script>
     // ===== Nuestra identidad: ver en grande =====
     (function () {
@@ -753,7 +763,7 @@
       if (S.sel && (buscando || S.lab)) S.sel = null;
       if (S.sel) {   // 🛒 productos relacionados de un video o infografía de GRAMSEE
         $('#prodZona').classList.remove('oculto');
-        $('#labCab').innerHTML = '<div class="txt"><h3>' + (S.sel.cab || '🛒 Productos relacionados') + '</h3><p>' + esc(S.sel.tit) + ' · elige la presentación y agrégala a tu cotización.</p></div><button class="btn borde chico" id="selCerrar">✕ Cerrar</button>';
+        $('#labCab').innerHTML = '<div class="txt"><h3>' + (S.sel.cab || SVGI('carrito') + ' Productos relacionados') + '</h3><p>' + esc(S.sel.tit) + ' · elige la presentación y agrégala a tu cotización.</p></div><button class="btn borde chico" id="selCerrar">✕ Cerrar</button>';
         $('#selCerrar').onclick = function () { S.sel = null; pintarCat(); };
         var reS = S.f.esp ? new RegExp(S.f.esp) : null, ls = S.cat.filter(function (p) { return S.sel.ids[p.id] && (!S.f.cat || p.cat === S.f.cat) && (!reS || reS.test(norm(p.esp + ' ' + p.nombre))); }), el0 = $('#rejilla');
         el0.innerHTML = ls.length ? ls.slice(0, S.ver).map(tarjeta).join('') : '<div class="vacio">Por ahora no hay productos disponibles de este tema.</div>';
@@ -817,10 +827,10 @@
       var ps = S.cat.filter(function (p) { return e.rx.test(norm(p.esp + ' ' + p.nombre)); }), g = window.gramCuenta ? window.gramCuenta(e.g) : null;
       var tel = ((S.sucs || []).find(function (x) { return x.matriz; }) || (S.sucs || [])[0] || {}).tel || '';
       panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><div class="espP"><div class="cab">' + ICO(e.k) + '<div><small>Especie</small><h3>' + esc(e.n) + '</h3></div></div>' +
-        (ps.length ? '<button type="button" class="opc" data-espprod="' + e.k + '"><b>📦 ' + ps.length + ' producto' + (ps.length === 1 ? '' : 's') + ' para ' + esc(e.n.toLowerCase()) + '</b><span>Velos y agrégalos a tu cotización ›</span></button>'
-          : '<div class="opc nada"><b>📦 Muy pronto, productos para ' + esc(e.n.toLowerCase()) + '</b><span>Pregúntanos: te conseguimos lo que necesitas.</span></div>') +
+        (ps.length ? '<button type="button" class="opc" data-espprod="' + e.k + '"><b>' + SVGI('caja') + ' ' + ps.length + ' producto' + (ps.length === 1 ? '' : 's') + ' para ' + esc(e.n.toLowerCase()) + '</b><span>Velos y agrégalos a tu cotización ›</span></button>'
+          : '<div class="opc nada"><b>' + SVGI('caja') + ' Muy pronto, productos para ' + esc(e.n.toLowerCase()) + '</b><span>Pregúntanos: te conseguimos lo que necesitas.</span></div>') +
         (g && (g.v || g.i) ? '<button type="button" class="opc" data-espgram="' + e.k + '"><b>🎓 GRAMSEE: ' + [g.v ? g.v + ' video' + (g.v === 1 ? '' : 's') : '', g.i ? g.i + ' infografía' + (g.i === 1 ? '' : 's') : ''].filter(Boolean).join(' y ') + '</b><span>Información técnica para ' + esc(e.n.toLowerCase()) + ' ›</span></button>' : '') +
-        (tel ? '<a class="opc wa" href="https://wa.me/52' + esc(tel) + '?text=' + encodeURIComponent('Hola, tengo una consulta técnica sobre ' + e.n.toLowerCase() + ': ') + '" target="_blank" rel="noopener"><b>💬 Pregúntale a un técnico</b><span>Por WhatsApp, sobre ' + esc(e.n.toLowerCase()) + ' ›</span></a>' : '') + '</div>', true);
+        (tel ? '<a class="opc wa" href="https://wa.me/52' + esc(tel) + '?text=' + encodeURIComponent('Hola, tengo una consulta técnica sobre ' + e.n.toLowerCase() + ': ') + '" target="_blank" rel="noopener"><b>' + SVGI('chat') + ' Pregúntale a un técnico</b><span>Por WhatsApp, sobre ' + esc(e.n.toLowerCase()) + ' ›</span></a>' : '') + '</div>', true);
     }
     document.addEventListener('click', function (ev) {
       var t = ev.target.closest('[data-esp]'); if (t) { verEsp(t.dataset.esp); return; }
@@ -915,7 +925,7 @@
       var l = alisOrden().filter(function (a) { return (!e || a.estado === e) && (!m || a.municipio === m); });
       $('#alis').innerHTML = l.length ? l.map(function (a) {
         return '<div class="tarjeta ali niv' + esc(a.nivel) + '"><div class="aliCab">' + logoAli(a, 'aliLogo') + '<div><h3>' + esc(a.nombre) + '</h3><span class="nivel">' + (NIV[a.nivel] || NIV.Aliado) + '</span>' + '</div></div>' +
-          '<p class="aliLug">📍 ' + esc([a.municipio, a.estado].filter(Boolean).join(', ') || a.direccion) + (a.km !== undefined ? ' · <b>' + km(a.km) + '</b>' : '') + '</p>' +
+          '<p class="aliLug">' + SVGI('pin') + ' ' + esc([a.municipio, a.estado].filter(Boolean).join(', ') || a.direccion) + (a.km !== undefined ? ' · <b>' + km(a.km) + '</b>' : '') + '</p>' +
           (a.servicios && a.servicios.length ? '<div class="aliChips">' + a.servicios.slice(0, 3).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + (a.servicios.length > 3 ? '<span>+' + (a.servicios.length - 3) + '</span>' : '') + '</div>' : '') +
           '<div class="acc"><button type="button" class="btn verde chico" data-aliver="' + esc(a.id) + '">Ver perfil</button>' + (a.tel ? '<a class="btn borde chico" href="' + waAli(a) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '</div></div>';
       }).join('') : '<p class="vacio">No hay aliados en esa zona todavía. Escríbenos a la sucursal más cercana.</p>';
@@ -935,15 +945,15 @@
       panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><div class="aliPerfil niv' + esc(a.nivel) + '">' +
         '<div class="aliCab grande">' + logoAli(a, 'aliLogo') + '<div><h3>' + esc(a.nombre) + '</h3><span class="nivel">' + (NIV[a.nivel] || NIV.Aliado) + '</span><div class="autorizado">✔ Aliado autorizado Interés Veterinario' + (a.desde ? ' · desde ' + esc(a.desde) : '') + '</div>' + '</div></div>' +
         (a.desc ? '<p class="aliDesc">' + esc(a.desc) + '</p>' : '') +
-        '<div class="aliDatos">' + dato('🩺', 'Responsable', a.responsable ? esc(a.responsable) + (a.cedula ? ' · Céd. prof. ' + esc(a.cedula) : '') : '') +
-          dato('📍', 'Dirección', esc([a.direccion, a.municipio, a.estado].filter(Boolean).join(', ')) + (a.km !== undefined ? ' · <b>' + km(a.km) + '</b>' : '') + ' · <a href="' + esc(mapa) + '" target="_blank" rel="noopener">Cómo llegar</a>') +
-          dato('🕗', 'Horario', esc(a.horario)) + '</div>' +
+        '<div class="aliDatos">' + dato(SVGI('esteto'), 'Responsable', a.responsable ? esc(a.responsable) + (a.cedula ? ' · Céd. prof. ' + esc(a.cedula) : '') : '') +
+          dato(SVGI('pin'), 'Dirección', esc([a.direccion, a.municipio, a.estado].filter(Boolean).join(', ')) + (a.km !== undefined ? ' · <b>' + km(a.km) + '</b>' : '') + ' · <a href="' + esc(mapa) + '" target="_blank" rel="noopener">Cómo llegar</a>') +
+          dato(SVGI('reloj'), 'Horario', esc(a.horario)) + '</div>' +
         (a.servicios && a.servicios.length ? '<h4>Servicios</h4>' + chips(a.servicios) : '') +
         (a.especies && a.especies.length ? '<h4>Especies que atiende</h4>' + chips(a.especies) : '') +
         (labs.length ? '<h4>Laboratorios que maneja</h4><p class="aliNota">Toca un laboratorio para ver sus productos.</p><div class="aliLabs">' + labs.map(function (l) { var info = S.labsInfo[l] || {}; return '<button type="button" data-alilab="' + esc(l) + '" title="' + esc(l) + '">' + (info.logo ? '<img src="' + esc(logoDe(l)) + '" alt="' + esc(l) + '" loading="lazy">' : '<b>' + esc(l) + '</b>') + '</button>'; }).join('') + '</div>' : '') +
         (function () { var base = a.deId || a.id, otros = S.alis.filter(function (x) { return x.id !== a.id && (x.id === base || x.deId === base); });
-          return otros.length ? '<h4>' + (a.de ? 'También lo encuentras en' : 'Otros puntos de venta') + '</h4><div class="aliChips">' + otros.map(function (x) { return '<button type="button" data-aliver="' + esc(x.id) + '">📍 ' + esc(x.nombre) + (x.municipio ? ' · ' + esc(x.municipio) : '') + '</button>'; }).join('') + '</div>' : ''; })() +
-        '<div class="acc aliAcc"><button type="button" class="btn verde" data-alicot="' + esc(a.id) + '">🛒 Cotizar con este aliado</button>' + (a.tel ? '<a class="btn borde" href="' + waAli(a) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn borde" href="tel:+52' + esc(String(a.tel).slice(-10)) + '">📞 Llamar</a>' : '') + '</div></div>', true);
+          return otros.length ? '<h4>' + (a.de ? 'También lo encuentras en' : 'Otros puntos de venta') + '</h4><div class="aliChips">' + otros.map(function (x) { return '<button type="button" data-aliver="' + esc(x.id) + '">' + SVGI('pin') + ' ' + esc(x.nombre) + (x.municipio ? ' · ' + esc(x.municipio) : '') + '</button>'; }).join('') + '</div>' : ''; })() +
+        '<div class="acc aliAcc"><button type="button" class="btn verde" data-alicot="' + esc(a.id) + '">' + SVGI('carrito') + ' Cotizar con este aliado</button>' + (a.tel ? '<a class="btn borde" href="' + waAli(a) + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn borde" href="tel:+52' + esc(String(a.tel).slice(-10)) + '">' + SVGI('tel') + ' Llamar</a>' : '') + '</div></div>', true);
     }
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-aliver]'); if (b) { verAli(b.dataset.aliver); return; }
@@ -960,8 +970,8 @@
     $('#aliCerca').onclick = function () {
       if (!navigator.geolocation) return toast('Tu navegador no comparte la ubicación', true);
       var b = this; b.disabled = true; b.textContent = 'Buscando…';
-      navigator.geolocation.getCurrentPosition(function (p) { S.yo = [p.coords.latitude, p.coords.longitude]; $('#aliEdo').value = ''; $('#aliMun').value = ''; filtrosAli(); pintarAlis(); b.disabled = false; b.textContent = '📍 Ordenados del más cercano'; },
-        function () { b.disabled = false; b.textContent = '📍 El más cercano a mí'; toast('Activa la ubicación de tu navegador para ver el más cercano', true); }, { timeout: 12000, maximumAge: 600000 });
+      navigator.geolocation.getCurrentPosition(function (p) { S.yo = [p.coords.latitude, p.coords.longitude]; $('#aliEdo').value = ''; $('#aliMun').value = ''; filtrosAli(); pintarAlis(); b.disabled = false; b.innerHTML = SVGI('pin') + ' Ordenados del más cercano'; },
+        function () { b.disabled = false; b.innerHTML = SVGI('pin') + ' El más cercano a mí'; toast('Activa la ubicación de tu navegador para ver el más cercano', true); }, { timeout: 12000, maximumAge: 600000 });
     };
     llamar('aliados').then(function (l) {
       S.alis = l || []; if (!S.alis.length) return;
@@ -973,8 +983,8 @@
     function pintarSucs() {
       $('#sucs').innerHTML = S.sucs.map(function (s) {
         var mapa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Interés Veterinario ' + (s.direccion || s.nombre));
-        return '<div class="tarjeta suc"><h3>📍 ' + esc(s.nombre) + (s.matriz ? ' <span class="etq">MATRIZ</span>' : '') + '</h3><p>' + esc(s.direccion || '') + '</p><div class="acc">' +
-          (s.tel ? '<a class="btn verde chico" href="https://wa.me/52' + esc(s.tel) + '?text=' + encodeURIComponent('Hola, los encontré en su página web. ') + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn borde chico" href="tel:+52' + esc(s.tel) + '">📞 ' + esc(tel(s.tel)) + '</a>' : '') +
+        return '<div class="tarjeta suc"><h3>' + SVGI('pin') + ' ' + esc(s.nombre) + (s.matriz ? ' <span class="etq">MATRIZ</span>' : '') + '</h3><p>' + esc(s.direccion || '') + '</p><div class="acc">' +
+          (s.tel ? '<a class="btn verde chico" href="https://wa.me/52' + esc(s.tel) + '?text=' + encodeURIComponent('Hola, los encontré en su página web. ') + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn borde chico" href="tel:+52' + esc(s.tel) + '">' + SVGI('tel') + ' ' + esc(tel(s.tel)) + '</a>' : '') +
           (s.direccion && /\d/.test(s.direccion) ? '<a class="btn borde chico" href="' + mapa + '" target="_blank" rel="noopener">Cómo llegar</a>' : '') + '</div></div>';
       }).join('');
     }
@@ -1007,7 +1017,7 @@
     })();
     /** Paso del código: se usa en el alta y al entrar. reenviar() vuelve a pedir el código; alOk(r) al confirmar. */
     function pasoCodigo(el, correo, alta, reenviar, alOk) {
-      el.innerHTML = '<h3>📧 Revisa tu correo</h3><p style="color:var(--gris)">Te mandamos un código de 6 dígitos a <b>' + esc(correo) + '</b>' + (alta ? ' para confirmar tu registro' : '') + '. Si no lo ves, revisa la carpeta de spam o promociones.</p>' +
+      el.innerHTML = '<h3>' + SVGI('correo') + ' Revisa tu correo</h3><p style="color:var(--gris)">Te mandamos un código de 6 dígitos a <b>' + esc(correo) + '</b>' + (alta ? ' para confirmar tu registro' : '') + '. Si no lo ves, revisa la carpeta de spam o promociones.</p>' +
         '<div class="codigoF"><input id="kCod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" aria-label="Código"><button type="button" class="btn verde" id="kOk">Confirmar</button></div>' +
         '<p style="font-size:13px;margin-top:12px"><a href="#" id="kOtra">Reenviar código</a></p>';
       var inp = el.querySelector('#kCod'), b = el.querySelector('#kOk'); setTimeout(function () { inp.focus(); }, 60);
@@ -1101,7 +1111,7 @@
         $('#gramPil').innerHTML = '<button type="button" class="gramP todos' + (pilar ? '' : ' on') + '" data-pil=""><span class="hex"><i>' + SV('<path d="M8 12h32M8 24h32M8 36h32"/>') + '</i></span><b>Todo</b><small>' + cuenta('') + ' temas</small></button>' +
           PIL.map(function (x) { var c = cuenta(x.n); return '<button type="button" class="gramP ' + x.c + (pilar === x.n ? ' on' : '') + '" data-pil="' + esc(x.n) + '" title="' + esc(x.d) + '"><span class="hex"><i>' + x.i + '</i><span class="letra">' + x.n.charAt(0) + '</span></span><b><u>' + x.n.charAt(0) + '</u>' + esc(x.n.slice(1)) + '</b><small>' + (c ? c + ' tema' + (c === 1 ? '' : 's') : 'Muy pronto') + '</small></button>'; }).join('');
         var pi = pilInfo(pilar);
-        $('#gramCab').innerHTML = '<div><h3>' + (pi ? esc(pi.n) : 'Todos los pilares') + '</h3><p>' + (pi ? esc(pi.d) : 'Videos e infografías de las siete áreas técnicas de GRAMSEE.') + '</p></div><a class="btn verde chico" href="#" data-tecnico>💬 Pregúntale a un técnico</a>';
+        $('#gramCab').innerHTML = '<div><h3>' + (pi ? esc(pi.n) : 'Todos los pilares') + '</h3><p>' + (pi ? esc(pi.d) : 'Videos e infografías de las siete áreas técnicas de GRAMSEE.') + '</p></div><a class="btn verde chico" href="#" data-tecnico>' + SVGI('chat') + ' Pregúntale a un técnico</a>';
       }
       var IMG = function (id, w) { return 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + w; };
       window.gramCuenta = function (g) { var f = function (v) { return (v.especies || []).indexOf(g) >= 0; }; return { v: vids.filter(f).length, i: infos.filter(f).length }; };
@@ -1125,7 +1135,7 @@
           $('#aulaVids').innerHTML = li.length ? li.map(function (v) {
             return '<div class="aulaV aulaInf"><button type="button" class="mini' + (acceso ? '' : ' bloq') + '" data-inf="' + esc(v.id) + '" aria-label="Ver infografía: ' + esc(v.titulo) + '" style="background-image:url(&quot;' + IMG(v.img, 600) + '&quot;)"></button>' + (v.esPdf ? '<span class="pdfB">📄 PDF' + (v.pags ? ' · ' + v.pags + ' págs.' : '') + '</span>' : '') +
               '<div class="txt"><span class="tema">' + esc(v.tema || '') + (acceso ? '' : ' · 🔒 Solo clientes') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') + espTxt(v) +
-              ligasHtml(v, 'i') + (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">🛒 Cotizar productos de la infografía</button>' : '') + '</div></div>';
+              ligasHtml(v, 'i') + (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">' + SVGI('carrito') + ' Cotizar productos de la infografía</button>' : '') + '</div></div>';
           }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, infografías' + (pilar ? ' de ' + esc(pilar) : '') + '.</p>';
           return;
         }
@@ -1133,7 +1143,7 @@
         $('#aulaVids').innerHTML = l.length ? l.map(function (v) {
           return '<div class="aulaV"><button type="button" class="mini" data-yt="' + esc(v.yt) + '" aria-label="Ver video: ' + esc(v.titulo) + '" style="background-image:url(&quot;https://i.ytimg.com/vi/' + esc(v.yt) + '/hqdefault.jpg&quot;)">' + (acceso ? '' : '<span class="muestra">🔒 Muestra de ' + LIM + ' s</span>') + '</button>' +
             '<div class="txt"><span class="tema">' + esc(v.tema || '') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') + espTxt(v) +
-            ligasHtml(v, 'v') + (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-aulacot="' + esc(v.id) + '">🛒 Cotizar productos del video</button>' : '') + '</div></div>';
+            ligasHtml(v, 'v') + (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-aulacot="' + esc(v.id) + '">' + SVGI('carrito') + ' Cotizar productos del video</button>' : '') + '</div></div>';
         }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, videos' + (pilar ? ' de ' + esc(pilar) : '') + '.</p>';
       }
       function cargar() {
@@ -1172,12 +1182,12 @@
           : '<img src="' + IMG(v.img, acceso ? 1800 : 500) + '" alt="' + esc(v.titulo) + '">';
         $('#aulaCtaTit').textContent = '🔒 La infografía completa es para clientes'; $('#aulaCta').hidden = acceso;
         var ip = $('#aulaInfP'), pr = v.prods || [], rl = v.rel || []; ip.hidden = !pr.length && !rl.length;
-        ip.innerHTML = (pr.length ? '<div class="g"><span>🛒 Productos de esta infografía: <b>' + pr.map(function (p) { return esc(p.nombre); }).join(', ') + '</b></span><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">Agregar a mi cotización</button></div>' : '') +
-          (rl.length ? '<div class="g"><span>🛒 Relacionados: <b>' + esc(cap((v.ligas || []).join(', ').toLowerCase())) + '</b></span><button type="button" class="btn verde chico" data-rel="i:' + esc(v.id) + '">Ver productos relacionados (' + rl.length + ')</button></div>' : '');
+        ip.innerHTML = (pr.length ? '<div class="g"><span>' + SVGI('carrito') + ' Productos de esta infografía: <b>' + pr.map(function (p) { return esc(p.nombre); }).join(', ') + '</b></span><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">Agregar a mi cotización</button></div>' : '') +
+          (rl.length ? '<div class="g"><span>' + SVGI('carrito') + ' Relacionados: <b>' + esc(cap((v.ligas || []).join(', ').toLowerCase())) + '</b></span><button type="button" class="btn verde chico" data-rel="i:' + esc(v.id) + '">Ver productos relacionados (' + rl.length + ')</button></div>' : '');
       }
       function ligasHtml(v, k) {
         if (!(v.rel || []).length) return '';
-        return '<div class="prods">Relacionados: ' + esc(cap((v.ligas || []).join(', ').toLowerCase())) + '</div><button type="button" class="btn borde chico" data-rel="' + k + ':' + esc(v.id) + '">🛒 Ver productos relacionados (' + v.rel.length + ')</button> ';
+        return '<div class="prods">Relacionados: ' + esc(cap((v.ligas || []).join(', ').toLowerCase())) + '</div><button type="button" class="btn borde chico" data-rel="' + k + ':' + esc(v.id) + '">' + SVGI('carrito') + ' Ver productos relacionados (' + v.rel.length + ')</button> ';
       }
       function abrirRel(key, ya) {
         var k = key.slice(0, 1), id = key.slice(2), v = (k === 'v' ? vids : infos).find(function (x) { return x.id === id; }); if (!v) return;
