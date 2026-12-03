@@ -692,8 +692,20 @@
       return '<div class="prod" data-id="' + esc(p.id) + '"><div class="foto" data-ficha="1">' + (S.fotos[p.id] || S.webF[p.id] ? '' : '💊') + '</div><div class="info"><b data-ficha="1">' + esc(p.nombre) + '</b><small>' + esc([p.lab, cap(p.cat)].filter(Boolean).join(' · ')) + '</small>' +
         '<div class="acc">' + (q ? '<div class="cant"><button data-d="-1" aria-label="Menos">−</button><input value="' + nf(q) + '" inputmode="decimal" data-q="1" aria-label="Cantidad"><button data-d="1" aria-label="Más">+</button></div>' : '<button class="btn verde chico" data-d="1">+ Cotizar</button>') + '</div></div></div>';
     }
+    window.verRelacionados = function (tit, ids) { var m = {}; (ids || []).forEach(function (i) { m[i] = 1; }); S.sel = { tit: tit, ids: m }; S.lab = null; S.f.q = ''; $('#q').value = ''; S.ver = 24; pintarLabs(); pintarCat(); setTimeout(function () { $('#prodZona').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); };
     function pintarCat() {
       var buscando = !!String(S.f.q || '').trim(), ver = !!S.lab || buscando;
+      if (S.sel && (buscando || S.lab)) S.sel = null;
+      if (S.sel) {   // 🛒 productos relacionados de un video o infografía de GRAMSEE
+        $('#prodZona').classList.remove('oculto');
+        $('#labCab').innerHTML = '<div class="txt"><h3>🛒 Productos relacionados</h3><p>' + esc(S.sel.tit) + ' · elige la presentación y agrégala a tu cotización.</p></div><button class="btn borde chico" id="selCerrar">✕ Cerrar</button>';
+        $('#selCerrar').onclick = function () { S.sel = null; pintarCat(); };
+        var ls = S.cat.filter(function (p) { return S.sel.ids[p.id]; }), el0 = $('#rejilla');
+        el0.innerHTML = ls.length ? ls.slice(0, S.ver).map(tarjeta).join('') : '<div class="vacio">Por ahora no hay productos disponibles de este tema.</div>';
+        $('#mas').classList.toggle('oculto', ls.length <= S.ver);
+        el0.querySelectorAll('.prod').forEach(function (r) { pintarFoto(r.dataset.id); obs.observe(r); });
+        return;
+      }
       $('#prodZona').classList.toggle('oculto', !ver);
       if (!ver) return;
       if (S.lab && !buscando) pintarCab(); else $('#labCab').innerHTML = '<div class="txt"><h3>Resultados de «' + esc(S.f.q) + '»' + (S.lab ? ' en ' + esc(S.lab === OTROS ? 'Otras marcas' : S.lab) : '') + '</h3></div>' + (S.lab ? '<button class="btn borde chico" id="labCerrar">← Todos los laboratorios</button>' : '');
@@ -1024,7 +1036,7 @@
           $('#aulaVids').innerHTML = li.length ? li.map(function (v) {
             return '<div class="aulaV aulaInf"><button type="button" class="mini' + (acceso ? '' : ' bloq') + '" data-inf="' + esc(v.id) + '" aria-label="Ver infografía: ' + esc(v.titulo) + '" style="background-image:url(&quot;' + IMG(v.img, 600) + '&quot;)"></button>' +
               '<div class="txt"><span class="tema">' + esc(v.tema || '') + (acceso ? '' : ' · 🔒 Solo clientes') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') + espTxt(v) +
-              (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">🛒 Cotizar productos de la infografía</button>' : '') + '</div></div>';
+              ligasHtml(v, 'i') + (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">🛒 Cotizar productos de la infografía</button>' : '') + '</div></div>';
           }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, infografías' + (pilar ? ' de ' + esc(pilar) : '') + '.</p>';
           return;
         }
@@ -1032,7 +1044,7 @@
         $('#aulaVids').innerHTML = l.length ? l.map(function (v) {
           return '<div class="aulaV"><button type="button" class="mini" data-yt="' + esc(v.yt) + '" aria-label="Ver video: ' + esc(v.titulo) + '" style="background-image:url(&quot;https://i.ytimg.com/vi/' + esc(v.yt) + '/hqdefault.jpg&quot;)">' + (acceso ? '' : '<span class="muestra">🔒 Muestra de ' + LIM + ' s</span>') + '</button>' +
             '<div class="txt"><span class="tema">' + esc(v.tema || '') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') + espTxt(v) +
-            (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-aulacot="' + esc(v.id) + '">🛒 Cotizar productos del video</button>' : '') + '</div></div>';
+            ligasHtml(v, 'v') + (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-aulacot="' + esc(v.id) + '">🛒 Cotizar productos del video</button>' : '') + '</div></div>';
         }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, videos' + (pilar ? ' de ' + esc(pilar) : '') + '.</p>';
       }
       function cargar() {
@@ -1069,8 +1081,17 @@
         var mc = $('#aulaMarco'); mc.className = 'aulaMarco img' + (acceso ? '' : ' bloq');
         mc.innerHTML = '<img src="' + IMG(v.img, acceso ? 1800 : 500) + '" alt="' + esc(v.titulo) + '">';
         $('#aulaCtaTit').textContent = '🔒 La infografía completa es para clientes'; $('#aulaCta').hidden = acceso;
-        var ip = $('#aulaInfP'), pr = v.prods || []; ip.hidden = !pr.length;
-        ip.innerHTML = pr.length ? '<span>🛒 Productos de esta infografía: <b>' + pr.map(function (p) { return esc(p.nombre); }).join(', ') + '</b></span><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">Agregar a mi cotización</button>' : '';
+        var ip = $('#aulaInfP'), pr = v.prods || [], rl = v.rel || []; ip.hidden = !pr.length && !rl.length;
+        ip.innerHTML = (pr.length ? '<span>🛒 Productos de esta infografía: <b>' + pr.map(function (p) { return esc(p.nombre); }).join(', ') + '</b></span><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">Agregar a mi cotización</button>' : '') +
+          (rl.length ? '<span>🛒 Relacionados: <b>' + esc(cap((v.ligas || []).join(', ').toLowerCase())) + '</b></span><button type="button" class="btn verde chico" data-rel="i:' + esc(v.id) + '">Ver productos relacionados (' + rl.length + ')</button>' : '');
+      }
+      function ligasHtml(v, k) {
+        if (!(v.rel || []).length) return '';
+        return '<div class="prods">Relacionados: ' + esc(cap((v.ligas || []).join(', ').toLowerCase())) + '</div><button type="button" class="btn borde chico" data-rel="' + k + ':' + esc(v.id) + '">🛒 Ver productos relacionados (' + v.rel.length + ')</button> ';
+      }
+      function abrirRel(key, ya) {
+        var k = key.slice(0, 1), id = key.slice(2), v = (k === 'v' ? vids : infos).find(function (x) { return x.id === id; }); if (!v) return;
+        if (ya) ya(); window.verRelacionados(v.titulo, v.rel);
       }
       function cotProds(l, ya) {
         (l || []).forEach(function (p) { if (!S.cot[p.id]) S.cot[p.id] = { cant: 1, nombre: p.nombre }; });
@@ -1097,13 +1118,15 @@
         var c = e.target.closest('[data-aulacot]');
         if (c) { var v = vids.find(function (x) { return x.id === c.dataset.aulacot; }); if (!v) return; cotProds(v.prods); return; }
         var ci = e.target.closest('[data-infcot]');
-        if (ci) { var vi = infos.find(function (x) { return x.id === ci.dataset.infcot; }); if (vi) cotProds(vi.prods); }
+        if (ci) { var vi = infos.find(function (x) { return x.id === ci.dataset.infcot; }); if (vi) cotProds(vi.prods); return; }
+        var rr = e.target.closest('[data-rel]'); if (rr) abrirRel(rr.dataset.rel);
       });
       lb.querySelector('.lbxX').onclick = cerrarV;
       lb.addEventListener('click', function (e) {
         if (e.target === lb) cerrarV();
         var ci = e.target.closest('[data-infcot]');
         if (ci) { var vi = infos.find(function (x) { return x.id === ci.dataset.infcot; }); if (vi) cotProds(vi.prods, cerrarV); return; }
+        var rr = e.target.closest('[data-rel]'); if (rr) { abrirRel(rr.dataset.rel, cerrarV); return; }
         if (e.target.closest('[data-ctaalta]')) { e.preventDefault(); cerrarV(); $('#cliente').scrollIntoView(); setTimeout(function () { try { $('#cNombre').focus({ preventScroll: true }); } catch (x) {} }, 400); }
         if (e.target.closest('[data-ctaentrar]')) { e.preventDefault(); cerrarV(); modalEntrar(); }
       });
