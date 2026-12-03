@@ -291,7 +291,13 @@
     .aulaV .prods { font-size: 13px; color: var(--gris, #9fb0cc); }
     .aulaInfP { display: flex; gap: 10px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font-size: 14px; }
     .aulaInfP b { color: #9be3a5; }
-    .aulaInfP { position: relative; z-index: 2; }
+    .aulaInf { position: relative; }
+    .aulaInf .pdfB { position: absolute; left: 10px; top: 10px; z-index: 2; background: #c0392b; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; filter: none; }
+    .aulaMarco.img .pdfV { width: 100%; height: 76vh; border: 0; border-radius: 10px; background: #fff; display: block; }
+    @media (max-width: 700px) { .aulaMarco.img .pdfV { height: 60vh; } }
+    .aulaMarco.img .pdfAbrir { display: inline-block; margin-top: 8px; color: #9be3a5; font-weight: 600; }
+    .aulaInfP { position: relative; z-index: 2; flex-direction: column; align-items: stretch; }
+    .aulaInfP .g { display: flex; gap: 8px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
     .lbx .aulaInfP button.btn { position: static; width: auto; height: auto; line-height: 1.2; font-size: 14px; border-radius: 999px; padding: 10px 18px; background: var(--verde, #3aa845); }
     .aulaV .btn { margin-top: auto; align-self: flex-start; }
     .aulaVids > p { grid-column: 1 / -1; }
@@ -1034,7 +1040,7 @@
         if (tab === 'i') {
           var li = infos.filter(function (v) { return dePil(v) && deEsp(v); });
           $('#aulaVids').innerHTML = li.length ? li.map(function (v) {
-            return '<div class="aulaV aulaInf"><button type="button" class="mini' + (acceso ? '' : ' bloq') + '" data-inf="' + esc(v.id) + '" aria-label="Ver infografía: ' + esc(v.titulo) + '" style="background-image:url(&quot;' + IMG(v.img, 600) + '&quot;)"></button>' +
+            return '<div class="aulaV aulaInf"><button type="button" class="mini' + (acceso ? '' : ' bloq') + '" data-inf="' + esc(v.id) + '" aria-label="Ver infografía: ' + esc(v.titulo) + '" style="background-image:url(&quot;' + IMG(v.img, 600) + '&quot;)"></button>' + (v.esPdf ? '<span class="pdfB">📄 PDF' + (v.pags ? ' · ' + v.pags + ' págs.' : '') + '</span>' : '') +
               '<div class="txt"><span class="tema">' + esc(v.tema || '') + (acceso ? '' : ' · 🔒 Solo clientes') + '</span><h3>' + esc(v.titulo) + '</h3>' + (v.desc ? '<p>' + esc(v.desc) + '</p>' : '') + espTxt(v) +
               ligasHtml(v, 'i') + (v.prods && v.prods.length ? '<div class="prods">Productos: ' + v.prods.map(function (p) { return esc(p.nombre); }).join(', ') + '</div><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">🛒 Cotizar productos de la infografía</button>' : '') + '</div></div>';
           }).join('') : '<p style="text-align:center;color:var(--gris)">Muy pronto, infografías' + (pilar ? ' de ' + esc(pilar) : '') + '.</p>';
@@ -1079,11 +1085,12 @@
         var v = infos.find(function (x) { return x.id === id; }); if (!v) return;
         lb.hidden = false; document.body.style.overflow = 'hidden';
         var mc = $('#aulaMarco'); mc.className = 'aulaMarco img' + (acceso ? '' : ' bloq');
-        mc.innerHTML = '<img src="' + IMG(v.img, acceso ? 1800 : 500) + '" alt="' + esc(v.titulo) + '">';
+        mc.innerHTML = acceso && v.pdf ? '<iframe class="pdfV" src="https://drive.google.com/file/d/' + encodeURIComponent(v.pdf) + '/preview" title="' + esc(v.titulo) + '" allow="autoplay"></iframe><a class="pdfAbrir" href="https://drive.google.com/file/d/' + encodeURIComponent(v.pdf) + '/view" target="_blank" rel="noopener">📄 Abrir o descargar el PDF ↗</a>'
+          : '<img src="' + IMG(v.img, acceso ? 1800 : 500) + '" alt="' + esc(v.titulo) + '">';
         $('#aulaCtaTit').textContent = '🔒 La infografía completa es para clientes'; $('#aulaCta').hidden = acceso;
         var ip = $('#aulaInfP'), pr = v.prods || [], rl = v.rel || []; ip.hidden = !pr.length && !rl.length;
-        ip.innerHTML = (pr.length ? '<span>🛒 Productos de esta infografía: <b>' + pr.map(function (p) { return esc(p.nombre); }).join(', ') + '</b></span><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">Agregar a mi cotización</button>' : '') +
-          (rl.length ? '<span>🛒 Relacionados: <b>' + esc(cap((v.ligas || []).join(', ').toLowerCase())) + '</b></span><button type="button" class="btn verde chico" data-rel="i:' + esc(v.id) + '">Ver productos relacionados (' + rl.length + ')</button>' : '');
+        ip.innerHTML = (pr.length ? '<div class="g"><span>🛒 Productos de esta infografía: <b>' + pr.map(function (p) { return esc(p.nombre); }).join(', ') + '</b></span><button type="button" class="btn verde chico" data-infcot="' + esc(v.id) + '">Agregar a mi cotización</button></div>' : '') +
+          (rl.length ? '<div class="g"><span>🛒 Relacionados: <b>' + esc(cap((v.ligas || []).join(', ').toLowerCase())) + '</b></span><button type="button" class="btn verde chico" data-rel="i:' + esc(v.id) + '">Ver productos relacionados (' + rl.length + ')</button></div>' : '');
       }
       function ligasHtml(v, k) {
         if (!(v.rel || []).length) return '';
