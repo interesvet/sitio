@@ -76,6 +76,7 @@
     .gqEje { display: flex; gap: 10px; align-items: center; background: #f6f3ee; color: #1d2a44; border-radius: 12px; padding: 8px 10px; }
     .gqEje img { width: 42px; height: 38px; object-fit: contain; flex: none; } .gqEje b { display: block; font-size: 14px; } .gqEje b em { font-style: normal; color: #b5764f; } .gqEje span { display: block; font-size: 12.5px; line-height: 1.35; color: #46536e; }
     .gqEtapas { margin: 14px 0 4px; font-size: 13.5px; color: var(--gris, #b9c6dd); } .gqEtapas b { color: #9be3a5; }
+    .gqPlan { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: rgba(200,145,118,.14); border: 1px solid rgba(200,145,118,.4); font-size: 13.5px; color: #f3d2bf; }
     .gqAcc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     @media (max-width: 640px) { .gqEjes { grid-template-columns: 1fr; } .gqP .cab img { width: 80px; } .gqP .cab h3 { font-size: 20px; } }
     .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -842,8 +843,9 @@
         '<p class="lema">Siete ejes estratégicos para transformar un rancho en una <b>empresa pecuaria tecnificada, medible y sustentable</b>.</p>' +
         '<div class="gqEjes">' + GQ.map(function (g) { return '<div class="gqEje"><img src="img/pilares/' + g[2] + '.webp" alt=""><div><b><em>' + g[0] + '</em> ' + g[1] + '</b><span>' + g[3] + '</span></div></div>'; }).join('') + '</div>' +
         '<p class="gqEtapas"><b>Cómo trabajamos contigo:</b> Diagnóstico → Registros → Plan técnico → Capacitación → Ejecución → Evaluación.</p>' +
-        '<div class="gqAcc"><a class="btn verde" href="#" data-gqvideos>Ver videos e infografías</a><a class="btn borde" href="docs/plan-gramsee.pdf" target="_blank" rel="noopener" download="Plan de Trabajo Integral GRAMSEE.pdf">Descargar el plan completo (PDF)</a>' +
-        (tel ? '<a class="btn borde" href="https://wa.me/52' + String(tel).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, me interesa un diagnóstico GRAMSEE para mi rancho.') + '" target="_blank" rel="noopener">Quiero un diagnóstico para mi rancho</a>' : '') + '</div></div>', true);
+        '<p class="gqPlan">📘 Al solicitar tu diagnóstico te compartimos el <b>Plan de Trabajo Integral GRAMSEE</b> completo.</p>' +
+        '<div class="gqAcc"><a class="btn verde" href="#" data-gqvideos>Ver videos e infografías</a>' +
+        (tel ? '<a class="btn borde" href="https://wa.me/52' + String(tel).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, me interesa un diagnóstico GRAMSEE para mi rancho y recibir el plan de trabajo completo.') + '" target="_blank" rel="noopener">Quiero un diagnóstico para mi rancho</a>' : '') + '</div></div>', true);
     }
     document.addEventListener('click', function (e) {
       if (e.target.closest('[data-gramque]')) { e.preventDefault(); verGramsee(); }
