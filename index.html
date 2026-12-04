@@ -483,7 +483,28 @@
 .pfItem span{color:#9eabc2;font-size:13.5px;line-height:1.35}
 .pfItem.ancho{grid-column:1/-1}
 @media (max-width:600px){.pfItems{grid-template-columns:1fr}}
-</style></head>
+</style><script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "znwu5cwvkv");
+</script>
+<script>
+  // 📊 Medición de botones en Clarity (eventos): contactos por WhatsApp, cuadros de información y áreas
+  document.addEventListener('click', function (e) {
+    try {
+      var a = e.target.closest('a,button'); if (!a || !window.clarity) return;
+      var txt = (a.textContent || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+      var href = a.getAttribute('href') || '';
+      if (/wa\.me|whatsapp/.test(href)) clarity('event', 'whatsapp_' + txt);
+      else if (a.hasAttribute('data-perfil')) clarity('event', 'mas_info_' + a.getAttribute('data-perfil'));
+      else if (a.hasAttribute('data-gramque')) clarity('event', 'que_es_gramsee');
+      else if (a.closest('#areas')) clarity('event', 'area_' + txt);
+    } catch (err) {}
+  }, true);
+</script>
+</head>
 <body>
   <header class="top">
     <div class="cont">
@@ -1199,6 +1220,7 @@
         '<p><b>Datos que recabamos:</b> nombre, nombre del negocio, teléfono o WhatsApp, correo electrónico, localidad y los productos de tu interés.</p>' +
         '<p><b>Para qué los usamos:</b> contactarte, enviarte cotizaciones, darte de alta como cliente, darte seguimiento comercial y atender tus pedidos. No vendemos ni compartimos tus datos con terceros ajenos a Interés Veterinario y sus sucursales.</p>' +
         '<p><b>Tus derechos (ARCO):</b> puedes pedir acceder, rectificar, cancelar u oponerte al uso de tus datos, o revocar tu consentimiento, escribiendo a <a href="mailto:interesveterinariomx@gmail.com">interesveterinariomx@gmail.com</a> o por WhatsApp al 967 125 9693.</p>' +
+        '<p><b>Medición de visitas:</b> usamos Microsoft Clarity para conocer de forma general cómo se usa esta página (secciones vistas, clics y desplazamiento) y así mejorarla. Clarity usa cookies propias del sitio; puedes bloquearlas desde la configuración de tu navegador.</p>' +
         '<p>Cualquier cambio a este aviso se publicará en esta página.</p></div>', true);
     }
     /* ---------- 🎓 Aula Ganadera (oculta hasta que se publique; vista previa con ?aula=CLAVE) ----------
