@@ -291,6 +291,7 @@
     .aulaV .prods { font-size: 13px; color: var(--gris, #9fb0cc); }
     .aulaInfP { display: flex; gap: 10px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.08); color: #fff; font-size: 14px; }
     .aulaInfP b { color: #9be3a5; }
+    #servicios .tarjeta { display: flex; flex-direction: column; } #servicios .tarjeta ul { flex: 1; } .servBtn { margin-top: 14px; align-self: flex-start; }
     .ic { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
     .ic .ac { stroke: #e0a283; }
     .sello .ei { width: 1.25em; height: 1.25em; margin-right: 4px; color: currentColor; }
@@ -466,7 +467,7 @@
         <span class="sello"><i class="ei" style="-webkit-mask-image:url(img/especies/bovinos.webp);mask-image:url(img/especies/bovinos.webp)" aria-hidden="true"></i><i class="ei" style="-webkit-mask-image:url(img/especies/perros.webp);mask-image:url(img/especies/perros.webp)" aria-hidden="true"></i> Grandes y pequeñas especies</span>
         <h1>¡Cuidamos lo que <span>te importa</span>!</h1>
         <p class="lead">En Interés Veterinario somos un equipo comprometido con la salud, el bienestar y la atención integral de grandes y pequeñas especies.</p>
-        <div class="ctas"><a class="btn verde" href="#catalogo">Ver catálogo y cotizar</a><a class="btn borde" href="#cliente">Quiero ser cliente</a></div>
+        <div class="ctas"><a class="btn verde" href="#catalogo">Ver catálogo y cotizar</a><a class="btn borde" href="#servicios">Conoce nuestros servicios</a><a class="btn borde" href="#cliente">Quiero ser cliente</a></div>
         <div class="cifras"><div><b>30</b><small>años de experiencia</small></div><div><b id="nProd">400+</b><small>productos</small></div><div><b id="nLab">8</b><small>laboratorios</small></div><div><b id="nSuc">3</b><small>sucursales</small></div></div>
       </div>
       <img class="logoG" src="logo.webp" alt="Interés Veterinario: caballo, vaca, borrego, chivo, cerdo, perro, gato y gallina" width="800" height="530">
@@ -492,6 +493,17 @@
     </div>
   </section>
 
+
+  <section class="bloque gris" id="servicios">
+    <div class="cont">
+      <div class="tit"><small>Nuestros servicios</small><h2>Más que productos: te acompañamos en campo</h2><p>Pregúntanos lo que necesites. <b>No necesitas registrarte para preguntar.</b></p></div>
+      <div class="tres">
+        <div class="tarjeta"><div class="ico aro"><span><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#fff" stroke-width="2.6"><path d="M8 10h32v20H22l-9 8v-8H8z"/></g><g stroke="#e0a283" stroke-width="2.6"><path d="M16 18h16M16 23h10"/></g></svg></span></div><h3>Asesoría técnica</h3><p>Te ayudamos a elegir el tratamiento correcto para tu hato o tu mostrador: sanidad, nutrición y reproducción.</p><ul><li>Dosis y tiempos de retiro</li><li>Calendarios de desparasitación y vacunación</li><li>Atención directa por WhatsApp</li></ul><a class="btn verde servBtn" href="#" data-servtec>Pregúntale a un técnico</a></div>
+        <div class="tarjeta"><div class="ico aro"><span><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#fff" stroke-width="2.6"><path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v9c0 3 6 6 12 6s12-3 12-6v-9"/></g><g stroke="#e0a283" stroke-width="2.6"><path d="M44 18v11"/></g></svg></span></div><h3>Capacitación GRAMSEE</h3><p>Videos e infografías de las siete áreas técnicas para productores y personal de campo.</p><ul><li>Contenido libre para todos</li><li>Fichas y PDF completos para clientes registrados</li><li>Temas por especie</li></ul><a class="btn borde servBtn" href="#especies" data-servgram>Ver capacitación</a></div>
+        <div class="tarjeta"><div class="ico aro"><span><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="#fff" stroke-width="2.6"><path d="M4 14h24v18H4zM28 20h9l7 7v5H28"/><circle cx="12" cy="35" r="3.5"/><circle cx="36" cy="35" r="3.5"/></g><g stroke="#e0a283" stroke-width="2.6"><path d="M12 19v8M8 23h8"/></g></svg></span></div><h3>Entrega y atención en tu zona</h3><p>Llevamos tu pedido y te atendemos cuando más lo necesitas.</p><ul><li>Entrega en tu zona</li><li>Emergencias 24/7, los 365 días</li><li>Sucursales y aliados cerca de ti</li></ul><a class="btn borde servBtn" href="#sucursales">Ver sucursales</a></div>
+      </div>
+    </div>
+  </section>
 
   <section class="bloque" id="identidad" style="padding-top:0">
     <div class="cont">
@@ -627,6 +639,12 @@
     'use strict';
     var API = window.IV_API || 'https://script.google.com/macros/s/AKfycby_COWhQc48JTGNUSBqSmzM3ODoPCGvRlAx-7bwYuTpMnBU9SNllmDLjNTOfud3ndsR/exec';
     var LS = 'ivw_cot', S = { cat: [], sucs: [], cot: {}, f: { q: '', cat: '', lab: '', esp: '' }, ver: 24, fotos: {} };
+    // Nuestros servicios: preguntar a un técnico sin registro (WhatsApp de Matriz) y capacitación GRAMSEE si está activa
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-servtec]')) { e.preventDefault(); var t = ((S.sucs || []).find(function (x) { return x.matriz; }) || (S.sucs || [])[0] || {}).tel || '';
+        if (!t) return; window.open('https://wa.me/52' + String(t).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, tengo una consulta técnica: '), '_blank', 'noopener'); }
+      if (e.target.closest('[data-servgram]')) { var au = document.getElementById('aula'); if (au && !au.hidden) { e.preventDefault(); au.scrollIntoView({ behavior: 'smooth' }); } }
+    });
     var $ = function (s) { return document.querySelector(s); };
     var esc = function (v) { return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
     var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
