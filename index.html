@@ -1371,5 +1371,23 @@
   })();
 
   </script>
+<script>
+  // ⬆️ Al entrar o recargar, la página siempre abre en el encabezado (sin recordar la sección anterior).
+  //    Los enlaces del menú bajan a su sección sin agregar #seccion a la dirección.
+  (function () {
+    var esp = ['#aula', '#aliados'];
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    function arriba() { if (esp.indexOf(location.hash) >= 0) return; try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {} window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    arriba(); window.addEventListener('load', arriba); window.addEventListener('pageshow', function (e) { if (e.persisted) arriba(); });
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented) return;
+      var a = e.target.closest('a[href^="#"]'); if (!a) return;
+      var h = a.getAttribute('href'); if (h.length < 2 || a.hasAttribute('target')) return;
+      var t = document.getElementById(h.slice(1)); if (!t || t.hidden) return;
+      e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var m = document.getElementById('menu'); if (m && a.closest('#menu')) m.classList.remove('abierto');
+    });
+  })();
+</script>
 </body>
 </html>
