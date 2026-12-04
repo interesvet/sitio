@@ -68,6 +68,16 @@
     .hero h1 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 900; letter-spacing: -.5px; }
     .hero h1 span { color: var(--azul); }
     .hero p.lead { font-size: 18px; color: var(--gris); margin: 16px 0 26px; max-width: 560px; }
+    .gramBtn { display: inline-flex; align-items: center; gap: 8px; border: 2px solid #c89176; color: #f3d2bf; background: rgba(200,145,118,.12); }
+    .gramBtn img, .gramHero .gramBtn img { height: 26px !important; width: auto !important; margin: 0 !important; } .gramQueW { margin-top: 14px; }
+    .gqP .cab { display: flex; align-items: center; gap: 14px; } .gqP .cab img { width: 110px; } .gqP .cab small { color: #e0a283; text-transform: uppercase; letter-spacing: .1em; font-size: 12px; font-weight: 700; } .gqP .cab h3 { margin: 2px 0 0; font-size: 24px; }
+    .gqP .lema { color: var(--gris, #b9c6dd); margin: 12px 0 14px; }
+    .gqEjes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gqEje { display: flex; gap: 10px; align-items: center; background: #f6f3ee; color: #1d2a44; border-radius: 12px; padding: 8px 10px; }
+    .gqEje img { width: 42px; height: 38px; object-fit: contain; flex: none; } .gqEje b { display: block; font-size: 14px; } .gqEje b em { font-style: normal; color: #b5764f; } .gqEje span { display: block; font-size: 12.5px; line-height: 1.35; color: #46536e; }
+    .gqEtapas { margin: 14px 0 4px; font-size: 13.5px; color: var(--gris, #b9c6dd); } .gqEtapas b { color: #9be3a5; }
+    .gqAcc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    @media (max-width: 640px) { .gqEjes { grid-template-columns: 1fr; } .gqP .cab img { width: 80px; } .gqP .cab h3 { font-size: 20px; } }
     .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
     .hero .logoG { width: 100%; height: auto; max-width: 520px; margin: 0 auto; filter: drop-shadow(0 20px 40px rgba(11,31,68,.18)); }
     .cifras { display: flex; gap: 26px; margin-top: 30px; flex-wrap: wrap; }
@@ -466,7 +476,7 @@
         <span class="sello"><i class="ei" style="-webkit-mask-image:url(img/especies/bovinos.webp);mask-image:url(img/especies/bovinos.webp)" aria-hidden="true"></i><i class="ei" style="-webkit-mask-image:url(img/especies/perros.webp);mask-image:url(img/especies/perros.webp)" aria-hidden="true"></i> Grandes y pequeñas especies</span>
         <h1>¡Cuidamos lo que <span>te importa</span>!</h1>
         <p class="lead">En Interés Veterinario somos un equipo comprometido con la salud, el bienestar y la atención integral de grandes y pequeñas especies.</p>
-        <div class="ctas"><a class="btn verde" href="#catalogo">Ver catálogo y cotizar</a><a class="btn borde" href="#cliente">Quiero ser cliente</a></div>
+        <div class="ctas"><a class="btn verde" href="#catalogo">Ver catálogo y cotizar</a><a class="btn borde" href="#cliente">Quiero ser cliente</a><a class="btn gramBtn" href="#" data-gramque><img src="img/gramsee-mini.png" alt="" aria-hidden="true">¿Qué es GRAMSEE?</a></div>
         <div class="cifras"><div><b>30</b><small>años de experiencia</small></div><div><b id="nProd">400+</b><small>productos</small></div><div><b id="nLab">8</b><small>laboratorios</small></div><div><b id="nSuc">3</b><small>sucursales</small></div></div>
       </div>
       <img class="logoG" src="logo.webp" alt="Interés Veterinario: caballo, vaca, borrego, chivo, cerdo, perro, gato y gallina" width="800" height="530">
@@ -532,7 +542,7 @@
       <div class="aulaPrev" id="aulaPrev" hidden>👁️ Vista previa: esta sección todavía está oculta; solo la ves tú.</div>
       <div class="gramHero"><picture><source srcset="img/gramsee.webp" type="image/webp"><img src="img/gramsee.png" alt="GRAMSEE · Interés Veterinario" width="1000" height="626" loading="lazy"></picture>
         <small>El área técnica de Interés Veterinario</small><h2>Conocimiento para producir más y mejor</h2>
-        <p>Siete pilares para una producción pecuaria rentable: <b>G</b>enética, <b>R</b>eproducción, <b>A</b>limentación, <b>M</b>anejo, <b>S</b>anidad, <b>E</b>conomía y <b>E</b>cología. Elige un pilar y aprende con nuestros videos e infografías.</p></div>
+        <p>Siete pilares para una producción pecuaria rentable: <b>G</b>enética, <b>R</b>eproducción, <b>A</b>limentación, <b>M</b>anejo, <b>S</b>anidad, <b>E</b>conomía y <b>E</b>cología. Elige un pilar y aprende con nuestros videos e infografías.</p><div class="gramQueW"><a class="btn gramBtn" href="#" data-gramque><img src="img/gramsee-mini.png" alt="" aria-hidden="true">¿Qué es GRAMSEE?</a></div></div>
       <div class="gramPil" id="gramPil"></div>
       <div class="gramCab" id="gramCab"></div>
       <div class="aulaTabs" id="aulaTabs"><button type="button" class="on" data-tab="v">🎬 Videos<small id="aulaNV"></small></button><button type="button" data-tab="i">🖼️ Infografías<small id="aulaNI"></small></button></div>
@@ -821,6 +831,24 @@
     function pintarFlot() { var n = Object.keys(S.cot).length; $('#flot').classList.toggle('oculto', !n); $('#flotN').textContent = n; }
     $('#flot').onclick = function () { abrirCot(); };
     function panel(html, centro) { cerrar(); var v = document.createElement('div'); v.className = 'velo' + (centro ? ' centro' : ''); v.id = 'velo'; v.innerHTML = '<div class="panel">' + html + '</div>'; v.onclick = function (e) { if (e.target === v || e.target.closest('[data-cerrar]')) cerrar(); }; document.body.appendChild(v); document.body.style.overflow = 'hidden'; }
+    // ❓ ¿Qué es GRAMSEE?: los 7 ejes del plan de trabajo integral, descarga del PDF y diagnóstico por WhatsApp
+    var GQ = [['G', 'Genética', 'genetica', 'Alinear la genética del hato con su propósito productivo.'], ['R', 'Reproducción', 'reproduccion', 'Acercarse a la meta de una cría por vientre al año.'],
+      ['A', 'Alimentación', 'alimentacion', 'Nutrir a cada animal según su etapa productiva.'], ['M', 'Manejo', 'manejo', 'Menos estrés, más bienestar y más productividad.'],
+      ['S', 'Sanidad', 'sanidad', 'Prevenir antes que curar: calendarios, registros y bioseguridad.'], ['E', 'Economía', 'economia', 'Decidir con números: costo por animal, por kilo y por cría.'],
+      ['E', 'Ecología', 'ecologia', 'Producir cuidando agua, suelo y potreros.']];
+    function verGramsee() {
+      var tel = ((S.sucs || []).find(function (x) { return x.matriz; }) || (S.sucs || [])[0] || {}).tel || '';
+      panel('<button class="cerrar" data-cerrar aria-label="Cerrar">×</button><div class="gqP"><div class="cab"><img src="img/gramsee.png" alt="GRAMSEE"><div><small>Modelo de tecnificación</small><h3>¿Qué es GRAMSEE?</h3></div></div>' +
+        '<p class="lema">Siete ejes estratégicos para transformar un rancho en una <b>empresa pecuaria tecnificada, medible y sustentable</b>.</p>' +
+        '<div class="gqEjes">' + GQ.map(function (g) { return '<div class="gqEje"><img src="img/pilares/' + g[2] + '.webp" alt=""><div><b><em>' + g[0] + '</em> ' + g[1] + '</b><span>' + g[3] + '</span></div></div>'; }).join('') + '</div>' +
+        '<p class="gqEtapas"><b>Cómo trabajamos contigo:</b> Diagnóstico → Registros → Plan técnico → Capacitación → Ejecución → Evaluación.</p>' +
+        '<div class="gqAcc"><a class="btn verde" href="#" data-gqvideos>Ver videos e infografías</a><a class="btn borde" href="docs/plan-gramsee.pdf" target="_blank" rel="noopener" download="Plan de Trabajo Integral GRAMSEE.pdf">Descargar el plan completo (PDF)</a>' +
+        (tel ? '<a class="btn borde" href="https://wa.me/52' + String(tel).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, me interesa un diagnóstico GRAMSEE para mi rancho.') + '" target="_blank" rel="noopener">Quiero un diagnóstico para mi rancho</a>' : '') + '</div></div>', true);
+    }
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-gramque]')) { e.preventDefault(); verGramsee(); }
+      if (e.target.closest('[data-gqvideos]')) { e.preventDefault(); cerrar(); var au = document.getElementById('aula'); (au && !au.hidden ? au : document.getElementById('especies')).scrollIntoView({ behavior: 'smooth' }); }
+    });
     function pintarEsp() {
       $('#espG').innerHTML = ESP.map(function (e) { return '<button type="button" class="espT" data-esp="' + e.k + '">' + ICO(e.k) + '<b>' + esc(e.n) + '</b></button>'; }).join('');
     }
