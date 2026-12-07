@@ -16,5 +16,8 @@ Regla de oro del dueño: **no cambiar ni perjudicar lo que ya funciona**. Ante l
 - Niveles de clientes aliados con medallas (incluye Bronce).
 - Pendiente: «Quiénes somos» con foto (sin video).
 
+## Publicar
+- **Ramas:** Claude Code abre cada sesión en una rama `claude/…`. Lo publicado es `main`. Cuando el cambio esté probado, pregunta al dueño «¿Lo publico?» y, si dice que sí, intégralo a `main` (merge) y haz push. El dueño no revisa pull requests.
+
 ## Pendientes y contexto
 El estado al día está en el proyecto de Claude: `claude/pendientes.md`.
