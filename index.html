@@ -498,12 +498,14 @@
       var txt = (a.textContent || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
       var href = a.getAttribute('href') || '';
       if (/wa\.me|whatsapp/.test(href)) clarity('event', 'whatsapp_' + txt);
+      else if (/facebook\.com/.test(href)) clarity('event', 'facebook_' + (a.classList.contains('fbTop') ? 'menu' : 'pie'));
       else if (a.hasAttribute('data-perfil')) clarity('event', 'mas_info_' + a.getAttribute('data-perfil'));
       else if (a.hasAttribute('data-gramque')) clarity('event', 'que_es_gramsee');
       else if (a.closest('#areas')) clarity('event', 'area_' + txt);
     } catch (err) {}
   }, true);
 </script>
+<style>.fbTop{display:inline-flex;align-items:center;margin-right:10px;border-radius:50%;transition:transform .15s}.fbTop:hover{transform:scale(1.08)}.fbPie{display:inline-flex;align-items:center;gap:6px;color:#fff!important;font-weight:600;margin-bottom:6px}.fbPie svg{flex:none}@media (max-width:900px){.fbTop{margin-left:auto;margin-right:0;order:1}.menuBtn{order:2;margin-left:0!important}}</style>
 </head>
 <body>
   <header class="top">
@@ -519,6 +521,7 @@
         <a href="https://app.interesveterinario.com/portal/">Portal de clientes</a>
         <a href="#aula" id="navAula" class="navAula" hidden><svg class="pizarron" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="12.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 8.5h6M6 11.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 16l-2.5 4.5M16 16l2.5 4.5M12 16v2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>GRAMSEE</a>
       </nav>
+      <a class="fbTop" href="https://www.facebook.com/profile.php?id=100063725705528" target="_blank" rel="noopener" aria-label="Síguenos en Facebook" title="Síguenos en Facebook"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M15.1 8.1h-1.6c-.6 0-.9.3-.9.9v1.5h2.5l-.4 2.6h-2.1V20h-2.8v-6.9H7.9v-2.6h1.9V8.7c0-2 1.2-3.1 3-3.1.9 0 1.7.1 2.3.2z" fill="#fff"/></svg></a>
       <a class="btn navy chico portal" href="#catalogo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11L21 7H6"/></svg> Cotizar</a>
     </div>
   </header>
@@ -680,7 +683,7 @@
   <footer>
     <div class="cont">
       <div style="display:flex;gap:14px;align-items:center"><img src="logo.png" alt="Interés Veterinario"><div><b style="color:#fff">Interés Veterinario®</b><br>Av. Palmeras 7206, Jardines del Grijalva, Chiapa de Corzo, Chis.<br>Lun–Vie 8:00–18:00 · Sáb 8:00–14:00 · Emergencias 24/7</div></div>
-      <div><a href="#" data-aviso>Aviso de privacidad</a> · <a href="https://app.interesveterinario.com/portal/">Portal de clientes</a><br>© <span id="anio">2026</span> Interés Veterinario. Todos los derechos reservados.</div>
+      <div><a class="fbPie" href="https://www.facebook.com/profile.php?id=100063725705528" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M15.1 8.1h-1.6c-.6 0-.9.3-.9.9v1.5h2.5l-.4 2.6h-2.1V20h-2.8v-6.9H7.9v-2.6h1.9V8.7c0-2 1.2-3.1 3-3.1.9 0 1.7.1 2.3.2z" fill="#fff"/></svg> Síguenos en Facebook</a><br><a href="#" data-aviso>Aviso de privacidad</a> · <a href="https://app.interesveterinario.com/portal/">Portal de clientes</a><br>© <span id="anio">2026</span> Interés Veterinario. Todos los derechos reservados.</div>
     </div>
   </footer>
 
