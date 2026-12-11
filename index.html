@@ -628,8 +628,7 @@
       <div class="jurG">
         <div class="plate"><picture><source srcset="img/areas/area-juridica.webp" type="image/webp"><img src="img/areas/area-juridica.png" alt="Área Jurídica · Interés Veterinario" loading="lazy" style="max-width:260px;width:100%;height:auto"></picture></div>
         <div><div class="tit" style="text-align:left;margin:0"><small>El área jurídica de Interés Veterinario</small><h2>Apoyo legal para el ganadero</h2><p>Te orientamos para que tu operación cumpla la ley y protejas tu patrimonio.</p></div>
-          <div class="jurS"><div><b>Trámites y registros</b><span>UPP, fierro, aretes SINIIGA y permisos.</span></div><div><b>Movilización de ganado</b><span>Qué documentos necesitas y qué cambió.</span></div><div><b>Contratos</b><span>Compraventa, arrendamiento y sociedades.</span></div><div><b>Avisos legales</b><span>Infografías con lo nuevo de la ley.</span></div></div>
-          <a class="btn verde" href="https://wa.me/529671259693?text=Hola%2C%20quiero%20asesor%C3%ADa%20legal%20del%20%C3%81rea%20Jur%C3%ADdica%20de%20Inter%C3%A9s%20Veterinario." target="_blank" rel="noopener">Pedir asesoría por WhatsApp</a></div>
+          <div class="jurT" id="jurT"><button type="button" class="jurTi" data-jur="ejido"><span class="jurIco" aria-hidden="true">🏞️</span><b>Derechos ejidales y comunales</b><span>Quién puede autorizar que entre tu ganado</span><em>Ver más →</em></button><button type="button" class="jurTi" data-jur="sucesion"><span class="jurIco" aria-hidden="true">📜</span><b>Sucesiones agrarias</b><span>Testamento agrario y quién hereda</span><em>Ver más →</em></button><button type="button" class="jurTi" data-jur="asamblea"><span class="jurIco" aria-hidden="true">🗳️</span><b>Asambleas y actos internos</b><span>Convocatorias, actas y cómo defenderte</span><em>Ver más →</em></button><button type="button" class="jurTi" data-jur="cesion"><span class="jurIco" aria-hidden="true">🤝</span><b>Renta, pastoreo y cesión de tierra</b><span>El trato correcto y qué dejar por escrito</span><em>Ver más →</em></button><button type="button" class="jurTi" data-jur="linderos"><span class="jurIco" aria-hidden="true">🚧</span><b>Conflictos de posesión y linderos</b><span>Cercas, ocupaciones y pasos de ganado</span><em>Ver más →</em></button><button type="button" class="jurTi" data-jur="litigio"><span class="jurIco" aria-hidden="true">⚖️</span><b>Trámites y juicios agrarios</b><span>A dónde ir y qué llevar</span><em>Ver más →</em></button><button type="button" class="jurTi" data-jur="diligencia"><span class="jurIco" aria-hidden="true">🔎</span><b>Revisión antes de comprar o rentar</b><span>Debida diligencia rural</span><em>Ver más →</em></button><button type="button" class="jurTi" data-jur="upp"><span class="jurIco" aria-hidden="true">🐄</span><b>UPP, PSG y aretes SINIIGA</b><span>Padrón Ganadero Nacional paso a paso</span><em>Ver más →</em></button><button type="button" class="jurTi" data-jur="aparceria"><span class="jurIco" aria-hidden="true">📝</span><b>Contrato de aparcería de ganado</b><span>Reparto de crías, sanidad y pérdidas</span><em>Ver más →</em></button></div><div class="jurCtas"><button type="button" class="btn verde" data-jur-asesoria>⚖️ Solicitar asesoría jurídica</button><a class="btn borde jurWa" href="https://wa.me/529671259693?text=Hola%2C%20quiero%20orientaci%C3%B3n%20del%20%C3%81rea%20Jur%C3%ADdica%20de%20Inter%C3%A9s%20Veterinario." target="_blank" rel="noopener">Preguntar por WhatsApp</a></div><p class="jurNota">Información general de orientación. La asesoría jurídica tiene costo; las guías completas y los contratos se entregan dentro de ella.</p></div>
       </div>
     </div>
   </section>
@@ -1392,6 +1391,51 @@
     });
   })();
 </script>
+<style id="jurCss">
+/* ⚖️ Área Jurídica: temas que se abren con un clic + solicitud de asesoría (11/12/2026) */
+.jurT{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+.jurTi{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--sup);border:1px solid var(--linea);border-radius:14px;padding:14px 14px 12px;color:var(--claro);cursor:pointer;font:inherit;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.jurTi b{font-size:15px;line-height:1.25}.jurTi span{color:var(--tenue);font-size:13px;line-height:1.35}
+.jurTi em{font-style:normal;color:#8be07c;font-size:13px;font-weight:700;margin-top:auto}
+.jurIco{font-size:22px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgba(79,191,63,.14);border:1px solid rgba(79,191,63,.3)}
+.jurTi:hover,.jurTi:focus-visible{transform:translateY(-4px);border-color:rgba(79,191,63,.6);box-shadow:0 14px 30px rgba(0,0,0,.35),0 0 20px rgba(79,191,63,.15);outline:none}
+.jurCtas{display:flex;flex-wrap:wrap;gap:10px}.jurNota{color:var(--tenue);font-size:12.5px;margin:12px 0 0}
+.jurM{position:fixed;inset:0;z-index:55;background:rgba(3,8,20,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .25s ease}
+.jurM.ver{opacity:1}.jurM[hidden]{display:none}
+.jurP{position:relative;width:100%;max-width:660px;max-height:calc(100vh - 32px);overflow:auto;background:var(--sup,#0f1a33);border:1px solid var(--linea);border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(18px) scale(.98);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.jurM.ver .jurP{transform:none}
+.jurX{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.jurCab{padding:26px 26px 18px;background:radial-gradient(500px 200px at 0% 0%,rgba(79,191,63,.22),transparent 70%),radial-gradient(400px 200px at 100% 0%,rgba(80,130,255,.2),transparent 70%);border-bottom:1px solid var(--linea)}
+.jurCab small{display:block;color:#8be07c;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.jurCab h3{font-size:clamp(20px,3.2vw,26px);line-height:1.2;margin:0;color:#fff;padding-right:30px}
+.jurCab .jurIco{width:52px;height:52px;font-size:28px;margin-bottom:12px}
+.jurCue{padding:20px 26px 26px}.jurCue h4{font-size:14px;color:var(--tenue);letter-spacing:.08em;text-transform:uppercase;margin:4px 0 10px}
+.jurPts{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px}
+.jurPts li{position:relative;padding-left:30px;line-height:1.45;color:var(--claro)}
+.jurPts li::before{content:'✓';position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:rgba(79,191,63,.18);color:#8be07c;font-weight:900;font-size:12px;display:grid;place-items:center}
+.jurFaq details{border:1px solid var(--linea);border-radius:12px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+.jurFaq summary{cursor:pointer;padding:12px 40px 12px 14px;font-weight:700;color:var(--claro);list-style:none;position:relative}
+.jurFaq summary::-webkit-details-marker{display:none}
+.jurFaq summary::after{content:'+';position:absolute;right:14px;top:9px;font-size:20px;color:#8be07c;transition:transform .2s}
+.jurFaq details[open] summary::after{transform:rotate(45deg)}
+.jurFaq details p{margin:0;padding:0 14px 12px;color:var(--tenue);line-height:1.5}
+.jurCta{margin-top:18px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(79,191,63,.16),rgba(80,130,255,.12));border:1px solid rgba(79,191,63,.35)}
+.jurCta b{display:block;color:#fff;font-size:16px;margin-bottom:4px}.jurCta p{margin:0 0 12px;color:var(--tenue);font-size:14px}
+.jurCta .btns{display:flex;flex-wrap:wrap;gap:8px}
+.jurF .campo{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.jurF label{font-weight:700;font-size:14px;color:var(--claro)}
+.jurF input,.jurF select,.jurF textarea{font:inherit;padding:11px 12px;border-radius:10px;border:1px solid var(--linea);background:rgba(255,255,255,.04);color:#fff}
+.jurF select option{color:#000}
+.jurF .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jurF input[type=radio],.jurF input[type=checkbox]{padding:0;margin:0;width:18px;height:18px;border:0;background:none;flex:none}
+.jurTierra{display:flex;flex-wrap:wrap;gap:8px}.jurTierra label{font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--linea);border-radius:999px;cursor:pointer}
+.jurTierra input{accent-color:#3aa845}.jurTierra label:has(input:checked){border-color:#3aa845;background:rgba(79,191,63,.14)}
+.jurCosto{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:rgba(242,182,50,.1);border:1px solid rgba(242,182,50,.35);color:#f5d27a;font-size:14px;margin:4px 0 12px}
+.jurF .priv{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--tenue);margin-bottom:12px}
+.jurOk{text-align:center;padding:10px 0}.jurOk .big{font-size:44px}
+@media (max-width:980px){.jurT{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.jurT{grid-template-columns:1fr}.jurTi{flex-direction:row;align-items:center;flex-wrap:wrap}.jurTi em{display:none}.jurTi span:not(.jurIco){flex-basis:100%;padding-left:52px;margin-top:-8px}.jurF .dos{grid-template-columns:1fr}.jurCab,.jurCue{padding-left:18px;padding-right:18px}}
+@media (prefers-reduced-motion:reduce){.jurM,.jurP,.jurTi{transition:none}}
+</style>
 <style id="movCss">
 /* ✨ Movimiento (10/12/2026): portada viva, secciones que aparecen, tarjetas que reaccionan, cifras que cuentan,
    tira de laboratorios, profundidad, íconos de especies y botón de WhatsApp. Todo se apaga con «reducir movimiento». */
@@ -1423,6 +1467,85 @@
   @keyframes movRespira { 0%, 68%, 100% { box-shadow: 0 8px 20px rgba(76,175,58,.3), 0 0 0 0 rgba(76,175,58,.5); } 88% { box-shadow: 0 8px 20px rgba(76,175,58,.3), 0 0 0 14px rgba(76,175,58,0); } }
 }
 </style>
+<script id="jurJs">
+(function () {
+  var T = [{"k": "ejido", "i": "🏞️", "t": "Derechos ejidales y comunales", "g": "¿Te ofrecen un potrero ejidal? Antes de pagar, revisa esto", "c": "Quién puede autorizar que entre tu ganado", "p": ["Ejidatario, comunero, posesionario y avecindado no tienen los mismos derechos: no todos pueden autorizar que entre tu ganado.", "La parcela asignada y el agostadero de uso común son permisos distintos y se autorizan de forma diferente.", "El certificado parcelario debe corresponder al potrero que te ofrecen: compara número, ubicación y plano.", "Una constancia de vigencia del RAN confirma quién es hoy el titular, sobre todo si el certificado es antiguo.", "Antes de meter ganado, deja por escrito superficie, plazo, número de animales, agua, accesos y cercas."], "f": [["¿Un avecindado puede rentarme su terreno?", "Ser avecindado, por sí solo, no da una parcela ni permite autorizar el pastoreo. Hay que revisar qué documento respalda su derecho."], ["Si rento una parcela, ¿también puedo usar el agostadero común?", "No necesariamente. El uso común depende del reglamento del ejido y, para personas de fuera, de un acuerdo de asamblea."], ["Mi familia usa el terreno desde hace años, ¿ya es nuestro?", "El uso por años no basta. Primero hay que revisar a nombre de quién están los derechos y si hace falta actualizarlos, tramitar una sucesión o aclarar la posesión."]]}, {"k": "sucesion", "i": "📜", "t": "Sucesiones agrarias", "g": "Que tu tierra no quede en pleito cuando faltes", "c": "Testamento agrario y quién hereda", "p": ["La lista de sucesión (testamento agrario) se hace en vida y se deposita en el RAN o ante fedatario público.", "Puedes nombrar a varias personas en orden de preferencia y actualizar la lista cuando quieras.", "Sin lista, la ley da preferencia a: cónyuge, concubina o concubino, un hijo o hija, padres y luego dependientes económicos.", "Si varios hijos tienen el mismo derecho, tienen 3 meses para ponerse de acuerdo; si no, el tribunal puede ordenar vender los derechos en subasta.", "La sucesión agraria cubre la tierra; el ganado, el equipo y otros bienes se revisan por separado."], "f": [["El hijo que trabaja el rancho, ¿hereda primero?", "No por sí solo. Sin lista de sucesión, la esposa o el esposo tiene preferencia en el orden legal."], ["¿Dividir el potrero con una cerca formaliza la herencia entre hermanos?", "No. El acuerdo debe formalizarse e inscribirse; la cerca no cambia quién es el titular."], ["¿Qué documentos necesito para el trámite?", "Acta de defunción, identificación y CURP, datos del ejido o comunidad y el documento que respalde la sucesión."]]}, {"k": "asamblea", "i": "🗳️", "t": "Asambleas y actos internos", "g": "Un acuerdo de asamblea puede cerrarte el agostadero o un camino", "c": "Convocatorias, actas y cómo defenderte", "p": ["Revisa quién firmó la convocatoria, cuándo se publicó y qué asuntos se van a tratar.", "Algunos acuerdos, como cambiar el destino de las tierras de uso común, exigen formalidades especiales.", "Pide copia del acta: asistencia, votación y cómo quedó redactado el acuerdo.", "Si estás inconforme, puedes firmar bajo protesta y conservar convocatoria, acta y anexos.", "Los plazos para impugnar corren: busca orientación pronto."], "f": [["El acta dice algo que no venía en la convocatoria, ¿es válido?", "Puede ser motivo para objetarlo. Compara ambos documentos y busca orientación lo antes posible por los plazos."], ["¿Puede entrar ganado de fuera al agostadero común?", "Solo con la aprobación de la asamblea y un convenio con el ejido, con las formalidades que correspondan."], ["¿Qué debe decir el acta si se autoriza pastoreo?", "La superficie, las fechas, el número de animales, el acceso al agua y quién puede firmar el convenio."]]}, {"k": "cesion", "i": "🤝", "t": "Renta, pastoreo y cesión de tierra", "g": "¿Vas a rentar un potrero o meter ganado a pastoreo? Que no te cueste el anticipo", "c": "El trato correcto y qué dejar por escrito", "p": ["Ceder derechos, rentar por temporada y pagar pastoreo son tratos distintos, con documentos distintos.", "Para recibir derechos parcelarios ejidales hay requisitos, como ser ejidatario o avecindado del mismo ejido.", "En tierras de uso común se necesita aprobación de la asamblea; en propiedad privada, revisar la escritura y quién firma.", "Deja por escrito: potrero, accesos, fechas, precio, número de animales, agua y cercas.", "Documenta cómo recibes y devuelves el terreno, con croquis y fotos fechadas."], "f": [["Me quieren ceder una parcela y soy de otra localidad, ¿se puede?", "Depende de tu calidad agraria en ese ejido. Si solo necesitas pasto, puede convenir más un contrato de uso."], ["Si instalo un bebedero en un potrero rentado, ¿de quién es?", "Debe quedar por escrito desde antes: quién lo paga y qué pasa con él al terminar el contrato."], ["¿Quién responde si un animal se enferma o se sale en pastoreo?", "Lo que diga el contrato. Por eso hay que acordar quién vigila, quién da agua y cómo se avisa."]]}, {"k": "linderos", "i": "🚧", "t": "Conflictos de posesión y linderos", "g": "¿Movieron la cerca o te cerraron el camino? Actúa con pruebas", "c": "Cercas, ocupaciones y pasos de ganado", "p": ["La cerca es una referencia; el lindero se ubica con el plano y el certificado o la escritura.", "Documenta todo: fotos fechadas, croquis y datos de testigos.", "No retires animales, cortes alambre ni fuerces accesos: primero busca orientación.", "Un paso por predio ajeno debe estar respaldado: camino público, uso común, permiso o servidumbre.", "Si hay acuerdo, déjenlo por escrito con un croquis firmado."], "f": [["El vecino recorrió sus postes, ¿puedo regresarlos yo?", "Primero compara los planos y documenta. Actuar por tu cuenta puede complicar tu defensa."], ["Me pusieron un portón en el camino del remolque, ¿qué hago?", "Busca el documento que respalda tu paso (escritura, convenio, plano o acta) y pide orientación sobre la vía que aplica."], ["¿A dónde acudo?", "Si la tierra es ejidal o comunal, a la Procuraduría Agraria y, si hace falta, al Tribunal Agrario. Entre predios privados, a la vía civil."]]}, {"k": "litigio", "i": "⚖️", "t": "Trámites y juicios agrarios", "g": "Procuraduría, RAN o Tribunal: llega al lugar correcto y con tu expediente listo", "c": "A dónde ir y qué llevar", "p": ["La Procuraduría Agraria orienta, concilia y, cuando procede, representa gratis en asuntos agrarios.", "El RAN expide constancias e inscribe sucesiones, transmisiones de derechos y acuerdos de asamblea.", "El Tribunal Unitario Agrario resuelve disputas de posesión, sucesiones y otras de su competencia.", "Un convenio aprobado por el tribunal puede tener el efecto de una sentencia firme.", "Si recibiste una notificación, revísala cuanto antes: los plazos corren."], "f": [["¿Qué llevo a mi primera cita?", "Identificación, nombre del ejido o comunidad, certificado, actas, contrato o plano; si hay conflicto, fotos fechadas, croquis y una nota de lo ocurrido."], ["¿Cómo sé quién es el titular de un potrero antes de pagar?", "Con una constancia de vigencia de derechos del RAN y comparando el certificado con el plano."], ["¿Sirve hacer un convenio con el vecino?", "Sí, si queda claro quién hace qué, sobre qué terreno y cuándo. Conviene revisar si debe ratificarse o inscribirse."]]}, {"k": "diligencia", "i": "🔎", "t": "Revisión antes de comprar o rentar", "g": "Antes de dar un anticipo por un rancho, revisa papeles y recorre el predio", "c": "Debida diligencia rural", "p": ["Propiedad privada: escritura inscrita, gravámenes (hipotecas, embargos) y facultades de quien vende.", "Origen ejidal: certificado y vigencia en el RAN; si te lo venden como privado, el dominio pleno.", "Recorre los linderos con el plano: superficie, accesos, ocupantes y pleitos pendientes.", "Asegura por escrito el agua y el acceso; si el agua es nacional, revisa el título de CONAGUA.", "Antes de construir corrales o bebederos, acuerda quién paga y qué pasa al terminar."], "f": [["Me venden 40 hectáreas con solo un certificado parcelario, ¿es seguro?", "No sin revisar qué derechos se ofrecen y si pueden transmitirse. Hazlo antes de dar el anticipo."], ["El pozo y el camino están en otro predio, ¿importa?", "Sí. Confirma por escrito quién da el acceso y en qué condiciones."], ["¿Qué pasa con mi inversión si me terminan la renta antes?", "Lo que se haya pactado desde el inicio: retirar el equipo o recibir una compensación."]]}, {"k": "upp", "i": "🐄", "t": "UPP, PSG y aretes SINIIGA", "g": "Sin UPP vigente no hay guías REEMO ni apoyos. Ponte en regla", "c": "Padrón Ganadero Nacional paso a paso", "p": ["La UPP registra tu rancho o predio; la PSG es para engorda en corral, acopio, rastro o subasta.", "Necesitas INE, CURP, comprobante de domicilio y acreditar la tierra y el ganado.", "Se tramita en la ventanilla SINIIGA de tu asociación ganadera; la inscripción es gratuita.", "Con tu clave, un técnico autorizado coloca y registra los aretes SINIIGA.", "Actualiza tu inventario cada año: si no, se bloquea la clave y no puedes sacar guías."], "f": [["¿Necesito UPP o PSG?", "La mayoría de los ganaderos nuevos solo necesitan UPP. La PSG es para quien acopia, engorda en corral, sacrifica o subasta ganado."], ["Compré ganado con arete, ¿qué hago?", "Presenta en la ventanilla la factura y la guía REEMO para pasar los animales a tu UPP."], ["¿Cuánto cuesta inscribirse?", "La inscripción al Padrón Ganadero Nacional es gratuita; los aretes y otros trámites pueden tener costo."]]}, {"k": "aparceria", "i": "📝", "t": "Contrato de aparcería de ganado", "g": "¿Das tu ganado «a medias»? Protégelo con un contrato claro", "c": "Reparto de crías, sanidad y pérdidas", "p": ["El dueño conserva la propiedad del pie de cría; el aparcero no puede venderlo ni moverlo sin permiso.", "Se pacta cómo se reparten las crías (por ejemplo, a la par al destete) y la leche.", "El aparcero sigue el programa sanitario que indique el dueño.", "Reglas claras para muertes, pérdidas y robos: aviso en 24 horas y constancia de un MVZ.", "El dueño puede inspeccionar el ganado con aviso previo."], "f": [["Si un animal muere por enfermedad, ¿quién pierde?", "Depende del contrato. Lo usual es que el dueño absorba la pérdida si el aparcero cumplió el programa sanitario y avisó a tiempo."], ["¿Cómo se reparten las crías de forma justa?", "Por lotes equivalentes en sexo, peso y calidad, eligiendo de manera alternada."], ["¿Me pueden dar el contrato?", "El contrato se adapta a tu caso y se entrega dentro de la asesoría jurídica."]]}];
+  var WA = '529671259693';
+  var API = window.IV_API || 'https://script.google.com/macros/s/AKfycby_COWhQc48JTGNUSBqSmzM3ODoPCGvRlAx-7bwYuTpMnBU9SNllmDLjNTOfud3ndsR/exec';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var wa = function (txt) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt); };
+  var M = null, ultimoFoco = null;
+  function abrir(html) {
+    if (!M) {
+      M = document.createElement('div'); M.className = 'jurM'; M.hidden = true; M.setAttribute('role', 'dialog'); M.setAttribute('aria-modal', 'true');
+      M.innerHTML = '<div class="jurP"><button type="button" class="jurX" aria-label="Cerrar">×</button><div class="jurC"></div></div>';
+      document.body.appendChild(M);
+      M.addEventListener('click', function (e) { if (e.target === M || e.target.closest('.jurX')) cerrar(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && M && !M.hidden) cerrar(); });
+    }
+    ultimoFoco = document.activeElement;
+    M.querySelector('.jurC').innerHTML = html; M.querySelector('.jurP').scrollTop = 0;
+    M.hidden = false; document.documentElement.style.overflow = 'hidden';
+    requestAnimationFrame(function () { M.classList.add('ver'); var x = M.querySelector('.jurX'); if (x) x.focus(); });
+  }
+  function cerrar() {
+    if (!M) return; M.classList.remove('ver'); document.documentElement.style.overflow = '';
+    setTimeout(function () { M.hidden = true; }, 220);
+    if (ultimoFoco && ultimoFoco.focus) try { ultimoFoco.focus(); } catch (e) {}
+  }
+  function tema(k) {
+    var t = T.filter(function (x) { return x.k === k; })[0]; if (!t) return;
+    abrir('<div class="jurCab"><div class="jurIco">' + t.i + '</div><small>' + esc(t.t) + '</small><h3>' + esc(t.g) + '</h3></div>' +
+      '<div class="jurCue"><h4>Lo que debes saber</h4><ul class="jurPts">' + t.p.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<h4>Preguntas frecuentes</h4><div class="jurFaq">' + t.f.map(function (q) { return '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join('') + '</div>' +
+      '<div class="jurCta"><b>¿Tu caso es distinto? Un asesor jurídico revisa tus documentos.</b><p>Hazte cliente de Interés Veterinario y recibe orientación para tu rancho. Las guías completas se entregan dentro de la asesoría.</p>' +
+      '<div class="btns"><button type="button" class="btn verde" data-jur-asesoria="' + esc(t.t) + '">⚖️ Solicitar asesoría</button>' +
+      '<a class="btn borde" href="' + esc(wa('Hola, quiero orientación del Área Jurídica sobre: ' + t.t + '.')) + '" target="_blank" rel="noopener">Preguntar por WhatsApp</a>' +
+      '<a class="btn borde" href="#cliente" data-jur-cerrar>Quiero ser cliente</a></div></div></div>');
+  }
+  function formulario(temaSel) {
+    var ops = T.map(function (t) { return '<option' + (t.t === temaSel ? ' selected' : '') + '>' + esc(t.t) + '</option>'; }).join('') + '<option' + (temaSel === 'Otro' ? ' selected' : '') + '>Otro</option>';
+    abrir('<div class="jurCab"><div class="jurIco">⚖️</div><small>Área Jurídica</small><h3>Solicita tu asesoría jurídica</h3></div>' +
+      '<div class="jurCue"><form class="jurF" novalidate>' +
+      '<div class="dos"><div class="campo"><label for="jNom">Tu nombre *</label><input id="jNom" autocomplete="name" required></div>' +
+      '<div class="campo"><label for="jTel">WhatsApp (10 dígitos) *</label><input id="jTel" inputmode="tel" autocomplete="tel" required></div></div>' +
+      '<div class="dos"><div class="campo"><label for="jMun">Municipio *</label><input id="jMun" required></div>' +
+      '<div class="campo"><label for="jEdo">Estado</label><select id="jEdo"><option>Chiapas</option><option>Campeche</option><option>Tabasco</option><option>Yucatán</option><option>Quintana Roo</option><option>Veracruz</option><option>Oaxaca</option><option>Otro</option></select></div></div>' +
+      '<div class="campo"><label for="jTema">Tema *</label><select id="jTema">' + ops + '</select></div>' +
+      '<div class="campo"><label>La tierra es… *</label><div class="jurTierra"><label><input type="radio" name="jTie" value="Ejidal"> Ejidal</label><label><input type="radio" name="jTie" value="Comunal"> Comunal</label><label><input type="radio" name="jTie" value="Propiedad privada"> Propiedad privada</label><label><input type="radio" name="jTie" value="No sé"> No sé</label></div></div>' +
+      '<div class="campo"><label for="jDes">Cuéntanos brevemente tu caso *</label><textarea id="jDes" rows="4" maxlength="800" placeholder="Ejemplo: me ofrecen rentar un potrero ejidal y quiero saber si quien lo ofrece puede autorizarlo."></textarea></div>' +
+      '<div class="trampa" aria-hidden="true"><input id="jWeb" tabindex="-1" autocomplete="off"></div>' +
+      '<div class="jurCosto"><span>💲</span><span><b>La asesoría jurídica tiene costo.</b> Te enviaremos la cotización por WhatsApp antes de empezar.</span></div>' +
+      '<label class="priv"><input type="checkbox" id="jPriv"> <span>Acepto que Interés Veterinario use mis datos para contactarme, de acuerdo con el <a href="#" data-aviso>aviso de privacidad</a>.</span></label>' +
+      '<p class="jurErr" style="color:#ff8a8a;margin:0 0 10px;display:none"></p>' +
+      '<button class="btn verde" type="submit" style="width:100%">Enviar solicitud</button></form></div>');
+  }
+  function enviar(f) {
+    var v = function (id) { var el = f.querySelector('#' + id); return el ? el.value.trim() : ''; };
+    var tie = f.querySelector('input[name=jTie]:checked'), err = f.querySelector('.jurErr'), b = f.querySelector('button[type=submit]');
+    var p = { nombre: v('jNom'), tel: v('jTel'), localidad: v('jMun'), estado: v('jEdo'), tema: v('jTema'), tierra: tie ? tie.value : '', mensaje: v('jDes'), web: v('jWeb') };
+    var mal = p.nombre.length < 3 ? 'Escribe tu nombre.' : p.tel.replace(/\D/g, '').length < 10 ? 'Escribe tu WhatsApp a 10 dígitos.' : p.localidad.length < 3 ? 'Escribe tu municipio.' : !p.tierra ? 'Indica si la tierra es ejidal, comunal o propiedad privada.' : p.mensaje.length < 10 ? 'Cuéntanos brevemente tu caso.' : !f.querySelector('#jPriv').checked ? 'Para enviar, acepta el aviso de privacidad.' : '';
+    if (mal) { err.textContent = mal; err.style.display = 'block'; return; }
+    err.style.display = 'none'; b.disabled = true; b.textContent = 'Enviando…';
+    fetch(API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'web', args: ['asesoria', p] }) })
+      .then(function (r) { return r.json(); }).then(function (r) {
+        if (!r.ok) throw new Error(r.error || 'Error');
+        try { if (window.clarity) clarity('event', 'asesoria_juridica'); } catch (e) {}
+        f.parentNode.innerHTML = '<div class="jurOk"><div class="big">✅</div><h3 style="margin:6px 0">¡Recibimos tu solicitud!</h3><p style="color:var(--tenue)">Un asesor del Área Jurídica te escribirá por WhatsApp con la cotización de tu asesoría.</p>' +
+          '<a class="btn verde" target="_blank" rel="noopener" href="' + esc(wa('Hola, acabo de solicitar asesoría jurídica sobre: ' + p.tema + '. Mi nombre es ' + p.nombre + '.')) + '">Escribir ahora por WhatsApp</a></div>';
+      }).catch(function (e) {
+        b.disabled = false; b.textContent = 'Enviar solicitud';
+        err.textContent = /fetch|network|load failed/i.test(String(e.message)) ? 'Sin conexión, intenta de nuevo.' : e.message; err.style.display = 'block';
+      });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-jur]'); if (t) { tema(t.dataset.jur); return; }
+    var a = e.target.closest('[data-jur-asesoria]'); if (a) { e.preventDefault(); formulario(a.getAttribute('data-jur-asesoria') || ''); return; }
+    if (e.target.closest('[data-jur-cerrar]')) cerrar();
+  });
+  document.addEventListener('submit', function (e) { var f = e.target.closest('.jurF'); if (f) { e.preventDefault(); enviar(f); } });
+})();
+</script>
 <script id="movJs">
 (function () {
   var mov = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1508,7 +1631,7 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
     var marcar = function (el, i) { if (!el || el.classList.contains('rv') || el.dataset.movRv) return; el.dataset.movRv = 1; el.classList.add('rv'); el.style.setProperty('--i', i || 0); io.observe(el); };
     $$('.bloque .tit').forEach(function (t) { marcar(t, 0); });
-    ['.areasG', '.jurS', '.pasos', '.valores', '.sucs', '.espG', '.identidad', '.tres'].forEach(function (s) {
+    ['.areasG', '.jurS', '.jurT', '.pasos', '.valores', '.sucs', '.espG', '.identidad', '.tres'].forEach(function (s) {
       $$(s).forEach(function (g) { Array.prototype.slice.call(g.children).forEach(function (c, i) { marcar(c, Math.min(i, 8)); }); });
     });
     $$('.jurG .plate').forEach(function (p) { marcar(p, 1); });
