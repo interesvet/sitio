@@ -1392,5 +1392,156 @@
     });
   })();
 </script>
+<style id="movCss">
+/* ✨ Movimiento (10/12/2026): portada viva, secciones que aparecen, tarjetas que reaccionan, cifras que cuentan,
+   tira de laboratorios, profundidad, íconos de especies y botón de WhatsApp. Todo se apaga con «reducir movimiento». */
+.labsTira { padding: 26px 0 6px; }
+.labsTira[hidden] { display: none; }
+.labsTira .tt { text-align: center; color: var(--tenue, #9fb0cc); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 14px; }
+.labsTira .vent { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.labsTira .vent::-webkit-scrollbar { display: none; }
+.labsTira .pista { display: flex; gap: 16px; width: max-content; padding: 4px 0; }
+.labsTira .it { flex: none; width: 150px; height: 68px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 14px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.12); cursor: pointer; }
+.labsTira .it img { max-width: 100%; max-height: 100%; object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .logoG { animation: movKen 18s ease-in-out infinite alternate; transform-origin: 55% 55%; }
+  @keyframes movKen { from { transform: scale(1) translateY(0); } to { transform: scale(1.06) translateY(-10px); } }
+  .hero h1 .pal { display: inline-block; opacity: 0; transform: translateY(.45em); animation: movPal .65s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 90ms + 120ms); }
+  @keyframes movPal { to { opacity: 1; transform: none; } }
+  .rv { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 85ms); }
+  .rv.vis { opacity: 1; transform: none; }
+  .labsTira .vent { overflow: hidden; }
+  .labsTira .pista { animation: movTira 45s linear infinite; }
+  .labsTira:hover .pista, .labsTira:focus-within .pista { animation-play-state: paused; }
+  @keyframes movTira { to { transform: translateX(calc(-50% - 8px)); } }
+  .areaC, .jurS > div, .tarjeta, .paso, .sucs > *, .labsTira .it { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+  .areaC:hover, .jurS > div:hover, .tarjeta:hover, .paso:hover, .sucs > *:hover { transform: translateY(-5px); border-color: rgba(79,191,63,.6); box-shadow: 0 16px 36px rgba(0,0,0,.35), 0 0 0 1px rgba(79,191,63,.28), 0 0 22px rgba(79,191,63,.16); }
+  .labsTira .it:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+  .espT:hover .ei, .espT:focus-visible .ei { animation: movBrinca .7s ease; }
+  @keyframes movBrinca { 0%, 100% { transform: none; } 30% { transform: translateY(-9px) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } 80% { transform: translateY(-3px); } }
+  a.btn[href*="wa.me"] { animation: movRespira 3.8s ease-in-out infinite; }
+  @keyframes movRespira { 0%, 68%, 100% { box-shadow: 0 8px 20px rgba(76,175,58,.3), 0 0 0 0 rgba(76,175,58,.5); } 88% { box-shadow: 0 8px 20px rgba(76,175,58,.3), 0 0 0 14px rgba(76,175,58,0); } }
+}
+</style>
+<script id="movJs">
+(function () {
+  var mov = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* 1 · Título de la portada palabra por palabra */
+  function titulo() {
+    var h = document.querySelector('.hero h1'); if (!h || !mov || h.dataset.mov) return; h.dataset.mov = 1;
+    var i = 0;
+    (function partir(nodo) {
+      Array.prototype.slice.call(nodo.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var f = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { f.appendChild(document.createTextNode(p)); return; }
+            var s = document.createElement('span'); s.className = 'pal'; s.style.setProperty('--i', i++); s.textContent = p; f.appendChild(s);
+          });
+          nodo.replaceChild(f, n);
+        } else if (n.nodeType === 1) partir(n);
+      });
+    })(h);
+  }
+
+  /* 2 · Cifras que cuentan solas (también cuando el catálogo actualiza el número) */
+  function numDe(t) { var m = String(t).match(/^(\D*)(\d[\d,.]*)(.*)$/); return m ? { pre: m[1], n: parseFloat(m[2].replace(/,/g, '')), txt: m[2], suf: m[3] } : null; }
+  function cifra(b, desde) {
+    var v = numDe(b.textContent); if (!v || !mov) return;
+    var ini = performance.now(), dur = 1500, de = desde || 0;
+    if (b.__raf) cancelAnimationFrame(b.__raf);
+    (function paso(t) {
+      var p = Math.min(1, (t - ini) / dur), e = 1 - Math.pow(1 - p, 3);
+      b.__ult = p < 1 ? v.pre + Math.round(de + (v.n - de) * e) + v.suf : v.pre + v.txt + v.suf;
+      b.textContent = b.__ult; b.__val = v.n;
+      if (p < 1) b.__raf = requestAnimationFrame(paso); else b.__raf = null;
+    })(ini);
+  }
+  function cifras() {
+    $$('.hero .cifras b').forEach(function (b) {
+      if (b.dataset.mov) return; b.dataset.mov = 1;
+      cifra(b, 0);
+      if (window.MutationObserver) new MutationObserver(function () {
+        if (b.textContent === b.__ult) return;   // el cambio lo hicimos nosotros
+        var prev = b.__val || 0; cifra(b, prev);
+      }).observe(b, { childList: true, characterData: true, subtree: true });
+    });
+  }
+
+  /* 3 · Tira de laboratorios (logotipos del catálogo); al tocar uno, abre sus productos */
+  var tira = null, nTira = 0;
+  function armarTira() {
+    var g = document.getElementById('labsG'), q = document.getElementById('q'); if (!g || (q && q.value.trim())) return;
+    var labs = $$('.lab[data-lab]', g).map(function (x) { var im = x.querySelector('img'); return im ? { l: x.dataset.lab, src: im.getAttribute('src') } : null; }).filter(Boolean);
+    if (labs.length < 4 || labs.length <= nTira) return;
+    nTira = labs.length;
+    if (!tira) {
+      tira = document.createElement('section'); tira.className = 'labsTira'; tira.setAttribute('aria-label', 'Laboratorios que manejamos');
+      tira.innerHTML = '<div class="tt">Laboratorios que manejamos</div><div class="vent"><div class="pista"></div></div>';
+      var hero = document.getElementById('inicio'); if (!hero) return; hero.parentNode.insertBefore(tira, hero.nextSibling);
+      tira.addEventListener('click', function (e) {
+        var it = e.target.closest('.it'); if (!it) return;
+        var sel = '#labsG .lab[data-lab="' + (window.CSS && CSS.escape ? CSS.escape(it.dataset.lab) : it.dataset.lab) + '"]', b = document.querySelector(sel);
+        var cat = document.getElementById('catalogo'); if (cat) cat.scrollIntoView({ behavior: mov ? 'smooth' : 'auto' });
+        if (b) setTimeout(function () { b.click(); }, mov ? 450 : 0);
+      });
+    }
+    var html = labs.map(function (x) { return '<button type="button" class="it" data-lab="' + x.l.replace(/"/g, '&quot;') + '" title="Ver productos de ' + x.l.replace(/"/g, '&quot;') + '"><img src="' + x.src.replace(/"/g, '&quot;') + '" alt="' + x.l.replace(/"/g, '&quot;') + '" loading="lazy"></button>'; }).join('');
+    var copia = html.replace(/<button /g, '<button aria-hidden="true" tabindex="-1" ');
+    var veces = Math.max(1, Math.ceil(2200 / (labs.length * 166)));   // cada vuelta debe llenar pantallas anchas
+    var unidad = html + new Array(veces).join(copia);
+    tira.querySelector('.pista').innerHTML = mov ? unidad + unidad.replace(/<button (?!aria-hidden)/g, '<button aria-hidden="true" tabindex="-1" ') : html;   // doble para que gire sin cortes
+  }
+
+  /* 4 · Secciones y tarjetas que aparecen al bajar */
+  function aparecer() {
+    if (!mov || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; var el = e.target; io.unobserve(el); el.classList.add('vis');
+        var d = (parseFloat(getComputedStyle(el).getPropertyValue('--i')) || 0) * 85 + 850;
+        setTimeout(function () { el.classList.remove('rv', 'vis'); el.style.removeProperty('--i'); }, d);   // ya visible: queda como siempre (sin retrasos al pasar el mouse)
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    var marcar = function (el, i) { if (!el || el.classList.contains('rv') || el.dataset.movRv) return; el.dataset.movRv = 1; el.classList.add('rv'); el.style.setProperty('--i', i || 0); io.observe(el); };
+    $$('.bloque .tit').forEach(function (t) { marcar(t, 0); });
+    ['.areasG', '.jurS', '.pasos', '.valores', '.sucs', '.espG', '.identidad', '.tres'].forEach(function (s) {
+      $$(s).forEach(function (g) { Array.prototype.slice.call(g.children).forEach(function (c, i) { marcar(c, Math.min(i, 8)); }); });
+    });
+    $$('.jurG .plate').forEach(function (p) { marcar(p, 1); });
+  }
+
+  /* 5 · Profundidad: el escudo jurídico y las imágenes de las áreas se mueven un poco más lento que el texto */
+  function profundidad() {
+    if (!mov) return;
+    var els = $$('.jurG .plate, .areaC .plate'); if (!els.length) return;
+    var pend = false;
+    function pinta() {
+      pend = false; var h = window.innerHeight;
+      els.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > h + 100) return; var off = (r.top + r.height / 2 - h / 2) * -0.06; el.style.transform = 'translateY(' + off.toFixed(1) + 'px)'; });
+    }
+    window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(pinta); } }, { passive: true });
+    pinta();
+  }
+
+  function iniciar() {
+    try { titulo(); } catch (e) {}
+    try { cifras(); } catch (e) {}
+    try { profundidad(); } catch (e) {}
+    try { aparecer(); } catch (e) {}
+    try {
+      var g = document.getElementById('labsG');
+      if (g && window.MutationObserver) new MutationObserver(function () { armarTira(); }).observe(g, { childList: true, subtree: true });
+      armarTira();
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+  window.addEventListener('load', function () { try { aparecer(); } catch (e) {} });   // lo que se pintó después (especies, etc.)
+})();
+</script>
+
 </body>
 </html>
