@@ -1451,10 +1451,10 @@
   function numDe(t) { var m = String(t).match(/^(\D*)(\d[\d,.]*)(.*)$/); return m ? { pre: m[1], n: parseFloat(m[2].replace(/,/g, '')), txt: m[2], suf: m[3] } : null; }
   function cifra(b, desde) {
     var v = numDe(b.textContent); if (!v || !mov) return;
-    var ini = performance.now(), dur = 1500, de = desde || 0;
+    var ini = performance.now(), dur = desde ? 1800 : 3500, de = desde || 0;   // ~3.5 s al entrar (1.8 s si el catálogo ajusta el número)
     if (b.__raf) cancelAnimationFrame(b.__raf);
     (function paso(t) {
-      var p = Math.min(1, (t - ini) / dur), e = 1 - Math.pow(1 - p, 3);
+      var p = Math.min(1, (t - ini) / dur), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;   // arranca suave, sube parejo y frena al final
       b.__ult = p < 1 ? v.pre + Math.round(de + (v.n - de) * e) + v.suf : v.pre + v.txt + v.suf;
       b.textContent = b.__ult; b.__val = v.n;
       if (p < 1) b.__raf = requestAnimationFrame(paso); else b.__raf = null;
