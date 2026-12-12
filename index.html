@@ -454,7 +454,7 @@
   </style>
 <style id="areasCss">
 .areasG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.areaC{background:var(--sup);border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.areaC{cursor:pointer;background:var(--sup);border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .areaC .plate{background:transparent;display:flex;align-items:center;justify-content:center;height:200px;padding:18px 14px 6px}
 .areaC .plate img{max-height:175px;max-width:90%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
 .areaC .bd{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -1568,6 +1568,13 @@
   });
   document.addEventListener('submit', function (e) { var f = e.target.closest('.jurF'); if (f) { e.preventDefault(); enviar(f); } });
 })();
+</script>
+<script id="areasJs">
+/* Tarjetas de las 3 áreas: un clic en cualquier parte de la tarjeta hace lo mismo que su botón */
+document.addEventListener('click', function (e) {
+  var c = e.target.closest && e.target.closest('.areaC'); if (!c || e.target.closest('a,button')) return;
+  var b = c.querySelector('.btn'); if (b) b.click();
+});
 </script>
 <script id="movJs">
 (function () {
