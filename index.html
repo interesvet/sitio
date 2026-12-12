@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Distribuidora de productos veterinarios: antibióticos, desparasitantes, vitaminas, sales minerales y más para bovinos, ovinos, porcinos, equinos, perros y gatos. Atendemos farmacias veterinarias, ranchos y técnicos en el sureste mexicano. Arma tu cotización y envíala por WhatsApp.">
   <meta name="theme-color" content="#061229">
+  <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('dsArma');setTimeout(function(){document.documentElement.classList.remove('dsArma')},6000)}}catch(e){}</script>
   <link rel="canonical" href="https://interesveterinario.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Interés Veterinario® · Productos veterinarios con asesoría">
@@ -1785,14 +1786,11 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
   .dsLomas svg { animation: dsSube 1.4s cubic-bezier(.2,.7,.2,1) both; }
   .dsLomas .l2 { animation-delay: .12s; } .dsLomas .l3 { animation-delay: .24s; }
   @keyframes dsSube { from { transform: translateY(60%); } to { transform: none; } }
-  .hero .logoG { animation: dsLlega 1.3s cubic-bezier(.2,.7,.2,1) .25s both, movKen 18s ease-in-out 1.6s infinite alternate; }
-  @keyframes dsLlega { from { opacity: 0; transform: translateY(40px) scale(.94); } to { opacity: 1; transform: none; } }
+  .hero .logoG { animation: movKen 18s ease-in-out 3s infinite alternate; }
 }
 @media (prefers-reduced-motion: reduce) { .hero .logoG, .dsLomas svg { translate: none; } }
 
 /* ✦ Ronda 2: el arco del logo, etiquetas técnicas y secciones claras */
-.dsLomas .lx { overflow: visible; }
-.dsLomas .lx path { vector-effect: non-scaling-stroke; }
 .cifras div small, .areaC small, .horario, .prod .info small, .suc .etq, .labsTira .tt { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
 .cifras div small { font-size: 12px; letter-spacing: .02em; white-space: nowrap; }
 .areaC small { font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
@@ -1816,6 +1814,19 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
   #nosotros .tarjeta:hover { border-color: #179a2e; box-shadow: 0 18px 40px rgba(10,33,82,.14), 0 0 0 1px rgba(23,154,46,.35); }
 }
 @media (max-width: 860px) { #nosotros { border-radius: 50% 50% 0 0 / 28px 28px 0 0; } }
+
+/* ✦ Ronda 3: el logotipo se arma al entrar (piezas en img/logo-piezas) */
+.dsArma .hero .logoG { opacity: 0; }
+.hero .logoG { transition: opacity .35s ease, translate .6s cubic-bezier(.2,.7,.2,1); }
+.dsArmado { position: absolute; z-index: 2; pointer-events: none; }
+.dsArmado img { position: absolute; max-width: none; opacity: 0; will-change: transform, opacity; }
+.dsArmado.ir img { animation: dsPieza .95s cubic-bezier(.34,1.45,.55,1) var(--t) both; }
+.dsArmado.ir img.arco { animation: dsArco 1s cubic-bezier(.6,0,.2,1) var(--t) both; }
+.dsArmado.ir img.base { animation: dsBase .8s cubic-bezier(.2,.7,.2,1) var(--t) both; }
+@keyframes dsPieza { from { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(.9); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes dsArco { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes dsBase { from { opacity: 0; transform: translateY(30%); } to { opacity: 1; transform: none; } }
+.dsArmado.fin { opacity: 0; transition: opacity .35s ease .1s; }
 </style>
 <script id="disenoJs">
 (function () {
@@ -1830,37 +1841,9 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
         var lomas = document.createElement('div'); lomas.className = 'dsLomas'; lomas.setAttribute('aria-hidden', 'true');
         lomas.innerHTML =
           '<svg class="l3" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 120 C 220 40 420 60 620 110 S 1040 30 1240 70 S 1440 90 1440 90 V230 H0Z" fill="#16407a" opacity=".75"/></svg>' +
-          '<svg class="l2" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 165 C 260 95 520 130 760 150 S 1180 100 1440 140 V230 H0Z" fill="#0f2f5c"/></svg>' +
-          '<svg class="l1" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 205 C 300 150 600 175 900 190 S 1300 160 1440 180 V230 H0Z" fill="#061229"/></svg>';
-        lomas.insertAdjacentHTML('beforeend', '<svg class="lx" viewBox="0 0 1440 230" preserveAspectRatio="none"><path class="aC" fill="none" stroke="#8cc4ec" stroke-linecap="round"/><path class="aV" fill="none" stroke="#6ccb1f" stroke-linecap="round"/></svg>');
+          '<svg class="l2" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 165 C 260 95 520 130 760 150 S 1180 100 1440 140 V230 H0Z" fill="#0f2f5c"/><path d="M0 165 C 260 95 520 130 760 150 S 1180 100 1440 140" fill="none" stroke="#6ccb1f" stroke-opacity=".55" stroke-width="2"/></svg>' +
+          '<svg class="l1" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 205 C 300 150 600 175 900 190 S 1300 160 1440 180 V230 H0Z" fill="#061229"/><path d="M0 205 C 300 150 600 175 900 190 S 1300 160 1440 180" fill="none" stroke="#8cc4ec" stroke-opacity=".35" stroke-width="1.5"/></svg>';
         hero.appendChild(lomas);
-        /* al bajar, las líneas de las lomas se levantan y forman el arco del logo */
-        var aC = lomas.querySelector('.aC'), aV = lomas.querySelector('.aV');
-        var V0 = [0,165, 260,95, 520,130, 720,142, 920,154, 1180,100, 1440,140], V1;
-        var C0 = [0,205, 300,150, 600,175, 720,182, 900,190, 1300,160, 1440,180], C1;
-        var centrar = function () {
-          var lg = hero.querySelector('.logoG'), r = hero.getBoundingClientRect(), cx = 720, ancho = 1;
-          if (lg && r.width) { var q = lg.getBoundingClientRect(); cx = ((q.left + q.width / 2 - r.left) / r.width) * 1440; ancho = Math.min(1, (q.width / r.width) * 1440 / 560); }
-          var a = 470 * ancho + 60, b = 560 * ancho + 80, k = 1;
-          if (r.width < 860) { cx = 720; a = 600; b = 700; k = .38; }
-          V1 = [cx - a, 230, cx - a * .9, -110 * k, cx - a * .47, -240 * k, cx, -240 * k, cx + a * .47, -240 * k, cx + a * .9, -110 * k, cx + a, 230];
-          C1 = [cx - b, 230, cx - b * .9, -170 * k, cx - b * .47, -300 * k, cx, -300 * k, cx + b * .47, -300 * k, cx + b * .9, -170 * k, cx + b, 230];
-        };
-        centrar(); addEventListener('resize', function () { centrar(); arco(Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * .55)))); });
-        var dTrazo = function (a, b, t) { var v = a.map(function (x, i) { return (x + (b[i] - x) * t).toFixed(1); }); return 'M' + v[0] + ' ' + v[1] + ' C' + v.slice(2, 8).join(' ') + ' C' + v.slice(8, 14).join(' '); };
-        var arco = function (t) {
-          var e = t * t * (3 - 2 * t);
-          aV.setAttribute('d', dTrazo(V0, V1, e)); aV.setAttribute('stroke-width', (2 + 5 * e).toFixed(2)); aV.setAttribute('stroke-opacity', (.55 + .45 * e).toFixed(2));
-          aC.setAttribute('d', dTrazo(C0, C1, e)); aC.setAttribute('stroke-width', (1.5 + 12 * e).toFixed(2)); aC.setAttribute('stroke-opacity', (.35 + .6 * e).toFixed(2));
-        };
-        arco(0);
-        if (mov) {
-          var pA = false;
-          addEventListener('scroll', function () {
-            if (pA) return; pA = true;
-            requestAnimationFrame(function () { pA = false; arco(Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * .55)))); });
-          }, { passive: true });
-        }
         if (mov) {
           var b = document.createElement('div'); b.className = 'dsBichos'; b.setAttribute('aria-hidden', 'true');
           var n = window.innerWidth < 700 ? 8 : 16, h = '';
@@ -1909,6 +1892,37 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
         c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
       }, { passive: true });
     } catch (e) {}
+  });
+  /* el logotipo se arma: cada animal llega a su lugar y al final queda el logotipo original */
+  listo(function () {
+    var raiz = document.documentElement;
+    try {
+      if (!raiz.classList.contains('dsArma')) return;
+      var logo = document.querySelector('.hero .logoG'), cont = logo && logo.parentNode;
+      if (!logo || !cont) { raiz.classList.remove('dsArma'); return; }
+      var P = [["arco", 0.0, 0.0, 97.75, 70.943, 0, 0, 0, 0], ["caballo", 12.25, 1.698, 26.625, 37.925, -120, -40, -10, 0.45], ["vaca", 35.75, 4.151, 31.0, 53.585, 0, -130, 6, 0.6], ["borrego", 0.0, 36.604, 27.375, 34.528, -170, 20, -12, 0.75], ["chivo", 21.25, 30.755, 24.875, 30.377, -120, 60, -8, 0.85], ["perro", 62.5, 16.038, 15.5, 43.019, 150, -30, 10, 1.0], ["gato", 74.875, 28.491, 13.0, 33.208, 190, 10, 12, 1.1], ["gallina", 86.625, 38.113, 13.375, 30.755, 230, 30, 14, 1.2], ["cerdo", 45.25, 40.0, 23.375, 28.868, 0, 130, 0, 0.95], ["base", 0.75, 58.491, 99.25, 41.509, 0, 0, 0, 0.15]];
+      var capa = document.createElement('div'); capa.className = 'dsArmado'; capa.setAttribute('aria-hidden', 'true');
+      var colocar = function () {
+        var a = logo.getBoundingClientRect(), b = cont.getBoundingClientRect();
+        capa.style.left = (a.left - b.left) + 'px'; capa.style.top = (a.top - b.top) + 'px'; capa.style.width = a.width + 'px'; capa.style.height = a.height + 'px';
+      };
+      var pend = P.length, iniciado = false;
+      var acabar = function () { raiz.classList.remove('dsArma'); capa.classList.add('fin'); setTimeout(function () { if (capa.parentNode) capa.parentNode.removeChild(capa); }, 600); removeEventListener('resize', colocar); };
+      var empezar = function () {
+        if (iniciado) return; iniciado = true; colocar();
+        requestAnimationFrame(function () { capa.classList.add('ir'); });
+        setTimeout(acabar, 2500);
+      };
+      P.forEach(function (x) {
+        var im = new Image(); im.className = x[0]; im.alt = ''; im.decoding = 'async';
+        im.style.cssText = 'left:' + x[1] + '%;top:' + x[2] + '%;width:' + x[3] + '%;height:' + x[4] + '%;--dx:' + x[5] + '%;--dy:' + x[6] + '%;--r:' + x[7] + 'deg;--t:' + x[8] + 's';
+        im.onload = im.onerror = function () { if (--pend === 0) empezar(); };
+        im.src = 'img/logo-piezas/' + x[0] + '.webp';
+        capa.appendChild(im);
+      });
+      cont.appendChild(capa); colocar(); addEventListener('resize', colocar);
+      setTimeout(function () { if (!iniciado) { iniciado = true; acabar(); } }, 3000);   // si las piezas tardan, se muestra el logotipo normal
+    } catch (e) { raiz.classList.remove('dsArma'); }
   });
 })();
 </script>
