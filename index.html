@@ -1832,6 +1832,21 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
 .dsEco { -webkit-mask-image: linear-gradient(to top, #000 0%, #000 40%, transparent 60%, transparent 100%); mask-image: linear-gradient(to top, #000 0%, #000 40%, transparent 60%, transparent 100%);
   -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0%; mask-position: 0 0%; }
 .dsEco.vis { animation: dsBarre 2.4s cubic-bezier(.33,.12,.5,.92) var(--t, 0s) both; }
+/* ♪ música de fondo opcional: apagada al entrar, la persona la enciende */
+.dsMusica { position: fixed; left: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px 0 14px; border-radius: 999px;
+  border: 1px solid rgba(140,196,236,.45); background: rgba(6,18,41,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #eaf2fb; font: 600 14px 'Open Sans', sans-serif; cursor: pointer; box-shadow: 0 10px 28px rgba(0,0,0,.35); }
+.dsMusica:hover { border-color: var(--lima); }
+.dsMusica .ondas { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+.dsMusica .ondas i { width: 3px; height: 5px; border-radius: 2px; background: var(--cielo); transition: height .3s; }
+.dsMusica.on .ondas i { background: var(--lima); }
+.dsMusica .tx2 { display: none; }
+.dsMusica.on .tx1 { display: none; } .dsMusica.on .tx2 { display: inline; }
+@media (max-width: 640px) { .dsMusica { padding: 0 14px; } .dsMusica .tx1, .dsMusica .tx2, .dsMusica.on .tx2 { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .dsMusica.on .ondas i { animation: dsOnda 1.1s ease-in-out infinite; }
+  .dsMusica.on .ondas i:nth-child(2) { animation-delay: .25s; } .dsMusica.on .ondas i:nth-child(3) { animation-delay: .5s; }
+  @keyframes dsOnda { 0%, 100% { height: 5px; } 50% { height: 16px; } }
+}
 </style>
 <script id="disenoJs">
 (function () {
@@ -1943,6 +1958,34 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
         });
       }, { threshold: .35 });
       logos.forEach(function (im, i) { if (im.closest('.areaC')) im.style.setProperty('--t', (i * .35).toFixed(2) + 's'); im.classList.add('dsEco'); io.observe(im); });
+    } catch (e) {}
+  });
+  /* música de fondo: solo suena si la persona toca el botón; sube y baja el volumen con suavidad */
+  listo(function () {
+    try {
+      if (document.querySelector('.dsMusica')) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'dsMusica';
+      b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Encender música de fondo');
+      b.innerHTML = '<span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx1">Música</span><span class="tx2">Pausar música</span>';
+      document.body.appendChild(b);
+      var au = null, meta = .5, rampa = null;
+      var volumen = function (a, fin, ms, hecho) {
+        clearInterval(rampa); var ini = au.volume, t0 = Date.now();
+        rampa = setInterval(function () { var p = Math.min(1, (Date.now() - t0) / ms); au.volume = ini + (fin - ini) * p; if (p >= 1) { clearInterval(rampa); if (hecho) hecho(); } }, 40);
+      };
+      b.addEventListener('click', function () {
+        if (!au) { au = new Audio('audio/musica-fondo.mp3'); au.loop = true; au.preload = 'auto'; au.volume = 0; }
+        var encender = au.paused;
+        if (encender) {
+          var pr = au.play(); if (pr && pr.catch) pr.catch(function () {});
+          volumen(au, meta, 1800);
+          b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Pausar música de fondo');
+        } else {
+          volumen(au, 0, 900, function () { au.pause(); });
+          b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Encender música de fondo');
+        }
+      });
+      document.addEventListener('visibilitychange', function () { if (document.hidden && au && !au.paused) { au.pause(); au.__auto = true; } else if (!document.hidden && au && au.__auto) { au.__auto = false; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); } });
     } catch (e) {}
   });
 })();
