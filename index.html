@@ -1828,6 +1828,10 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
 @keyframes dsArco { from { opacity: 1; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes dsBase { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
 .dsArmado.fin { opacity: 0; transition: opacity .8s ease .2s; }
+/* eco del barrido en los logos de las áreas y del Área Jurídica, al aparecer en pantalla */
+.dsEco { -webkit-mask-image: linear-gradient(to top, #000 0%, #000 40%, transparent 60%, transparent 100%); mask-image: linear-gradient(to top, #000 0%, #000 40%, transparent 60%, transparent 100%);
+  -webkit-mask-size: 100% 250%; mask-size: 100% 250%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: 0 0%; mask-position: 0 0%; }
+.dsEco.vis { animation: dsBarre 2.4s cubic-bezier(.33,.12,.5,.92) var(--t, 0s) both; }
 </style>
 <script id="disenoJs">
 (function () {
@@ -1924,6 +1928,22 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
       cont.appendChild(capa); colocar(); addEventListener('resize', colocar);
       setTimeout(function () { if (!iniciado) { iniciado = true; acabar(); } }, 3000);   // si las piezas tardan, se muestra el logotipo normal
     } catch (e) { raiz.classList.remove('dsArma'); }
+  });
+  /* eco: los logos de las áreas aparecen con el mismo barrido de abajo hacia arriba */
+  listo(function () {
+    try {
+      if (!mov || !('IntersectionObserver' in window)) return;
+      var logos = Array.prototype.slice.call(document.querySelectorAll('.areaC .plate img, .jurG .plate img'));
+      if (!logos.length) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return; io.unobserve(e.target); var el = e.target;
+          el.classList.add('vis');
+          setTimeout(function () { el.classList.remove('dsEco', 'vis'); el.style.removeProperty('--t'); }, 3600);
+        });
+      }, { threshold: .35 });
+      logos.forEach(function (im, i) { if (im.closest('.areaC')) im.style.setProperty('--t', (i * .35).toFixed(2) + 's'); im.classList.add('dsEco'); io.observe(im); });
+    } catch (e) {}
   });
 })();
 </script>
