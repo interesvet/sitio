@@ -1929,7 +1929,7 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
             if (pend) return; pend = true;
             requestAnimationFrame(function () {
               pend = false;
-              if (logo) { logo.style.setProperty('--px', (ex * -22).toFixed(1) + 'px'); logo.style.setProperty('--py', (ey * -14).toFixed(1) + 'px'); }
+              /* el logotipo ya no sigue al cursor (se veía temblar junto con su acercamiento lento) */
               Array.prototype.forEach.call(capas, function (c) { var f = parseFloat(getComputedStyle(c).getPropertyValue('--f')) || 1; c.style.setProperty('--lx', (ex * 26 * f).toFixed(1) + 'px'); });
             });
           });
