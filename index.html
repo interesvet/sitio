@@ -2017,7 +2017,8 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
       var b = document.createElement('button'); b.type = 'button'; b.className = 'dsMusica';
       b.innerHTML = '<span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx1">Música</span><span class="tx2">Pausar música</span>';
       document.body.appendChild(b);
-      var CLAVE = 'ivMusica', ENTRADA = .42, FONDO = .16, rampa = null, au = new Audio('audio/musica-fondo.mp3');
+      var pista = function () { var t = window.IV_TEMP; return t && String(t.animacion || 'navidad') === 'navidad' && t.sonido !== false ? 'audio/navidad-musica.mp3' : 'audio/musica-fondo.mp3'; };
+      var CLAVE = 'ivMusica', ENTRADA = .42, FONDO = .16, rampa = null, au = new Audio();
       au.loop = true; au.preload = 'auto'; au.volume = 0;
       var alSonarCb = [], avisar = function () { alSonarCb.splice(0).forEach(function (f) { try { f(); } catch (e) {} }); };
       var leer = function () { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } };
@@ -2036,11 +2037,18 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
       var alPrimerToque = function (ev) { if (ev && ev.target && ev.target.closest && ev.target.closest('.dsMusica')) return; if (au.paused && leer() !== 'no') sonar(); };
       var eventos = ['pointerdown', 'touchend', 'keydown'];
       var quitarEspera = function () { eventos.forEach(function (n) { document.removeEventListener(n, alPrimerToque, true); }); };
-      if (leer() !== 'no') {
-        sonar();   // si el navegador lo permite, suena desde que abre la página
-        eventos.forEach(function (n) { document.addEventListener(n, alPrimerToque, true); });
-      }
+      var iniciar = function () {
+        if (iniciar.hecho) return; iniciar.hecho = true;
+        if (!au.src) au.src = pista();
+        if (leer() !== 'no') {
+          sonar();   // si el navegador lo permite, suena desde que abre la página
+          eventos.forEach(function (n) { document.addEventListener(n, alPrimerToque, true); });
+        }
+      };
+      // espera (máx. 2.5 s) a saber si hay fecha especial, para empezar ya con la pista correcta
+      if (window.IV_TEMP !== undefined) iniciar(); else { var esp = setTimeout(iniciar, 2500); addEventListener('ivTemporada', function () { clearTimeout(esp); iniciar(); }); }
       b.addEventListener('click', function () {
+        if (!au.src) { au.src = pista(); iniciar.hecho = true; }
         if (au.paused) { guardar(null); var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); marcar(true); volumen(FONDO + .1, 1200, function () { volumen(FONDO, 4000); }); quitarEspera(); avisar(); }
         else { guardar('no'); marcar(false); volumen(0, 900, function () { au.pause(); }); }
       });
@@ -2048,6 +2056,7 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
         sonando: function () { return !au.paused; },
         alSonar: function (f) { if (!au.paused) f(); else alSonarCb.push(f); },
         cambiar: function (src) {
+          if (!au.src) { au.src = src; return; }
           if (au.src.indexOf(src) >= 0) return;
           var estaba = !au.paused;
           var poner = function () { au.src = src; au.load(); if (estaba) { au.volume = 0; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); volumen(FONDO + .12, 1500, function () { volumen(FONDO, 5000); }); } };
@@ -2140,7 +2149,7 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
     try {
       var par = function (k) { var m = location.search.match(new RegExp('[?&]' + k + '=([^&]*)')); if (!m) return null; try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; } };
       var q = par('fiesta');   // vista previa desde la app: ?fiesta=navidad&titulo=…&mensaje=…
-      if (q) { var pt = par('titulo'), pm = par('mensaje'); encender({ sonido: par('sonido') !== '0', animacion: q, titulo: pt !== null ? pt.slice(0, 60) : '¡Feliz Navidad!', mensaje: pm !== null ? pm.slice(0, 240) : 'y próspero Año Nuevo 2027\nTe lo desea la familia Interés Veterinario' }); }
+      if (q) { var pt = par('titulo'), pm = par('mensaje'); encender(window.IV_TEMP = { sonido: par('sonido') !== '0', animacion: q, titulo: pt !== null ? pt.slice(0, 60) : '¡Feliz Navidad!', mensaje: pm !== null ? pm.slice(0, 240) : 'y próspero Año Nuevo 2027\nTe lo desea la familia Interés Veterinario' }); }
       if (window.IV_TEMP) encender(window.IV_TEMP);
       addEventListener('ivTemporada', function () { encender(window.IV_TEMP); });
     } catch (e) {}
