@@ -2019,6 +2019,7 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
       document.body.appendChild(b);
       var CLAVE = 'ivMusica', ENTRADA = .42, FONDO = .16, rampa = null, au = new Audio('audio/musica-fondo.mp3');
       au.loop = true; au.preload = 'auto'; au.volume = 0;
+      var alSonarCb = [], avisar = function () { alSonarCb.splice(0).forEach(function (f) { try { f(); } catch (e) {} }); };
       var leer = function () { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } };
       var guardar = function (v) { try { if (v) localStorage.setItem(CLAVE, v); else localStorage.removeItem(CLAVE); } catch (e) {} };
       var marcar = function (on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Pausar música de fondo' : 'Encender música de fondo'); };
@@ -2029,7 +2030,7 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
       var entrar = function () { volumen(ENTRADA, 1500, function () { setTimeout(function () { if (!au.paused) volumen(FONDO, 12000); }, 2500); }); };
       var sonar = function () {
         var pr = au.play();
-        var ok = function () { marcar(true); entrar(); quitarEspera(); };
+        var ok = function () { marcar(true); entrar(); quitarEspera(); avisar(); };
         if (pr && pr.then) pr.then(ok).catch(function () {}); else ok();
       };
       var alPrimerToque = function (ev) { if (ev && ev.target && ev.target.closest && ev.target.closest('.dsMusica')) return; if (au.paused && leer() !== 'no') sonar(); };
@@ -2040,9 +2041,19 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
         eventos.forEach(function (n) { document.addEventListener(n, alPrimerToque, true); });
       }
       b.addEventListener('click', function () {
-        if (au.paused) { guardar(null); var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); marcar(true); volumen(FONDO + .1, 1200, function () { volumen(FONDO, 4000); }); quitarEspera(); }
+        if (au.paused) { guardar(null); var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); marcar(true); volumen(FONDO + .1, 1200, function () { volumen(FONDO, 4000); }); quitarEspera(); avisar(); }
         else { guardar('no'); marcar(false); volumen(0, 900, function () { au.pause(); }); }
       });
+      window.IV_MUSICA = {   // 🎄 las fechas especiales cambian la pista y se enteran cuando empieza a sonar
+        sonando: function () { return !au.paused; },
+        alSonar: function (f) { if (!au.paused) f(); else alSonarCb.push(f); },
+        cambiar: function (src) {
+          if (au.src.indexOf(src) >= 0) return;
+          var estaba = !au.paused;
+          var poner = function () { au.src = src; au.load(); if (estaba) { au.volume = 0; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); volumen(FONDO + .12, 1500, function () { volumen(FONDO, 5000); }); } };
+          if (estaba) volumen(0, 700, poner); else poner();
+        }
+      };
       document.addEventListener('visibilitychange', function () {
         if (document.hidden && !au.paused) { au.pause(); au.__auto = true; }
         else if (!document.hidden && au.__auto) { au.__auto = false; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
@@ -2082,9 +2093,21 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
         }
         if (String(t.animacion || 'navidad') !== 'navidad') return;
         document.documentElement.classList.add('dsNieve');
+        var risa = null, reir = function () {};
+        if (t.sonido !== false) {
+          risa = new Audio('audio/santa-risa.mp3'); risa.preload = 'auto'; risa.volume = .55;
+          reir = function () { try { risa.currentTime = 0; var pr = risa.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {} };
+          var conMusica = function (n) {
+            if (!window.IV_MUSICA) { if (n < 30) setTimeout(function () { conMusica(n + 1); }, 100); return; }
+            window.IV_MUSICA.cambiar('audio/navidad-musica.mp3');
+            window.IV_MUSICA.alSonar(function () { setTimeout(reir, 1400); });   // una sola vez, cuando empieza la música
+          };
+          conMusica(0);
+        }
         if (!mov) return;
         var capa = document.createElement('div'); capa.className = 'dsFiesta'; capa.setAttribute('aria-hidden', 'true');
         var tr = document.createElement('div'); tr.className = 'dsTrineo'; tr.innerHTML = TRINEO; capa.appendChild(tr); cont.appendChild(capa);
+        if (risa) { tr.style.pointerEvents = 'auto'; tr.style.cursor = 'pointer'; tr.title = '¡Jo, jo, jo!'; tr.addEventListener('click', function (e) { e.stopPropagation(); reir(); }); }
         var MAXRX = 0, W = 0, H = 0, ancho = 0, ult = 0, ang = Math.PI * 1.15, px = null, chisp = 0;
         var medir = function () {
           var a = logo.getBoundingClientRect(), b = cont.getBoundingClientRect();
@@ -2117,7 +2140,7 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
     try {
       var par = function (k) { var m = location.search.match(new RegExp('[?&]' + k + '=([^&]*)')); if (!m) return null; try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; } };
       var q = par('fiesta');   // vista previa desde la app: ?fiesta=navidad&titulo=…&mensaje=…
-      if (q) { var pt = par('titulo'), pm = par('mensaje'); encender({ animacion: q, titulo: pt !== null ? pt.slice(0, 60) : '¡Feliz Navidad!', mensaje: pm !== null ? pm.slice(0, 240) : 'y próspero Año Nuevo 2027\nTe lo desea la familia Interés Veterinario' }); }
+      if (q) { var pt = par('titulo'), pm = par('mensaje'); encender({ sonido: par('sonido') !== '0', animacion: q, titulo: pt !== null ? pt.slice(0, 60) : '¡Feliz Navidad!', mensaje: pm !== null ? pm.slice(0, 240) : 'y próspero Año Nuevo 2027\nTe lo desea la familia Interés Veterinario' }); }
       if (window.IV_TEMP) encender(window.IV_TEMP);
       addEventListener('ivTemporada', function () { encender(window.IV_TEMP); });
     } catch (e) {}
