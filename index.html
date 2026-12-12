@@ -5,7 +5,7 @@
   <title>Interés Veterinario® | Productos veterinarios de calidad para impulsar la rentabilidad de tu empresa pecuaria</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Distribuidora de productos veterinarios: antibióticos, desparasitantes, vitaminas, sales minerales y más para bovinos, ovinos, porcinos, equinos, perros y gatos. Atendemos farmacias veterinarias, ranchos y técnicos en el sureste mexicano. Arma tu cotización y envíala por WhatsApp.">
-  <meta name="theme-color" content="#070f1f">
+  <meta name="theme-color" content="#061229">
   <link rel="canonical" href="https://interesveterinario.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Interés Veterinario® · Productos veterinarios con asesoría">
@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Store","name":"Interés Veterinario","url":"https://interesveterinario.com","image":"https://interesveterinario.com/og.jpg","telephone":"+52 967 125 9693",
    "address":{"@type":"PostalAddress","streetAddress":"Av. Palmeras 7206, Fracc. Jardines del Grijalva","postalCode":"29165","addressLocality":"Chiapa de Corzo","addressRegion":"Chiapas","addressCountry":"MX"},
@@ -1693,6 +1693,168 @@ document.addEventListener('click', function (e) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
   window.addEventListener('load', function () { try { aparecer(); } catch (e) {} });   // lo que se pintó después (especies, etc.)
+})();
+</script>
+
+<style id="disenoCss">
+/* 🌄 Rediseño «Amanecer en el potrero» (11/12/2026). Capa final: solo estilos y movimiento; no cambia funciones.
+   Para quitarlo: borrar este bloque y el <script id="disenoJs">. */
+:root { --bg: #061229; --sup: #0b1b3d; --sup2: #11244d; --linea: rgba(140,196,236,.14); --claro: #eaf2fb; --tenue: #a7b7ce; --azulC: #8cc4ec; --azul: #0b5bb0; --lima: #6ccb1f; --cielo: #8cc4ec; --verde: #3dbe4a; --verde2: #2fa83c; }
+html { background: var(--bg); }
+body { font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); }
+h1, h2, h3 { font-family: Montserrat, 'Open Sans', sans-serif; letter-spacing: -.015em; }
+::selection { background: var(--lima); color: #061229; }
+a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid var(--lima); outline-offset: 3px; }
+
+/* encabezado + barra de avance */
+header.top { background: rgba(6,18,41,.72); transition: background .3s, box-shadow .3s; }
+header.top.dsScroll { background: rgba(6,18,41,.94); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.dsAvance { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--av, 0)); background: linear-gradient(90deg, var(--lima), var(--cielo)); pointer-events: none; }
+
+/* botones */
+.btn.verde { background: var(--lima); color: #061229; box-shadow: 0 10px 26px rgba(108,203,31,.28); }
+.btn.verde:hover { background: #86dc3c; }
+.btn.navy { background: var(--azul); } .btn.navy:hover { background: #1670d0; }
+.btn.borde { border-color: rgba(140,196,236,.6); }
+.btn.borde:hover { background: var(--cielo); border-color: var(--cielo); color: #061229; }
+
+/* portada: amanecer, lomas y luciérnagas */
+.hero { min-height: min(90vh, 860px); display: flex; align-items: center; padding: 72px 0 190px; isolation: isolate;
+  background: radial-gradient(620px 420px at 74% 62%, rgba(255,196,110,.20) 0%, rgba(255,196,110,0) 62%),
+              radial-gradient(900px 520px at 74% 70%, rgba(140,196,236,.22) 0%, rgba(140,196,236,0) 66%),
+              linear-gradient(180deg, #040c1d 0%, #0a1f47 58%, #12336b 100%); }
+.hero::before, .hero::after { display: none; }
+.hero .cont { width: 100%; }
+.hero h1 { font-style: italic; font-weight: 900; font-size: clamp(46px, 6.6vw, 96px); line-height: .96; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+.hero h1 .pal, .hero h1 { color: #fff; }
+.hero h1 span:not(.pal), .hero h1 span:not(.pal) .pal { color: var(--lima); }
+.hero p.lead { font-size: clamp(17px, 1.5vw, 20px); color: #c4d3e8; max-width: 540px; }
+.hero .logoG { max-width: 600px; translate: var(--px, 0) var(--py, 0); transition: translate .6s cubic-bezier(.2,.7,.2,1);
+  filter: drop-shadow(0 0 1px rgba(255,255,255,.8)) drop-shadow(0 24px 60px rgba(255,196,110,.28)) drop-shadow(0 10px 40px rgba(140,196,236,.35)); }
+.cifras { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0; margin-top: 38px; }
+.cifras > div { padding: 0 22px; border-left: 1px solid rgba(140,196,236,.25); }
+.cifras > div:first-child { padding-left: 0; border-left: 0; }
+.cifras div b { font: 900 clamp(30px, 3vw, 42px)/1 Montserrat, sans-serif; color: #fff; }
+.cifras div small { color: #a7b7ce; font-size: 13px; }
+.dsLomas { position: absolute; left: 0; right: 0; bottom: -1px; height: 230px; z-index: -1; pointer-events: none; }
+.dsLomas svg { position: absolute; left: -4%; width: 108%; bottom: 0; height: 100%; translate: var(--lx, 0) 0; transition: translate .8s cubic-bezier(.2,.7,.2,1); }
+.dsLomas .l2 { --f: .6; } .dsLomas .l3 { --f: .3; }
+.dsBichos { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.dsBichos i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #d9ff8a; box-shadow: 0 0 10px 3px rgba(190,255,90,.55); opacity: 0; }
+@media (max-width: 860px) {
+  .hero { min-height: 0; padding: 30px 0 150px; }
+  .hero .logoG { max-width: 260px; }
+  .dsLomas { height: 150px; }
+  .cifras { grid-template-columns: repeat(2, auto); gap: 18px 0; }
+  .cifras > div { padding: 0 22px; } .cifras > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+
+/* títulos de sección: sin mayúsculas, con el arco del logo */
+.tit small { text-transform: none; letter-spacing: 0; font: 700 16px 'Open Sans', sans-serif; color: var(--cielo); display: inline-flex; align-items: center; gap: 10px; }
+.tit small::before { content: ''; width: 26px; height: 13px; border: 3px solid var(--lima); border-bottom: 0; border-radius: 26px 26px 0 0; flex: none; }
+.tit h2 { font-weight: 900; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -.025em; text-wrap: balance; }
+.tit p { font-size: 18px; }
+
+/* secciones grises con borde de loma */
+section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 0; }
+@media (max-width: 860px) { section.gris { border-radius: 50% 50% 0 0 / 28px 28px 0 0; } }
+
+/* tarjetas: luz que sigue al dedo o al mouse */
+.areaC, .tarjeta, .paso, .jurS > div { background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), rgba(140,196,236,.13), rgba(140,196,236,0) 45%); }
+.areaC .plate { background: radial-gradient(closest-side, rgba(140,196,236,.22), rgba(140,196,236,0)); }
+.c2 .plate { background: radial-gradient(closest-side, rgba(108,203,31,.22), rgba(108,203,31,0)); }
+.areaC { border-radius: 22px; }
+.areaC small { letter-spacing: .04em; text-transform: none; font-size: .9rem; }
+
+/* 4 pasos unidos por una línea */
+@media (min-width: 861px) {
+  .pasos { position: relative; }
+  .pasos::before { content: ''; position: absolute; left: 36px; right: 36px; top: 0; border-top: 2px dashed rgba(108,203,31,.55); }
+  .paso::before { background: var(--lima); color: #061229; box-shadow: 0 0 0 6px var(--sup); }
+}
+.paso::before { background: var(--lima); color: #061229; }
+
+/* catálogo y formularios: foco en lima */
+.filtros input:focus, .filtros select:focus, .campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--lima); box-shadow: 0 0 0 3px rgba(108,203,31,.2); }
+.chip.on { background: var(--lima); border-color: var(--lima); color: #061229; }
+.portalB { background: linear-gradient(120deg, #0b5bb0 0%, #0a2152 100%); border-color: rgba(140,196,236,.35); border-radius: 28px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dsBichos i { animation: dsVuela var(--d, 9s) ease-in-out var(--t, 0s) infinite; }
+  @keyframes dsVuela { 0% { opacity: 0; transform: translate(0, 0); } 25% { opacity: .9; } 50% { opacity: .35; transform: translate(var(--x, 30px), var(--y, -40px)); } 75% { opacity: .9; } 100% { opacity: 0; transform: translate(calc(var(--x, 30px) * 1.6), calc(var(--y, -40px) * .4)); } }
+  .dsLomas svg { animation: dsSube 1.4s cubic-bezier(.2,.7,.2,1) both; }
+  .dsLomas .l2 { animation-delay: .12s; } .dsLomas .l3 { animation-delay: .24s; }
+  @keyframes dsSube { from { transform: translateY(60%); } to { transform: none; } }
+  .hero .logoG { animation: dsLlega 1.3s cubic-bezier(.2,.7,.2,1) .25s both, movKen 18s ease-in-out 1.6s infinite alternate; }
+  @keyframes dsLlega { from { opacity: 0; transform: translateY(40px) scale(.94); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { .hero .logoG, .dsLomas svg { translate: none; } }
+</style>
+<script id="disenoJs">
+(function () {
+  var mov = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var fino = window.matchMedia && matchMedia('(pointer: fine)').matches;
+  function listo(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+  listo(function () {
+    try {
+      /* lomas y luciérnagas en la portada */
+      var hero = document.getElementById('inicio');
+      if (hero && !hero.querySelector('.dsLomas')) {
+        var lomas = document.createElement('div'); lomas.className = 'dsLomas'; lomas.setAttribute('aria-hidden', 'true');
+        lomas.innerHTML =
+          '<svg class="l3" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 120 C 220 40 420 60 620 110 S 1040 30 1240 70 S 1440 90 1440 90 V230 H0Z" fill="#16407a" opacity=".75"/></svg>' +
+          '<svg class="l2" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 165 C 260 95 520 130 760 150 S 1180 100 1440 140 V230 H0Z" fill="#0f2f5c"/><path d="M0 165 C 260 95 520 130 760 150 S 1180 100 1440 140" fill="none" stroke="#6ccb1f" stroke-opacity=".55" stroke-width="2"/></svg>' +
+          '<svg class="l1" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 205 C 300 150 600 175 900 190 S 1300 160 1440 180 V230 H0Z" fill="#061229"/><path d="M0 205 C 300 150 600 175 900 190 S 1300 160 1440 180" fill="none" stroke="#8cc4ec" stroke-opacity=".35" stroke-width="1.5"/></svg>';
+        hero.appendChild(lomas);
+        if (mov) {
+          var b = document.createElement('div'); b.className = 'dsBichos'; b.setAttribute('aria-hidden', 'true');
+          var n = window.innerWidth < 700 ? 8 : 16, h = '';
+          for (var i = 0; i < n; i++) {
+            h += '<i style="left:' + (8 + Math.random() * 84).toFixed(1) + '%;top:' + (45 + Math.random() * 45).toFixed(1) + '%;--d:' + (7 + Math.random() * 7).toFixed(1) + 's;--t:' + (Math.random() * 6).toFixed(1) + 's;--x:' + Math.round(Math.random() * 80 - 40) + 'px;--y:' + Math.round(-20 - Math.random() * 60) + 'px"></i>';
+          }
+          b.innerHTML = h; hero.appendChild(b);
+        }
+        /* profundidad al mover el mouse */
+        if (mov && fino) {
+          var logo = hero.querySelector('.logoG'), capas = hero.querySelectorAll('.dsLomas svg'), pend = false, ex = 0, ey = 0;
+          hero.addEventListener('pointermove', function (e) {
+            var r = hero.getBoundingClientRect(); ex = (e.clientX - r.left) / r.width - .5; ey = (e.clientY - r.top) / r.height - .5;
+            if (pend) return; pend = true;
+            requestAnimationFrame(function () {
+              pend = false;
+              if (logo) { logo.style.setProperty('--px', (ex * -22).toFixed(1) + 'px'); logo.style.setProperty('--py', (ey * -14).toFixed(1) + 'px'); }
+              Array.prototype.forEach.call(capas, function (c) { var f = parseFloat(getComputedStyle(c).getPropertyValue('--f')) || 1; c.style.setProperty('--lx', (ex * 26 * f).toFixed(1) + 'px'); });
+            });
+          });
+        }
+      }
+    } catch (e) {}
+
+    try {
+      /* encabezado: barra de avance y sombra al bajar */
+      var top = document.querySelector('header.top');
+      if (top && !top.querySelector('.dsAvance')) {
+        var av = document.createElement('div'); av.className = 'dsAvance'; av.setAttribute('aria-hidden', 'true'); top.appendChild(av);
+        var p2 = false;
+        var pinta = function () {
+          p2 = false; var d = document.documentElement, max = d.scrollHeight - innerHeight;
+          av.style.setProperty('--av', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+          top.classList.toggle('dsScroll', scrollY > 10);
+        };
+        addEventListener('scroll', function () { if (!p2) { p2 = true; requestAnimationFrame(pinta); } }, { passive: true });
+        pinta();
+      }
+    } catch (e) {}
+
+    try {
+      /* luz que sigue al puntero dentro de las tarjetas */
+      document.addEventListener('pointermove', function (e) {
+        var c = e.target.closest && e.target.closest('.areaC, .tarjeta, .paso, .jurS > div'); if (!c) return;
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }, { passive: true });
+    } catch (e) {}
+  });
 })();
 </script>
 
