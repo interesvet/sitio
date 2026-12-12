@@ -1900,7 +1900,7 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
       if (!raiz.classList.contains('dsArma')) return;
       var logo = document.querySelector('.hero .logoG'), cont = logo && logo.parentNode;
       if (!logo || !cont) { raiz.classList.remove('dsArma'); return; }
-      var P = [["arco", 0.0, 0.0, 97.75, 70.943, 0, 0, 0, 4.1], ["caballo", 12.25, 1.698, 26.625, 37.925, 0, 0, 0, 3.7], ["vaca", 35.75, 4.151, 31.0, 53.585, 0, 0, 0, 3.2], ["borrego", 0.0, 36.604, 27.375, 34.528, 0, 0, 0, 1.1], ["chivo", 21.25, 30.755, 24.875, 30.377, 0, 0, 0, 1.5], ["perro", 62.5, 16.038, 15.5, 43.019, 0, 0, 0, 2.7], ["gato", 74.875, 28.491, 13.0, 33.208, 0, 0, 0, 1.9], ["gallina", 86.625, 38.113, 13.375, 30.755, 0, 0, 0, 2.3], ["cerdo", 45.25, 40.0, 23.375, 28.868, 0, 0, 0, 0.7], ["base", 0.75, 58.491, 99.25, 41.509, 0, 0, 0, 0]];
+      var P = [["arco", 0.0, 0.0, 97.75, 70.943, 0, 0, 0, 4.2], ["caballo", 12.25, 1.698, 26.625, 37.925, 0, 0, 0, 2.8], ["vaca", 35.75, 4.151, 31.0, 53.585, 0, 0, 0, 2.8], ["borrego", 0.0, 36.604, 27.375, 34.528, 0, 0, 0, 1.4], ["chivo", 21.25, 30.755, 24.875, 30.377, 0, 0, 0, 1.4], ["perro", 62.5, 16.038, 15.5, 43.019, 0, 0, 0, 2.8], ["gato", 74.875, 28.491, 13.0, 33.208, 0, 0, 0, 1.4], ["gallina", 86.625, 38.113, 13.375, 30.755, 0, 0, 0, 1.4], ["cerdo", 45.25, 40.0, 23.375, 28.868, 0, 0, 0, 1.4], ["base", 0.75, 58.491, 99.25, 41.509, 0, 0, 0, 0]];
       var capa = document.createElement('div'); capa.className = 'dsArmado'; capa.setAttribute('aria-hidden', 'true');
       var colocar = function () {
         var a = logo.getBoundingClientRect(), b = cont.getBoundingClientRect();
