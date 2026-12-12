@@ -2115,8 +2115,9 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
       } catch (e) {}
     }
     try {
-      var q = (location.search.match(/[?&]fiesta=([^&]+)/) || [])[1];
-      if (q) encender({ animacion: decodeURIComponent(q), titulo: '¡Feliz Navidad!', mensaje: 'y próspero Año Nuevo 2027\nTe lo desea la familia Interés Veterinario' });
+      var par = function (k) { var m = location.search.match(new RegExp('[?&]' + k + '=([^&]*)')); if (!m) return null; try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; } };
+      var q = par('fiesta');   // vista previa desde la app: ?fiesta=navidad&titulo=…&mensaje=…
+      if (q) { var pt = par('titulo'), pm = par('mensaje'); encender({ animacion: q, titulo: pt !== null ? pt.slice(0, 60) : '¡Feliz Navidad!', mensaje: pm !== null ? pm.slice(0, 240) : 'y próspero Año Nuevo 2027\nTe lo desea la familia Interés Veterinario' }); }
       if (window.IV_TEMP) encender(window.IV_TEMP);
       addEventListener('ivTemporada', function () { encender(window.IV_TEMP); });
     } catch (e) {}
