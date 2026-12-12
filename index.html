@@ -454,7 +454,7 @@
   </style>
 <style id="areasCss">
 .areasG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.areaC{background:var(--sup);border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.areaC{cursor:pointer;background:var(--sup);border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .areaC .plate{background:transparent;display:flex;align-items:center;justify-content:center;height:200px;padding:18px 14px 6px}
 .areaC .plate img{max-height:175px;max-width:90%;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
 .areaC .bd{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
@@ -545,7 +545,7 @@
       <div class="areasG">
         <div class="areaC c1"><div class="plate"><picture><source srcset="img/areas/interes-veterinario.webp" type="image/webp"><img src="img/areas/interes-veterinario.png" alt="Interés Veterinario · Departamento Comercial" loading="lazy"></picture></div><div class="bd"><small>Departamento Comercial</small><h3>Insumos y negocio</h3><p>Surtimos a ganaderos y asesoramos a farmacias y distribuidores para vender más.</p><ul><li>Catálogo de más de 400 productos</li><li>Atención y seguimiento personalizado</li><li>Consultoría comercial</li></ul><a class="btn verde" href="#catalogo">Ver catálogo</a></div></div>
         <div class="areaC c2"><div class="plate"><picture><source srcset="img/areas/gramsee-area-tecnica.webp" type="image/webp"><img src="img/areas/gramsee-area-tecnica.png" alt="GRAMSEE · Interés Veterinario · Área Técnica" loading="lazy"></picture></div><div class="bd"><small>Departamento Técnico</small><h3>GRAMSEE</h3><p>Asesoría técnica para producir más y mejor, con bienestar animal.</p><ul><li>Medicina preventiva y vacunación</li><li>Nutrición y desparasitación</li><li>Videos, infografías y diagnóstico</li></ul><a class="btn verde" href="#aula" data-gramque>Conocer GRAMSEE</a></div></div>
-        <div class="areaC c3"><div class="plate"><picture><source srcset="img/areas/area-juridica.webp" type="image/webp"><img src="img/areas/area-juridica.png" alt="Área Jurídica · Interés Veterinario" loading="lazy"></picture></div><div class="bd"><small>Departamento Jurídico</small><h3>Área Jurídica</h3><p>Apoyo legal para que tu rancho opere en regla y sin sorpresas.</p><ul><li>Trámites y normatividad pecuaria</li><li>Movilización e identificación</li><li>Contratos y asesoría</li></ul><a class="btn verde" href="#juridica">Asesoría legal</a></div></div>
+        <div class="areaC c3"><div class="plate"><picture><source srcset="img/areas/area-juridica.webp" type="image/webp"><img src="img/areas/area-juridica.png" alt="Área Jurídica · Interés Veterinario" loading="lazy"></picture></div><div class="bd"><small>Departamento Jurídico</small><h3>Área Jurídica</h3><p>Apoyo legal para que tu rancho opere en regla y sin sorpresas.</p><ul><li>Tu tierra y tu familia</li><li>Rentas, compras y contratos</li><li>Trámites y conflictos</li></ul><a class="btn verde" href="#juridica">Asesoría legal</a></div></div>
       </div>
     </div>
   </section>
@@ -1568,6 +1568,13 @@
   });
   document.addEventListener('submit', function (e) { var f = e.target.closest('.jurF'); if (f) { e.preventDefault(); enviar(f); } });
 })();
+</script>
+<script id="areasJs">
+/* Tarjetas de las 3 áreas: un clic en cualquier parte de la tarjeta hace lo mismo que su botón */
+document.addEventListener('click', function (e) {
+  var c = e.target.closest && e.target.closest('.areaC'); if (!c || e.target.closest('a,button')) return;
+  var b = c.querySelector('.btn'); if (b) b.click();
+});
 </script>
 <script id="movJs">
 (function () {
