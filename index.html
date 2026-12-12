@@ -761,6 +761,7 @@
     if (!Object.keys(S.labsInfo).length) cargarLabs();
     llamar('datos').then(function (d) {
       S.cat = d.catalogo.filter(function (p) { return p.cat !== 'SERVICIOS'; }); S.sucs = d.sucursales;
+      try { window.IV_TEMP = d.temporada || null; window.dispatchEvent(new CustomEvent('ivTemporada')); } catch (e) {}   // 🎉 fecha especial (Configuración › Página web)
       var labs = {}, cats = {}; S.cat.forEach(function (p) { if (p.lab) labs[p.lab] = (labs[p.lab] || 0) + 1; if (p.cat) cats[p.cat] = 1; });
       var labsOrd = Object.keys(labs).filter(function (l) { return labs[l] > 2; }).sort(function (a, b) { return labs[b] - labs[a]; });
       $('#nProd').textContent = S.cat.length; $('#nLab').textContent = labsOrd.length; $('#nSuc').textContent = S.sucs.length;
@@ -1873,6 +1874,28 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
   @keyframes espEstira { 0%, 100% { transform: none; } 35% { transform: scale(1.1, .9); } 50% { transform: scale(1.1, .9) rotate(-2deg); } 65% { transform: none; } 80% { transform: rotate(4deg); } 88% { transform: rotate(-3deg); } }
   @keyframes espVuela { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(9px, -6px) rotate(8deg); } 50% { transform: translate(0, -2px) rotate(0); } 75% { transform: translate(-9px, -6px) rotate(-8deg); } 100% { transform: translate(0, 0) rotate(0); } }
 }
+
+/* 🎉 fechas especiales: capa encima de la portada (se enciende desde la app: Configuración › Página web) */
+.hero.dsConFiesta { padding-top: 156px; }
+.dsFiestaMsg { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); z-index: 3; width: min(92%, 760px); text-align: center; pointer-events: none;
+  padding: 12px 22px 14px; border-radius: 22px; background: rgba(6,18,41,.55); border: 1px solid rgba(246,207,114,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 12px 34px rgba(0,0,0,.35); }
+.dsFiestaMsg b { display: block; font: italic 900 clamp(24px, 3.6vw, 40px)/1.05 Montserrat, sans-serif; letter-spacing: -.01em; color: #f6cf72; text-shadow: 0 0 24px rgba(246,207,114,.35); }
+.dsFiestaMsg span { display: block; margin-top: 4px; font: 600 clamp(14px, 1.5vw, 18px)/1.35 'Open Sans', sans-serif; color: #eaf2fb; white-space: pre-line; }
+.dsFiesta { position: absolute; z-index: 1; pointer-events: none; }
+.hero .logoG { position: relative; z-index: 2; }
+.dsTrineo { position: absolute; left: 0; top: 0; will-change: transform; filter: drop-shadow(0 0 6px rgba(246,207,114,.7)) drop-shadow(0 0 18px rgba(246,207,114,.35)); }
+.dsTrineo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dsTrineo .rn { animation: dsGalope .7s ease-in-out infinite alternate; transform-box: fill-box; }
+.dsTrineo .rn2 { animation-delay: .23s; } .dsTrineo .rn3 { animation-delay: .46s; }
+@keyframes dsGalope { from { transform: translateY(-2px) rotate(-3deg); } to { transform: translateY(2px) rotate(3deg); } }
+.dsChispa { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff6d6; box-shadow: 0 0 8px 2px rgba(246,207,114,.8); animation: dsChispa 1.5s ease-out forwards; pointer-events: none; }
+@keyframes dsChispa { from { opacity: 1; transform: translate(0, 0) scale(1); } to { opacity: 0; transform: translate(var(--cx, -10px), 26px) scale(.2); } }
+.dsNieve .dsBichos i { width: 5px; height: 5px; background: #ffffff; box-shadow: 0 0 6px 1px rgba(255,255,255,.75); }
+@media (prefers-reduced-motion: no-preference) {
+  .dsNieve .dsBichos i { animation: dsCae var(--d, 9s) linear var(--t, 0s) infinite; }
+  @keyframes dsCae { 0% { opacity: 0; transform: translate(0, -60px); } 10% { opacity: .95; } 90% { opacity: .8; } 100% { opacity: 0; transform: translate(var(--x, 20px), 420px); } }
+}
+@media (max-width: 860px) { .hero.dsConFiesta { padding-top: 118px; } .dsFiestaMsg { top: 14px; padding: 10px 16px 12px; } }
 </style>
 <script id="disenoJs">
 (function () {
@@ -2024,6 +2047,78 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
         if (document.hidden && !au.paused) { au.pause(); au.__auto = true; }
         else if (!document.hidden && au.__auto) { au.__auto = false; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
       });
+    } catch (e) {}
+  });
+  /* 🎉 fecha especial: trineo con renos que da vueltas alrededor del logo (siempre por detrás) + mensaje del dueño.
+     Datos: window.IV_TEMP (del servidor) o, para vista previa, ?fiesta=navidad en la dirección. */
+  listo(function () {
+    var hecho = false;
+    var TRINEO = '<svg viewBox="0 0 300 90" aria-hidden="true"><g fill="#f6cf72" stroke="#f6cf72" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M84 60 C150 52 175 50 214 46" fill="none" stroke-width="1.6" opacity=".8"/>' +
+      [[132, 1], [182, 2], [232, 3]].map(function (r) { var x = r[0], y = 46; return '<g class="rn rn' + r[1] + '">' +
+        '<ellipse cx="' + x + '" cy="' + y + '" rx="16" ry="7.5" stroke="none"/>' +
+        '<path d="M' + (x + 11) + ' ' + (y - 3) + ' L' + (x + 19) + ' ' + (y - 13) + '" stroke-width="5" fill="none"/>' +
+        '<ellipse cx="' + (x + 23) + '" cy="' + (y - 14) + '" rx="6" ry="3.6" stroke="none"/>' +
+        '<path d="M' + (x + 20) + ' ' + (y - 17) + ' l-3 -9 m1.5 4.5 l-5 -2 M' + (x + 23) + ' ' + (y - 17) + ' l2 -9 m-1 4.5 l5 -2" stroke-width="1.6" fill="none"/>' +
+        '<path d="M' + (x + 9) + ' ' + (y + 4) + ' l9 9 M' + (x + 6) + ' ' + (y + 5) + ' l6 10 M' + (x - 10) + ' ' + (y + 4) + ' l-11 7 M' + (x - 8) + ' ' + (y + 5) + ' l-8 10" stroke-width="2.6" fill="none"/>' +
+        '<path d="M' + (x - 15) + ' ' + (y - 2) + ' l-5 -3" stroke-width="2.4" fill="none"/></g>'; }).join('') +
+      '<path d="M8 72 Q2 80 14 80 H82 Q94 80 96 66" fill="none" stroke-width="3"/>' +
+      '<path d="M20 70 v8 M70 70 v8" stroke-width="2.4"/>' +
+      '<path d="M14 44 Q6 34 16 30 L20 44 H74 Q86 46 82 66 H20 Q12 66 14 44 Z" stroke="none"/>' +
+      '<circle cx="30" cy="34" r="10" stroke="none"/>' +
+      '<circle cx="54" cy="36" r="11" stroke="none"/><circle cx="58" cy="20" r="6.5" stroke="none"/>' +
+      '<path d="M51 17 L70 0 L66 18 Z" stroke="none"/><circle cx="71" cy="0" r="3.4" fill="#fff6d6" stroke="none"/><path d="M50 17 H67" stroke="#fff6d6" stroke-width="3"/>' +
+      '</g></svg>';
+    function encender(t) {
+      if (hecho || !t) return; hecho = true;
+      try {
+        var hero = document.getElementById('inicio'), logo = hero && hero.querySelector('.logoG'), cont = logo && logo.parentNode; if (!hero || !logo) return;
+        var titulo = String(t.titulo || '').trim(), mensaje = String(t.mensaje || '').trim();
+        if (titulo || mensaje) {
+          var m = document.createElement('div'); m.className = 'dsFiestaMsg'; m.setAttribute('role', 'note');
+          var bb = document.createElement('b'); bb.textContent = titulo; var sp = document.createElement('span'); sp.textContent = mensaje;
+          if (titulo) m.appendChild(bb); if (mensaje) m.appendChild(sp);
+          hero.appendChild(m); hero.classList.add('dsConFiesta');
+        }
+        if (String(t.animacion || 'navidad') !== 'navidad') return;
+        document.documentElement.classList.add('dsNieve');
+        if (!mov) return;
+        var capa = document.createElement('div'); capa.className = 'dsFiesta'; capa.setAttribute('aria-hidden', 'true');
+        var tr = document.createElement('div'); tr.className = 'dsTrineo'; tr.innerHTML = TRINEO; capa.appendChild(tr); cont.appendChild(capa);
+        var MAXRX = 0, W = 0, H = 0, ancho = 0, ult = 0, ang = Math.PI * 1.15, px = null, chisp = 0;
+        var medir = function () {
+          var a = logo.getBoundingClientRect(), b = cont.getBoundingClientRect();
+          W = a.width; H = a.height; capa.style.left = (a.left - b.left) + 'px'; capa.style.top = (a.top - b.top) + 'px'; capa.style.width = W + 'px'; capa.style.height = H + 'px';
+          ancho = Math.max(130, W * .5); tr.style.width = ancho + 'px';
+          var hw = hero.getBoundingClientRect().width; MAXRX = Math.max(40, Math.min(W * .64, (hw - ancho) / 2 - 8));
+        };
+        medir(); addEventListener('resize', medir);
+        var paso = function (ts) {
+          if (!ult) ult = ts; var dt = Math.min(64, ts - ult); ult = ts;
+          ang += dt / 15000 * Math.PI * 2;   // una vuelta cada 15 s
+          var cx = W / 2, cy = H * .44, rx = MAXRX, ry = H * .66;
+          var x = cx + rx * Math.cos(ang), y = cy + ry * Math.sin(ang);
+          var lejos = (1 - Math.sin(ang)) / 2, esc = 1.05 - lejos * .35;
+          var dir = px === null ? 1 : (x >= px ? 1 : -1); px = x;
+          var inc = Math.max(-14, Math.min(14, Math.atan2(ry * Math.cos(ang), -rx * Math.sin(ang)) * 180 / Math.PI * .25 * dir));
+          tr.style.opacity = (.55 + (1 - lejos) * .45).toFixed(2);
+          tr.style.transform = 'translate(' + (x - ancho / 2).toFixed(1) + 'px,' + (y - ancho * .15).toFixed(1) + 'px) scale(' + (dir * esc).toFixed(3) + ',' + esc.toFixed(3) + ') rotate(' + inc.toFixed(1) + 'deg)';
+          if ((chisp += dt) > 110) {   // estela de brillos
+            chisp = 0; var c = document.createElement('i'); c.className = 'dsChispa';
+            c.style.left = (x - dir * ancho * .42 * esc).toFixed(1) + 'px'; c.style.top = (y + ancho * .06).toFixed(1) + 'px'; c.style.setProperty('--cx', (-dir * (6 + Math.random() * 14)).toFixed(1) + 'px');
+            c.addEventListener('animationend', function () { c.remove(); }); capa.appendChild(c);
+          }
+          requestAnimationFrame(paso);
+        };
+        var arrancar = function () { if (document.documentElement.classList.contains('dsArma')) return setTimeout(arrancar, 300); medir(); requestAnimationFrame(paso); };
+        arrancar();
+      } catch (e) {}
+    }
+    try {
+      var q = (location.search.match(/[?&]fiesta=([^&]+)/) || [])[1];
+      if (q) encender({ animacion: decodeURIComponent(q), titulo: '¡Feliz Navidad!', mensaje: 'y próspero Año Nuevo 2027\nTe lo desea la familia Interés Veterinario' });
+      if (window.IV_TEMP) encender(window.IV_TEMP);
+      addEventListener('ivTemporada', function () { encender(window.IV_TEMP); });
     } catch (e) {}
   });
 })();
