@@ -1847,6 +1847,32 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
   .dsMusica.on .ondas i:nth-child(2) { animation-delay: .25s; } .dsMusica.on .ondas i:nth-child(3) { animation-delay: .5s; }
   @keyframes dsOnda { 0%, 100% { height: 5px; } 50% { height: 16px; } }
 }
+
+/* 🐄 especies con movimiento propio dentro de su recuadro */
+.espT { overflow: hidden; position: relative; }
+.espT .ei { transform-origin: 50% 90%; }
+@media (prefers-reduced-motion: no-preference) {
+  .espT[data-esp] .ei { animation: var(--anim) var(--dur, 3.6s) ease-in-out var(--ret, 0s) infinite; }
+  .espT[data-esp="bovinos"]  { --anim: espRumia;   --dur: 4.2s; }
+  .espT[data-esp="equinos"]  { --anim: espRelincha; --dur: 3.8s; --ret: .3s; }
+  .espT[data-esp="porcinos"] { --anim: espBrinco;  --dur: 2.6s; --ret: .6s; }
+  .espT[data-esp="ovinos"]   { --anim: espLana;    --dur: 3.4s; --ret: .2s; }
+  .espT[data-esp="caprinos"] { --anim: espTopa;    --dur: 3.2s; --ret: .9s; }
+  .espT[data-esp="aves"]     { --anim: espPica;    --dur: 2.8s; --ret: .4s; }
+  .espT[data-esp="perros"]   { --anim: espMenea;   --dur: 2.4s; --ret: .7s; }
+  .espT[data-esp="gatos"]    { --anim: espEstira;  --dur: 4.4s; --ret: 1s; }
+  .espT[data-esp="abejas"]   { --anim: espVuela;   --dur: 3s; }
+  .espT:hover .ei, .espT:focus-visible .ei { animation-duration: calc(var(--dur, 3.6s) * .55); }
+  @keyframes espRumia { 0%, 100% { transform: none; } 25% { transform: rotate(-4deg) translateY(1px); } 50% { transform: rotate(0) translateY(-1px); } 75% { transform: rotate(3deg) translateY(1px); } }
+  @keyframes espRelincha { 0%, 55%, 100% { transform: none; } 65% { transform: rotate(-11deg) translateY(-5px); } 75% { transform: rotate(-7deg) translateY(-3px); } 85% { transform: rotate(-2deg); } }
+  @keyframes espBrinco { 0%, 60%, 100% { transform: none; } 66% { transform: scale(1.06, .9); } 76% { transform: translateY(-9px) scale(.96, 1.05); } 86% { transform: scale(1.04, .94); } 92% { transform: none; } }
+  @keyframes espLana { 0%, 100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(3deg) scale(1.05); } }
+  @keyframes espTopa { 0%, 50%, 100% { transform: none; } 62% { transform: rotate(-7deg) translateX(-3px); } 72% { transform: rotate(9deg) translateX(4px); } 80% { transform: rotate(-2deg); } 88% { transform: none; } }
+  @keyframes espPica { 0%, 40%, 100% { transform: none; } 48% { transform: rotate(16deg) translateY(4px); } 54% { transform: none; } 62% { transform: rotate(16deg) translateY(4px); } 68% { transform: none; } }
+  @keyframes espMenea { 0%, 45%, 100% { transform: none; } 52% { transform: rotate(-7deg); } 59% { transform: rotate(6deg); } 66% { transform: rotate(-5deg); } 73% { transform: rotate(4deg); } 80% { transform: rotate(-2deg) translateY(-2px); } }
+  @keyframes espEstira { 0%, 100% { transform: none; } 35% { transform: scale(1.1, .9); } 50% { transform: scale(1.1, .9) rotate(-2deg); } 65% { transform: none; } 80% { transform: rotate(4deg); } 88% { transform: rotate(-3deg); } }
+  @keyframes espVuela { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(9px, -6px) rotate(8deg); } 50% { transform: translate(0, -2px) rotate(0); } 75% { transform: translate(-9px, -6px) rotate(-8deg); } 100% { transform: translate(0, 0) rotate(0); } }
+}
 </style>
 <script id="disenoJs">
 (function () {
@@ -1960,32 +1986,44 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
       logos.forEach(function (im, i) { if (im.closest('.areaC')) im.style.setProperty('--t', (i * .35).toFixed(2) + 's'); im.classList.add('dsEco'); io.observe(im); });
     } catch (e) {}
   });
-  /* música de fondo: solo suena si la persona toca el botón; sube y baja el volumen con suavidad */
+  /* música de fondo: intenta sonar al abrir; si el navegador lo impide, arranca con el primer toque o tecla.
+     Entra con volumen moderado y baja poco a poco hasta quedar de fondo. Si la persona la pausa, se recuerda. */
   listo(function () {
     try {
       if (document.querySelector('.dsMusica')) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'dsMusica';
-      b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Encender música de fondo');
       b.innerHTML = '<span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span><span class="tx1">Música</span><span class="tx2">Pausar música</span>';
       document.body.appendChild(b);
-      var au = null, meta = .5, rampa = null;
-      var volumen = function (a, fin, ms, hecho) {
+      var CLAVE = 'ivMusica', ENTRADA = .42, FONDO = .16, rampa = null, au = new Audio('audio/musica-fondo.mp3');
+      au.loop = true; au.preload = 'auto'; au.volume = 0;
+      var leer = function () { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } };
+      var guardar = function (v) { try { if (v) localStorage.setItem(CLAVE, v); else localStorage.removeItem(CLAVE); } catch (e) {} };
+      var marcar = function (on) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Pausar música de fondo' : 'Encender música de fondo'); };
+      var volumen = function (fin, ms, hecho) {
         clearInterval(rampa); var ini = au.volume, t0 = Date.now();
-        rampa = setInterval(function () { var p = Math.min(1, (Date.now() - t0) / ms); au.volume = ini + (fin - ini) * p; if (p >= 1) { clearInterval(rampa); if (hecho) hecho(); } }, 40);
+        rampa = setInterval(function () { var p = Math.min(1, (Date.now() - t0) / ms), e = p * p * (3 - 2 * p); au.volume = Math.max(0, Math.min(1, ini + (fin - ini) * e)); if (p >= 1) { clearInterval(rampa); if (hecho) hecho(); } }, 50);
       };
+      var entrar = function () { volumen(ENTRADA, 1500, function () { setTimeout(function () { if (!au.paused) volumen(FONDO, 12000); }, 2500); }); };
+      var sonar = function () {
+        var pr = au.play();
+        var ok = function () { marcar(true); entrar(); quitarEspera(); };
+        if (pr && pr.then) pr.then(ok).catch(function () {}); else ok();
+      };
+      var alPrimerToque = function (ev) { if (ev && ev.target && ev.target.closest && ev.target.closest('.dsMusica')) return; if (au.paused && leer() !== 'no') sonar(); };
+      var eventos = ['pointerdown', 'touchend', 'keydown'];
+      var quitarEspera = function () { eventos.forEach(function (n) { document.removeEventListener(n, alPrimerToque, true); }); };
+      if (leer() !== 'no') {
+        sonar();   // si el navegador lo permite, suena desde que abre la página
+        eventos.forEach(function (n) { document.addEventListener(n, alPrimerToque, true); });
+      }
       b.addEventListener('click', function () {
-        if (!au) { au = new Audio('audio/musica-fondo.mp3'); au.loop = true; au.preload = 'auto'; au.volume = 0; }
-        var encender = au.paused;
-        if (encender) {
-          var pr = au.play(); if (pr && pr.catch) pr.catch(function () {});
-          volumen(au, meta, 1800);
-          b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Pausar música de fondo');
-        } else {
-          volumen(au, 0, 900, function () { au.pause(); });
-          b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Encender música de fondo');
-        }
+        if (au.paused) { guardar(null); var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); marcar(true); volumen(FONDO + .1, 1200, function () { volumen(FONDO, 4000); }); quitarEspera(); }
+        else { guardar('no'); marcar(false); volumen(0, 900, function () { au.pause(); }); }
       });
-      document.addEventListener('visibilitychange', function () { if (document.hidden && au && !au.paused) { au.pause(); au.__auto = true; } else if (!document.hidden && au && au.__auto) { au.__auto = false; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); } });
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden && !au.paused) { au.pause(); au.__auto = true; }
+        else if (!document.hidden && au.__auto) { au.__auto = false; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      });
     } catch (e) {}
   });
 })();
