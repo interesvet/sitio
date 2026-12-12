@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Open+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Store","name":"Interés Veterinario","url":"https://interesveterinario.com","image":"https://interesveterinario.com/og.jpg","telephone":"+52 967 125 9693",
    "address":{"@type":"PostalAddress","streetAddress":"Av. Palmeras 7206, Fracc. Jardines del Grijalva","postalCode":"29165","addressLocality":"Chiapa de Corzo","addressRegion":"Chiapas","addressCountry":"MX"},
@@ -1789,6 +1789,33 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
   @keyframes dsLlega { from { opacity: 0; transform: translateY(40px) scale(.94); } to { opacity: 1; transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) { .hero .logoG, .dsLomas svg { translate: none; } }
+
+/* ✦ Ronda 2: el arco del logo, etiquetas técnicas y secciones claras */
+.dsLomas .lx { overflow: visible; }
+.dsLomas .lx path { vector-effect: non-scaling-stroke; }
+.cifras div small, .areaC small, .horario, .prod .info small, .suc .etq, .labsTira .tt { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+.cifras div small { font-size: 12px; letter-spacing: .02em; white-space: nowrap; }
+.areaC small { font-size: .78rem; font-weight: 600; letter-spacing: .02em; }
+#nosotros, #identidad { background: #f4f8fc; color: #0e1b2e; }
+#nosotros { border-radius: 50% 50% 0 0 / 56px 56px 0 0; }
+#identidad { padding-bottom: 96px; }
+#nosotros h2, #nosotros h3, #identidad h2 { color: #0a2152; }
+#nosotros .tit p, #identidad .tit p { color: #4f5d70; }
+#nosotros .tit small, #identidad .tit small { color: #0b5bb0; }
+#nosotros .tit small::before, #identidad .tit small::before { border-color: #179a2e; }
+#nosotros .valores div { background: #fff; border: 1px solid #d3dde9; }
+#nosotros .valores b { color: #0f7a24; } #nosotros .valores span { color: #0e1b2e; }
+#nosotros .tarjeta { background-color: #fff; border-color: #d3dde9; box-shadow: 0 14px 34px rgba(10,33,82,.08);
+  background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), rgba(11,91,176,.07), rgba(11,91,176,0) 45%); }
+#nosotros .tarjeta p, #nosotros .tarjeta ul { color: #4f5d70; }
+#nosotros .tarjeta li::before { color: #179a2e; }
+#nosotros .btn.borde { border-color: #0a2152; color: #0a2152; } #nosotros .btn.borde:hover { background: #0a2152; color: #fff; }
+#identidad .idImg { border-color: #d3dde9; box-shadow: 0 16px 40px rgba(10,33,82,.16); }
+#identidad figcaption { color: #0a2152; }
+@media (prefers-reduced-motion: no-preference) {
+  #nosotros .tarjeta:hover { border-color: #179a2e; box-shadow: 0 18px 40px rgba(10,33,82,.14), 0 0 0 1px rgba(23,154,46,.35); }
+}
+@media (max-width: 860px) { #nosotros { border-radius: 50% 50% 0 0 / 28px 28px 0 0; } }
 </style>
 <script id="disenoJs">
 (function () {
@@ -1803,9 +1830,37 @@ section.gris { background: var(--sup); border-radius: 50% 50% 0 0 / 56px 56px 0 
         var lomas = document.createElement('div'); lomas.className = 'dsLomas'; lomas.setAttribute('aria-hidden', 'true');
         lomas.innerHTML =
           '<svg class="l3" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 120 C 220 40 420 60 620 110 S 1040 30 1240 70 S 1440 90 1440 90 V230 H0Z" fill="#16407a" opacity=".75"/></svg>' +
-          '<svg class="l2" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 165 C 260 95 520 130 760 150 S 1180 100 1440 140 V230 H0Z" fill="#0f2f5c"/><path d="M0 165 C 260 95 520 130 760 150 S 1180 100 1440 140" fill="none" stroke="#6ccb1f" stroke-opacity=".55" stroke-width="2"/></svg>' +
-          '<svg class="l1" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 205 C 300 150 600 175 900 190 S 1300 160 1440 180 V230 H0Z" fill="#061229"/><path d="M0 205 C 300 150 600 175 900 190 S 1300 160 1440 180" fill="none" stroke="#8cc4ec" stroke-opacity=".35" stroke-width="1.5"/></svg>';
+          '<svg class="l2" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 165 C 260 95 520 130 760 150 S 1180 100 1440 140 V230 H0Z" fill="#0f2f5c"/></svg>' +
+          '<svg class="l1" viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 205 C 300 150 600 175 900 190 S 1300 160 1440 180 V230 H0Z" fill="#061229"/></svg>';
+        lomas.insertAdjacentHTML('beforeend', '<svg class="lx" viewBox="0 0 1440 230" preserveAspectRatio="none"><path class="aC" fill="none" stroke="#8cc4ec" stroke-linecap="round"/><path class="aV" fill="none" stroke="#6ccb1f" stroke-linecap="round"/></svg>');
         hero.appendChild(lomas);
+        /* al bajar, las líneas de las lomas se levantan y forman el arco del logo */
+        var aC = lomas.querySelector('.aC'), aV = lomas.querySelector('.aV');
+        var V0 = [0,165, 260,95, 520,130, 720,142, 920,154, 1180,100, 1440,140], V1;
+        var C0 = [0,205, 300,150, 600,175, 720,182, 900,190, 1300,160, 1440,180], C1;
+        var centrar = function () {
+          var lg = hero.querySelector('.logoG'), r = hero.getBoundingClientRect(), cx = 720, ancho = 1;
+          if (lg && r.width) { var q = lg.getBoundingClientRect(); cx = ((q.left + q.width / 2 - r.left) / r.width) * 1440; ancho = Math.min(1, (q.width / r.width) * 1440 / 560); }
+          var a = 470 * ancho + 60, b = 560 * ancho + 80, k = 1;
+          if (r.width < 860) { cx = 720; a = 600; b = 700; k = .38; }
+          V1 = [cx - a, 230, cx - a * .9, -110 * k, cx - a * .47, -240 * k, cx, -240 * k, cx + a * .47, -240 * k, cx + a * .9, -110 * k, cx + a, 230];
+          C1 = [cx - b, 230, cx - b * .9, -170 * k, cx - b * .47, -300 * k, cx, -300 * k, cx + b * .47, -300 * k, cx + b * .9, -170 * k, cx + b, 230];
+        };
+        centrar(); addEventListener('resize', function () { centrar(); arco(Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * .55)))); });
+        var dTrazo = function (a, b, t) { var v = a.map(function (x, i) { return (x + (b[i] - x) * t).toFixed(1); }); return 'M' + v[0] + ' ' + v[1] + ' C' + v.slice(2, 8).join(' ') + ' C' + v.slice(8, 14).join(' '); };
+        var arco = function (t) {
+          var e = t * t * (3 - 2 * t);
+          aV.setAttribute('d', dTrazo(V0, V1, e)); aV.setAttribute('stroke-width', (2 + 5 * e).toFixed(2)); aV.setAttribute('stroke-opacity', (.55 + .45 * e).toFixed(2));
+          aC.setAttribute('d', dTrazo(C0, C1, e)); aC.setAttribute('stroke-width', (1.5 + 12 * e).toFixed(2)); aC.setAttribute('stroke-opacity', (.35 + .6 * e).toFixed(2));
+        };
+        arco(0);
+        if (mov) {
+          var pA = false;
+          addEventListener('scroll', function () {
+            if (pA) return; pA = true;
+            requestAnimationFrame(function () { pA = false; arco(Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * .55)))); });
+          }, { passive: true });
+        }
         if (mov) {
           var b = document.createElement('div'); b.className = 'dsBichos'; b.setAttribute('aria-hidden', 'true');
           var n = window.innerWidth < 700 ? 8 : 16, h = '';
